@@ -1048,6 +1048,88 @@ func (e AttachmentEl) Top(length gk.Length) AttachmentEl { tStyledTop(rt.N(e.Cor
 // W calls <E as gpui_kit::Styled>::w.
 func (e AttachmentEl) W(length gk.Length) AttachmentEl { tStyledW(rt.N(e.Core), length); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e AttachmentEl) ButtonTextSize(size gk.Size) AttachmentEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e AttachmentEl) InputH(size gk.Size) AttachmentEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e AttachmentEl) InputPl(size gk.Size) AttachmentEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e AttachmentEl) InputPr(size gk.Size) AttachmentEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e AttachmentEl) InputPx(size gk.Size) AttachmentEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e AttachmentEl) InputPy(size gk.Size) AttachmentEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e AttachmentEl) InputSize(size gk.Size) AttachmentEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e AttachmentEl) InputTextSize(size gk.Size) AttachmentEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e AttachmentEl) ListPx(size gk.Size) AttachmentEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e AttachmentEl) ListPy(size gk.Size) AttachmentEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e AttachmentEl) ListSize(size gk.Size) AttachmentEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e AttachmentEl) SizeWith(size gk.Size) AttachmentEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e AttachmentEl) TableCellSize(size gk.Size) AttachmentEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // AttachmentActionsEl is gpui_kit::component::attachment::AttachmentActions.
 type AttachmentActionsEl struct{ rt.ElAnimatableElement }
 
@@ -2127,6 +2209,88 @@ func (e AttachmentActionsEl) Top(length gk.Length) AttachmentActionsEl {
 // W calls <E as gpui_kit::Styled>::w.
 func (e AttachmentActionsEl) W(length gk.Length) AttachmentActionsEl {
 	tStyledW(rt.N(e.Core), length)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e AttachmentActionsEl) ButtonTextSize(size gk.Size) AttachmentActionsEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e AttachmentActionsEl) InputH(size gk.Size) AttachmentActionsEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e AttachmentActionsEl) InputPl(size gk.Size) AttachmentActionsEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e AttachmentActionsEl) InputPr(size gk.Size) AttachmentActionsEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e AttachmentActionsEl) InputPx(size gk.Size) AttachmentActionsEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e AttachmentActionsEl) InputPy(size gk.Size) AttachmentActionsEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e AttachmentActionsEl) InputSize(size gk.Size) AttachmentActionsEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e AttachmentActionsEl) InputTextSize(size gk.Size) AttachmentActionsEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e AttachmentActionsEl) ListPx(size gk.Size) AttachmentActionsEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e AttachmentActionsEl) ListPy(size gk.Size) AttachmentActionsEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e AttachmentActionsEl) ListSize(size gk.Size) AttachmentActionsEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e AttachmentActionsEl) SizeWith(size gk.Size) AttachmentActionsEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e AttachmentActionsEl) TableCellSize(size gk.Size) AttachmentActionsEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 
@@ -3230,6 +3394,88 @@ func (e AttachmentContentEl) W(length gk.Length) AttachmentContentEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e AttachmentContentEl) ButtonTextSize(size gk.Size) AttachmentContentEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e AttachmentContentEl) InputH(size gk.Size) AttachmentContentEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e AttachmentContentEl) InputPl(size gk.Size) AttachmentContentEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e AttachmentContentEl) InputPr(size gk.Size) AttachmentContentEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e AttachmentContentEl) InputPx(size gk.Size) AttachmentContentEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e AttachmentContentEl) InputPy(size gk.Size) AttachmentContentEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e AttachmentContentEl) InputSize(size gk.Size) AttachmentContentEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e AttachmentContentEl) InputTextSize(size gk.Size) AttachmentContentEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e AttachmentContentEl) ListPx(size gk.Size) AttachmentContentEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e AttachmentContentEl) ListPy(size gk.Size) AttachmentContentEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e AttachmentContentEl) ListSize(size gk.Size) AttachmentContentEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e AttachmentContentEl) SizeWith(size gk.Size) AttachmentContentEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e AttachmentContentEl) TableCellSize(size gk.Size) AttachmentContentEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // AttachmentDescriptionEl is gpui_kit::component::attachment::AttachmentDescription.
 type AttachmentDescriptionEl struct{ rt.ElAnimatableElement }
 
@@ -4248,6 +4494,88 @@ func (e AttachmentDescriptionEl) Top(length gk.Length) AttachmentDescriptionEl {
 // W calls <E as gpui_kit::Styled>::w.
 func (e AttachmentDescriptionEl) W(length gk.Length) AttachmentDescriptionEl {
 	tStyledW(rt.N(e.Core), length)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e AttachmentDescriptionEl) ButtonTextSize(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e AttachmentDescriptionEl) InputH(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e AttachmentDescriptionEl) InputPl(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e AttachmentDescriptionEl) InputPr(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e AttachmentDescriptionEl) InputPx(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e AttachmentDescriptionEl) InputPy(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e AttachmentDescriptionEl) InputSize(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e AttachmentDescriptionEl) InputTextSize(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e AttachmentDescriptionEl) ListPx(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e AttachmentDescriptionEl) ListPy(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e AttachmentDescriptionEl) ListSize(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e AttachmentDescriptionEl) SizeWith(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e AttachmentDescriptionEl) TableCellSize(size gk.Size) AttachmentDescriptionEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 
@@ -5325,6 +5653,88 @@ func (e AttachmentGroupEl) Top(length gk.Length) AttachmentGroupEl {
 // W calls <E as gpui_kit::Styled>::w.
 func (e AttachmentGroupEl) W(length gk.Length) AttachmentGroupEl {
 	tStyledW(rt.N(e.Core), length)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e AttachmentGroupEl) ButtonTextSize(size gk.Size) AttachmentGroupEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e AttachmentGroupEl) InputH(size gk.Size) AttachmentGroupEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e AttachmentGroupEl) InputPl(size gk.Size) AttachmentGroupEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e AttachmentGroupEl) InputPr(size gk.Size) AttachmentGroupEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e AttachmentGroupEl) InputPx(size gk.Size) AttachmentGroupEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e AttachmentGroupEl) InputPy(size gk.Size) AttachmentGroupEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e AttachmentGroupEl) InputSize(size gk.Size) AttachmentGroupEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e AttachmentGroupEl) InputTextSize(size gk.Size) AttachmentGroupEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e AttachmentGroupEl) ListPx(size gk.Size) AttachmentGroupEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e AttachmentGroupEl) ListPy(size gk.Size) AttachmentGroupEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e AttachmentGroupEl) ListSize(size gk.Size) AttachmentGroupEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e AttachmentGroupEl) SizeWith(size gk.Size) AttachmentGroupEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e AttachmentGroupEl) TableCellSize(size gk.Size) AttachmentGroupEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 
@@ -6432,6 +6842,88 @@ func (e AttachmentMediaEl) W(length gk.Length) AttachmentMediaEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e AttachmentMediaEl) ButtonTextSize(size gk.Size) AttachmentMediaEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e AttachmentMediaEl) InputH(size gk.Size) AttachmentMediaEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e AttachmentMediaEl) InputPl(size gk.Size) AttachmentMediaEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e AttachmentMediaEl) InputPr(size gk.Size) AttachmentMediaEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e AttachmentMediaEl) InputPx(size gk.Size) AttachmentMediaEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e AttachmentMediaEl) InputPy(size gk.Size) AttachmentMediaEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e AttachmentMediaEl) InputSize(size gk.Size) AttachmentMediaEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e AttachmentMediaEl) InputTextSize(size gk.Size) AttachmentMediaEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e AttachmentMediaEl) ListPx(size gk.Size) AttachmentMediaEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e AttachmentMediaEl) ListPy(size gk.Size) AttachmentMediaEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e AttachmentMediaEl) ListSize(size gk.Size) AttachmentMediaEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e AttachmentMediaEl) SizeWith(size gk.Size) AttachmentMediaEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e AttachmentMediaEl) TableCellSize(size gk.Size) AttachmentMediaEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // AttachmentTitleEl is gpui_kit::component::attachment::AttachmentTitle.
 type AttachmentTitleEl struct{ rt.ElAnimatableElement }
 
@@ -7432,5 +7924,87 @@ func (e AttachmentTitleEl) Top(length gk.Length) AttachmentTitleEl {
 // W calls <E as gpui_kit::Styled>::w.
 func (e AttachmentTitleEl) W(length gk.Length) AttachmentTitleEl {
 	tStyledW(rt.N(e.Core), length)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e AttachmentTitleEl) ButtonTextSize(size gk.Size) AttachmentTitleEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e AttachmentTitleEl) InputH(size gk.Size) AttachmentTitleEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e AttachmentTitleEl) InputPl(size gk.Size) AttachmentTitleEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e AttachmentTitleEl) InputPr(size gk.Size) AttachmentTitleEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e AttachmentTitleEl) InputPx(size gk.Size) AttachmentTitleEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e AttachmentTitleEl) InputPy(size gk.Size) AttachmentTitleEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e AttachmentTitleEl) InputSize(size gk.Size) AttachmentTitleEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e AttachmentTitleEl) InputTextSize(size gk.Size) AttachmentTitleEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e AttachmentTitleEl) ListPx(size gk.Size) AttachmentTitleEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e AttachmentTitleEl) ListPy(size gk.Size) AttachmentTitleEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e AttachmentTitleEl) ListSize(size gk.Size) AttachmentTitleEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e AttachmentTitleEl) SizeWith(size gk.Size) AttachmentTitleEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e AttachmentTitleEl) TableCellSize(size gk.Size) AttachmentTitleEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }

@@ -140,6 +140,15 @@ func (e TextViewEl) InlineCodeStyle(style gk.StyleRefinement) TextViewEl {
 	return e
 }
 
+// Replaces each link before it is drawn; `None` draws it as plain text. See `link`.
+//
+// Link calls <gpui_kit::component::text::TextView>::link.
+func (e TextViewEl) Link(f gk.Ask[gk.TextLink, gk.Option[gk.TextLink]]) TextViewEl {
+	o := rt.Op(rt.N(e.Core), 277)
+	o.U64(rt.H(f.Src.HCore))
+	return e
+}
+
 // Shows an application-supplied tooltip beside the pointer over a link. The tooltip is cached
 // until a different destination is shown.
 //
@@ -1118,6 +1127,79 @@ func (e TextViewEl) Top(length gk.Length) TextViewEl { tStyledTop(rt.N(e.Core), 
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e TextViewEl) W(length gk.Length) TextViewEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e TextViewEl) ButtonTextSize(size gk.Size) TextViewEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e TextViewEl) InputH(size gk.Size) TextViewEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e TextViewEl) InputPl(size gk.Size) TextViewEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e TextViewEl) InputPr(size gk.Size) TextViewEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e TextViewEl) InputPx(size gk.Size) TextViewEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e TextViewEl) InputPy(size gk.Size) TextViewEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e TextViewEl) InputSize(size gk.Size) TextViewEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e TextViewEl) InputTextSize(size gk.Size) TextViewEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e TextViewEl) ListPx(size gk.Size) TextViewEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e TextViewEl) ListPy(size gk.Size) TextViewEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e TextViewEl) ListSize(size gk.Size) TextViewEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e TextViewEl) SizeWith(size gk.Size) TextViewEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e TextViewEl) TableCellSize(size gk.Size) TextViewEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
 
 // TextViewStyle is gpui_kit::component::text::TextViewStyle.
 type TextViewStyle struct{ rt.Val }

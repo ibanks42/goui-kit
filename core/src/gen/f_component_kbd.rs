@@ -15,7 +15,7 @@ pub fn call__component_kbd(op: u16, r: &mut R, c: &mut genapi::Call) -> Option<g
 }
 pub fn node__component_kbd(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Option<gpui_kit::AnyElement> {
     let el = match ty {
-        684 => make_component_kbd(dx, ty, args, first).map(|e| e.into_any_element()),
+        684 | 901 => make_component_kbd(dx, ty, args, first).map(|e| e.into_any_element()),
         _ => return None,
     };
     Some(el.unwrap_or_else(|| gpui_kit::div().into_any_element()))
@@ -23,7 +23,7 @@ pub fn node__component_kbd(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Optio
 pub fn motion_wrap__component_kbd(dx: &mut Dx, n: u32, w: crate::motion::Wrap) -> Option<gpui_kit::AnyElement> {
     let (ty, args, first) = dx.node(n);
     Some(match ty {
-        684 => crate::motion::styled(make_component_kbd(dx, ty, args, first)?, w),
+        684 | 901 => crate::motion::styled(make_component_kbd(dx, ty, args, first)?, w),
         _ => return None,
     })
 }
@@ -39,6 +39,7 @@ pub fn make_component_kbd(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Option
     let r = &mut dx.args(args);
     let el: gpui_kit::component::kbd::Kbd = match ty {
         684 => { let a0 = rc_25(r, dx)?; <gpui_kit::component::kbd::Kbd>::new(a0) }
+        901 => { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::kbd::Kbd>::label(a0) }
         _ => return bad_node("Kbd", ty),
     };
     Some(apply_component_kbd(dx, el, first))
@@ -51,11 +52,12 @@ pub fn apply_component_kbd(dx: &mut Dx, mut el: gpui_kit::component::kbd::Kbd, f
         match op {
             256 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::kbd::Kbd>::appearance(el, a0) }; }
             257 => { el = { <gpui_kit::component::kbd::Kbd>::outline(el) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Kbd", op),
         }
     }

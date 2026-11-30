@@ -448,6 +448,27 @@ func (e VirtualListEl) W(l Length) VirtualListEl { tStyledW(e.n, l); return e }
 // H sets the height of e.
 func (e VirtualListEl) H(l Length) VirtualListEl { tStyledH(e.n, l); return e }
 
+// TrackScroll attaches a VirtualListScrollHandle to track and control scroll state.
+func (e VirtualListEl) TrackScroll(scrollHandle VirtualListScrollHandle) VirtualListEl {
+	o := Op(e.n, 256)
+	o.U64(scrollHandle.h)
+	return e
+}
+
+// WithSizingBehavior sets the cross-axis sizing behavior of e.
+func (e VirtualListEl) WithSizingBehavior(behavior ListSizingBehavior) VirtualListEl {
+	o := Op(e.n, 257)
+	o.U16(uint16(behavior))
+	return e
+}
+
+// WithItemToMeasureIndex sets the item index measured to infer cross-axis size.
+func (e VirtualListEl) WithItemToMeasureIndex(index int) VirtualListEl {
+	o := Op(e.n, 258)
+	o.U64(uint64(index))
+	return e
+}
+
 // VVirtualList creates a vertically scrolling variable-size virtual list backed
 // by src with per-item [width, height] sizes.
 func VVirtualList(id string, src RowSource, sizes [][2]float32, st ...Style) VirtualListEl {

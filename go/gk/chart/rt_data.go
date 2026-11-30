@@ -338,12 +338,13 @@ func dataSpecOK(spec string) bool {
 // Plot builds an interactive canvas element composed of one or more plot parts.
 func Plot(parts ...gk.PlotPart) gk.Element { return PlotWith(PlotOptions{}, parts...) }
 
-// PlotOptions configures identity, interactivity, and appear-animation timing
-// for PlotWith.
+// PlotOptions configures identity, interactivity, appear-animation timing, and
+// accessibility labelling for PlotWith.
 type PlotOptions struct {
-	ID             gk.ID
-	NotInteractive bool
-	Appear         uint64
+	ID                 gk.ID
+	NotInteractive     bool
+	Appear             uint64
+	AccessibilityLabel string
 }
 
 // PlotWith builds a plot element from parts using the settings in opts.
@@ -365,6 +366,12 @@ func PlotWith(opts PlotOptions, parts ...gk.PlotPart) gk.Element {
 	}
 	o.Bool(!opts.NotInteractive)
 	o.U64(opts.Appear)
+	if opts.AccessibilityLabel != "" {
+		o.U8(1)
+		o.Str(opts.AccessibilityLabel)
+	} else {
+		o.U8(0)
+	}
 	return rt.ValueEl{ElCore: rt.MkElCore(n)}
 }
 

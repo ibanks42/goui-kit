@@ -15,6 +15,14 @@ func init() {
 			putHighlightStyle(o, x0.V1)
 		}
 	})
+	rt.RegAsk(func(r *rt.Reader) gk.TextLink { return rt.RdTextLink(r) }, func(o *rt.Tape, v gk.Option[gk.TextLink]) {
+		if x0, ok := v.Get(); ok {
+			o.U8(1)
+			rt.PutTextLink(o, x0)
+		} else {
+			o.U8(0)
+		}
+	})
 	rt.RegAsk(func(r *rt.Reader) TupleCalendarItemKindInt32 {
 		return TupleCalendarItemKindInt32{V0: CalendarItemKind(r.U16()), V1: int32(r.U32())}
 	}, func(o *rt.Tape, v string) {

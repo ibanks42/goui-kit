@@ -989,3 +989,85 @@ func (e CollapsibleEl) Children(children ...gk.Element) CollapsibleEl {
 	tParentElementChildren(rt.N(e.Core), children...)
 	return e
 }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e CollapsibleEl) ButtonTextSize(size gk.Size) CollapsibleEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e CollapsibleEl) InputH(size gk.Size) CollapsibleEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e CollapsibleEl) InputPl(size gk.Size) CollapsibleEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e CollapsibleEl) InputPr(size gk.Size) CollapsibleEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e CollapsibleEl) InputPx(size gk.Size) CollapsibleEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e CollapsibleEl) InputPy(size gk.Size) CollapsibleEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e CollapsibleEl) InputSize(size gk.Size) CollapsibleEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e CollapsibleEl) InputTextSize(size gk.Size) CollapsibleEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e CollapsibleEl) ListPx(size gk.Size) CollapsibleEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e CollapsibleEl) ListPy(size gk.Size) CollapsibleEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e CollapsibleEl) ListSize(size gk.Size) CollapsibleEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e CollapsibleEl) SizeWith(size gk.Size) CollapsibleEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e CollapsibleEl) TableCellSize(size gk.Size) CollapsibleEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

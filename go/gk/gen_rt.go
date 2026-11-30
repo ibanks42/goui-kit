@@ -78,6 +78,15 @@ const ImageFormatPnm = rt.ImageFormatPnm
 // LinearColorStop re-exports rt.LinearColorStop.
 type LinearColorStop = rt.LinearColorStop
 
+// ListSizingBehavior re-exports rt.ListSizingBehavior.
+type ListSizingBehavior = rt.ListSizingBehavior
+
+// ListSizingBehaviorInfer re-exports rt.ListSizingBehaviorInfer.
+const ListSizingBehaviorInfer = rt.ListSizingBehaviorInfer
+
+// ListSizingBehaviorAuto re-exports rt.ListSizingBehaviorAuto.
+const ListSizingBehaviorAuto = rt.ListSizingBehaviorAuto
+
 // PlotPart re-exports rt.PlotPart.
 type PlotPart = rt.PlotPart
 
@@ -642,6 +651,21 @@ const RoleTerminal = rt.RoleTerminal
 // ScrollHandle re-exports rt.ScrollHandle.
 type ScrollHandle = rt.ScrollHandle
 
+// ScrollStrategy re-exports rt.ScrollStrategy.
+type ScrollStrategy = rt.ScrollStrategy
+
+// ScrollStrategyTop re-exports rt.ScrollStrategyTop.
+const ScrollStrategyTop = rt.ScrollStrategyTop
+
+// ScrollStrategyCenter re-exports rt.ScrollStrategyCenter.
+const ScrollStrategyCenter = rt.ScrollStrategyCenter
+
+// ScrollStrategyBottom re-exports rt.ScrollStrategyBottom.
+const ScrollStrategyBottom = rt.ScrollStrategyBottom
+
+// ScrollStrategyNearest re-exports rt.ScrollStrategyNearest.
+const ScrollStrategyNearest = rt.ScrollStrategyNearest
+
 // SelectableNode re-exports rt.SelectableNode.
 type SelectableNode = rt.SelectableNode
 
@@ -659,3 +683,6 @@ const SyntaxContextString = rt.SyntaxContextString
 
 // SyntaxContextComment re-exports rt.SyntaxContextComment.
 const SyntaxContextComment = rt.SyntaxContextComment
+
+// VirtualListScrollHandle re-exports rt.VirtualListScrollHandle.
+type VirtualListScrollHandle = rt.VirtualListScrollHandle

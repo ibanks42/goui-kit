@@ -915,3 +915,85 @@ func (e StatusBarEl) Top(length gk.Length) StatusBarEl { tStyledTop(rt.N(e.Core)
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e StatusBarEl) W(length gk.Length) StatusBarEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e StatusBarEl) ButtonTextSize(size gk.Size) StatusBarEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e StatusBarEl) InputH(size gk.Size) StatusBarEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e StatusBarEl) InputPl(size gk.Size) StatusBarEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e StatusBarEl) InputPr(size gk.Size) StatusBarEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e StatusBarEl) InputPx(size gk.Size) StatusBarEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e StatusBarEl) InputPy(size gk.Size) StatusBarEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e StatusBarEl) InputSize(size gk.Size) StatusBarEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e StatusBarEl) InputTextSize(size gk.Size) StatusBarEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e StatusBarEl) ListPx(size gk.Size) StatusBarEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e StatusBarEl) ListPy(size gk.Size) StatusBarEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e StatusBarEl) ListSize(size gk.Size) StatusBarEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e StatusBarEl) SizeWith(size gk.Size) StatusBarEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e StatusBarEl) TableCellSize(size gk.Size) StatusBarEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

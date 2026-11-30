@@ -46,10 +46,10 @@ pub fn motion_wrap__component_select(dx: &mut Dx, n: u32, w: crate::motion::Wrap
         _ => return None,
     })
 }
-pub static FAM_105: Fam = Fam { name: "component/select", call: Some(call__component_select), motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_select), node: Some(node__component_select), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_106: Fam = Fam { name: "component/select", call: Some(call__component_select), motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_select), node: Some(node__component_select), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/select component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_select() { fam_register(105, &FAM_105); }
+pub extern "C" fn gk_use_component_select() { fam_register(106, &FAM_106); }
 pub fn build_component_caret(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::combobox::Caret> {
     let (ty, args, first) = dx.node(n);
     make_component_caret(dx, ty, args, first)
@@ -57,7 +57,7 @@ pub fn build_component_caret(dx: &mut Dx, n: u32) -> Option<gpui_kit::component:
 pub fn make_component_caret(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Option<gpui_kit::component::combobox::Caret> {
     let r = &mut dx.args(args);
     let el: gpui_kit::component::combobox::Caret = match ty {
-        625 => { let a0 = de_38(r, dx)?; <gpui_kit::component::combobox::Caret>::new(a0) }
+        625 => { let a0 = de_40(r, dx)?; <gpui_kit::component::combobox::Caret>::new(a0) }
         _ => return bad_node("Caret", ty),
     };
     Some(apply_component_caret(dx, el, first))
@@ -104,15 +104,16 @@ pub fn apply_component_select(dx: &mut Dx, mut el: gpui_kit::component::select::
             265 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::select::Select<crate::shim_select::GkSearchDelegate>>::search_placeholder(el, a0) }; }
             266 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::select::Select<crate::shim_select::GkSearchDelegate>>::title_prefix(el, a0) }; }
             267 => { el = { let a0 = { let h = r.u64(); let v = if h == 0 { None } else { dx.child_view(h) }; move |window: &mut gpui_kit::Window, cx: &gpui_kit::App| crate::shim_select::view_element(&v) }; <gpui_kit::component::select::Select<crate::shim_select::GkSearchDelegate>>::empty(el, a0) }; }
-            268 => { el = { let a0 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())); <gpui_kit::component::select::Select<crate::shim_select::GkSearchDelegate>>::icon(el, a0) }; }
+            268 => { el = { let a0 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())); <gpui_kit::component::select::Select<crate::shim_select::GkSearchDelegate>>::icon(el, a0) }; }
             269 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::select::Select<crate::shim_select::GkSearchDelegate>>::highlight_matches(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             17280..=17407 => { el = tr_focusable_ext_8(el, op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Select", op),
         }
     }

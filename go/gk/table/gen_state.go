@@ -420,12 +420,12 @@ func (s ListState) RightClickedIndex(cx *gk.Cx) gk.Option[BaseIndexPath] {
 // Get scroll handle
 //
 // ScrollHandle calls <gpui_kit::component::list::ListState<crate::shim_rows::GkListDelegate>>::scroll_handle.
-func (s ListState) ScrollHandle(cx *gk.Cx) VirtualListScrollHandle {
+func (s ListState) ScrollHandle(cx *gk.Cx) gk.VirtualListScrollHandle {
 	rt.UseComponentList()
 	o := rt.NewReq(1022)
 	o.U64(rt.H(s.HCore))
 	r := rt.StateGet(rt.H(s.HCore), cx, o)
-	return VirtualListScrollHandle{HCore: rt.MkH(r.U64())}
+	return gk.VirtualListScrollHandle{HCore: rt.MkH(r.U64())}
 }
 
 // SelectedIndex calls <gpui_kit::component::list::ListState<crate::shim_rows::GkListDelegate>>::selected_index.
@@ -1358,48 +1358,12 @@ func NewTreeState(cx *gk.Cx) TreeStateBuilder {
 	return TreeStateBuilder{rt.NewStateBuilder(cx, o)}
 }
 
-// VirtualListScrollHandle is a handle to gpui_kit::base::VirtualListScrollHandle, a runtime-owned library object.
-type VirtualListScrollHandle struct{ rt.HCore }
-
-// Get the base scroll handle.
-//
-// BaseHandle calls <gpui_kit::base::VirtualListScrollHandle>::base_handle.
-func (s VirtualListScrollHandle) BaseHandle(cx *gk.Cx) gk.ScrollHandle {
-	rt.UseBaseVirtualList()
-	o := rt.NewReq(1340)
-	o.U64(rt.H(s.HCore))
-	r := rt.ObjGet(rt.H(s.HCore), cx, o)
-	return gk.ScrollHandle{HCore: rt.MkH(r.U64())}
-}
-
-// Scrolls to the bottom of the list.
-//
-// ScrollToBottom calls <gpui_kit::base::VirtualListScrollHandle>::scroll_to_bottom.
-func (s VirtualListScrollHandle) ScrollToBottom(cx *gk.Cx) {
-	rt.UseBaseVirtualList()
-	o := rt.NewReq(846)
-	o.U64(rt.H(s.HCore))
-	rt.StateSet(cx, o)
-}
-
-// Scroll to the item at the given index.
-//
-// ScrollToItem calls <gpui_kit::base::VirtualListScrollHandle>::scroll_to_item.
-func (s VirtualListScrollHandle) ScrollToItem(cx *gk.Cx, ix int, strategy gk.ScrollStrategy) {
-	rt.UseBaseVirtualList()
-	o := rt.NewReq(847)
-	o.U64(rt.H(s.HCore))
-	rt.PutUsize(o, ix)
-	o.U16(uint16(strategy))
-	rt.StateSet(cx, o)
-}
-
 // Create a new VirtualListScrollHandle.
 //
 // NewVirtualListScrollHandle calls <gpui_kit::base::VirtualListScrollHandle>::new.
-func NewVirtualListScrollHandle(cx *gk.Cx) VirtualListScrollHandle {
+func NewVirtualListScrollHandle(cx *gk.Cx) gk.VirtualListScrollHandle {
 	rt.UseBaseVirtualList()
 	o := rt.NewReq(845)
 	o.U16(0) // zero chained builder ops
-	return VirtualListScrollHandle{HCore: rt.MkH(rt.StateMake(cx, o))}
+	return gk.VirtualListScrollHandle{HCore: rt.MkH(rt.StateMake(cx, o))}
 }

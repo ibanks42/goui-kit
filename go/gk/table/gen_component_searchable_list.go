@@ -1170,3 +1170,85 @@ func (e SearchableListItemElementEl) W(length gk.Length) SearchableListItemEleme
 	tStyledW(rt.N(e.Core), length)
 	return e
 }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SearchableListItemElementEl) ButtonTextSize(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SearchableListItemElementEl) InputH(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SearchableListItemElementEl) InputPl(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SearchableListItemElementEl) InputPr(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SearchableListItemElementEl) InputPx(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SearchableListItemElementEl) InputPy(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SearchableListItemElementEl) InputSize(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SearchableListItemElementEl) InputTextSize(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SearchableListItemElementEl) ListPx(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SearchableListItemElementEl) ListPy(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SearchableListItemElementEl) ListSize(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SearchableListItemElementEl) SizeWith(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SearchableListItemElementEl) TableCellSize(size gk.Size) SearchableListItemElementEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

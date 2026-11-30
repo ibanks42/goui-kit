@@ -64,6 +64,7 @@ pub fn apply_base_switch(dx: &mut Dx, mut el: gpui_kit::base::Switch, first: u32
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Switch", op),
         }
     }
@@ -122,6 +123,7 @@ pub fn apply_base_switch_thumb(dx: &mut Dx, mut el: gpui_kit::base::SwitchThumb,
             1 => { let c = dx.child(r.u32()); el = gpui_kit::ParentElement::child(el, c); }
             2 => { if let Some(v) = dx.child_view(r.u64()) { el = gpui_kit::ParentElement::child(el, v); } }
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("SwitchThumb", op),
         }
     }
@@ -183,6 +185,7 @@ pub fn apply_base_switch_track(dx: &mut Dx, mut el: gpui_kit::base::SwitchTrack,
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("SwitchTrack", op),
         }
     }

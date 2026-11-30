@@ -99,6 +99,8 @@ func (e AlertDialogEl) Content(builder DialogContentEl) AlertDialogEl {
 
 // Sets the description of the alert dialog.
 //
+// A plain-text description also describes the alert dialog for assistive technology.
+//
 // Description calls <gpui_kit::component::dialog::AlertDialog>::description.
 func (e AlertDialogEl) Description(description gk.Element) AlertDialogEl {
 	o := rt.Op(rt.N(e.Core), 263)
@@ -231,6 +233,9 @@ func (e AlertDialogEl) ShowCancel(showCancel bool) AlertDialogEl {
 }
 
 // Sets the title of the alert dialog.
+//
+// A plain-text title (`&str`, `String` or `SharedString`) also names the alert dialog for
+// assistive technology.
 //
 // Title calls <gpui_kit::component::dialog::AlertDialog>::title.
 func (e AlertDialogEl) Title(title gk.Element) AlertDialogEl {
@@ -1207,6 +1212,88 @@ func (e AlertDialogEl) Children(children ...gk.Element) AlertDialogEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e AlertDialogEl) ButtonTextSize(size gk.Size) AlertDialogEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e AlertDialogEl) InputH(size gk.Size) AlertDialogEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e AlertDialogEl) InputPl(size gk.Size) AlertDialogEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e AlertDialogEl) InputPr(size gk.Size) AlertDialogEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e AlertDialogEl) InputPx(size gk.Size) AlertDialogEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e AlertDialogEl) InputPy(size gk.Size) AlertDialogEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e AlertDialogEl) InputSize(size gk.Size) AlertDialogEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e AlertDialogEl) InputTextSize(size gk.Size) AlertDialogEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e AlertDialogEl) ListPx(size gk.Size) AlertDialogEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e AlertDialogEl) ListPy(size gk.Size) AlertDialogEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e AlertDialogEl) ListSize(size gk.Size) AlertDialogEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e AlertDialogEl) SizeWith(size gk.Size) AlertDialogEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e AlertDialogEl) TableCellSize(size gk.Size) AlertDialogEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // DialogEl is gpui_kit::component::dialog::Dialog.
 type DialogEl struct{ rt.ElAnimatableElement }
 
@@ -1380,6 +1467,9 @@ func (e DialogEl) OverlayClosable(overlayClosable bool) DialogEl {
 }
 
 // Sets the title of the dialog.
+//
+// A plain-text title (`&str`, `String` or `SharedString`) also names the dialog for assistive
+// technology.
 //
 // Title calls <gpui_kit::component::dialog::Dialog>::title.
 func (e DialogEl) Title(title gk.Element) DialogEl {
@@ -2228,6 +2318,61 @@ func (e DialogEl) TextSize(size gk.Length) DialogEl { tStyledTextSize(rt.N(e.Cor
 //
 // Top calls <E as gpui_kit::Styled>::top.
 func (e DialogEl) Top(length gk.Length) DialogEl { tStyledTop(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e DialogEl) ButtonTextSize(size gk.Size) DialogEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e DialogEl) InputH(size gk.Size) DialogEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e DialogEl) InputPl(size gk.Size) DialogEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e DialogEl) InputPr(size gk.Size) DialogEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e DialogEl) InputPx(size gk.Size) DialogEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e DialogEl) InputPy(size gk.Size) DialogEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e DialogEl) InputSize(size gk.Size) DialogEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e DialogEl) InputTextSize(size gk.Size) DialogEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e DialogEl) ListPx(size gk.Size) DialogEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e DialogEl) ListPy(size gk.Size) DialogEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e DialogEl) ListSize(size gk.Size) DialogEl { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e DialogEl) SizeWith(size gk.Size) DialogEl { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e DialogEl) TableCellSize(size gk.Size) DialogEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
 
 // DialogActionEl is gpui_kit::component::dialog::DialogAction.
 type DialogActionEl struct{ rt.El }
@@ -3448,6 +3593,88 @@ func (e DialogContentEl) W(length gk.Length) DialogContentEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e DialogContentEl) ButtonTextSize(size gk.Size) DialogContentEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e DialogContentEl) InputH(size gk.Size) DialogContentEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e DialogContentEl) InputPl(size gk.Size) DialogContentEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e DialogContentEl) InputPr(size gk.Size) DialogContentEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e DialogContentEl) InputPx(size gk.Size) DialogContentEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e DialogContentEl) InputPy(size gk.Size) DialogContentEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e DialogContentEl) InputSize(size gk.Size) DialogContentEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e DialogContentEl) InputTextSize(size gk.Size) DialogContentEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e DialogContentEl) ListPx(size gk.Size) DialogContentEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e DialogContentEl) ListPy(size gk.Size) DialogContentEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e DialogContentEl) ListSize(size gk.Size) DialogContentEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e DialogContentEl) SizeWith(size gk.Size) DialogContentEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e DialogContentEl) TableCellSize(size gk.Size) DialogContentEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // DialogDescriptionEl is gpui_kit::component::dialog::DialogDescription.
 type DialogDescriptionEl struct{ rt.ElAnimatableElement }
 
@@ -4520,6 +4747,88 @@ func (e DialogDescriptionEl) W(length gk.Length) DialogDescriptionEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e DialogDescriptionEl) ButtonTextSize(size gk.Size) DialogDescriptionEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e DialogDescriptionEl) InputH(size gk.Size) DialogDescriptionEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e DialogDescriptionEl) InputPl(size gk.Size) DialogDescriptionEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e DialogDescriptionEl) InputPr(size gk.Size) DialogDescriptionEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e DialogDescriptionEl) InputPx(size gk.Size) DialogDescriptionEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e DialogDescriptionEl) InputPy(size gk.Size) DialogDescriptionEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e DialogDescriptionEl) InputSize(size gk.Size) DialogDescriptionEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e DialogDescriptionEl) InputTextSize(size gk.Size) DialogDescriptionEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e DialogDescriptionEl) ListPx(size gk.Size) DialogDescriptionEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e DialogDescriptionEl) ListPy(size gk.Size) DialogDescriptionEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e DialogDescriptionEl) ListSize(size gk.Size) DialogDescriptionEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e DialogDescriptionEl) SizeWith(size gk.Size) DialogDescriptionEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e DialogDescriptionEl) TableCellSize(size gk.Size) DialogDescriptionEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // DialogFooterEl is gpui_kit::component::dialog::DialogFooter.
 type DialogFooterEl struct{ rt.ElAnimatableElement }
 
@@ -5516,6 +5825,88 @@ func (e DialogFooterEl) Top(length gk.Length) DialogFooterEl {
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e DialogFooterEl) W(length gk.Length) DialogFooterEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e DialogFooterEl) ButtonTextSize(size gk.Size) DialogFooterEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e DialogFooterEl) InputH(size gk.Size) DialogFooterEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e DialogFooterEl) InputPl(size gk.Size) DialogFooterEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e DialogFooterEl) InputPr(size gk.Size) DialogFooterEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e DialogFooterEl) InputPx(size gk.Size) DialogFooterEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e DialogFooterEl) InputPy(size gk.Size) DialogFooterEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e DialogFooterEl) InputSize(size gk.Size) DialogFooterEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e DialogFooterEl) InputTextSize(size gk.Size) DialogFooterEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e DialogFooterEl) ListPx(size gk.Size) DialogFooterEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e DialogFooterEl) ListPy(size gk.Size) DialogFooterEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e DialogFooterEl) ListSize(size gk.Size) DialogFooterEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e DialogFooterEl) SizeWith(size gk.Size) DialogFooterEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e DialogFooterEl) TableCellSize(size gk.Size) DialogFooterEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
 
 // DialogHeaderEl is gpui_kit::component::dialog::DialogHeader.
 type DialogHeaderEl struct{ rt.ElAnimatableElement }
@@ -6514,6 +6905,88 @@ func (e DialogHeaderEl) Top(length gk.Length) DialogHeaderEl {
 // W calls <E as gpui_kit::Styled>::w.
 func (e DialogHeaderEl) W(length gk.Length) DialogHeaderEl { tStyledW(rt.N(e.Core), length); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e DialogHeaderEl) ButtonTextSize(size gk.Size) DialogHeaderEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e DialogHeaderEl) InputH(size gk.Size) DialogHeaderEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e DialogHeaderEl) InputPl(size gk.Size) DialogHeaderEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e DialogHeaderEl) InputPr(size gk.Size) DialogHeaderEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e DialogHeaderEl) InputPx(size gk.Size) DialogHeaderEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e DialogHeaderEl) InputPy(size gk.Size) DialogHeaderEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e DialogHeaderEl) InputSize(size gk.Size) DialogHeaderEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e DialogHeaderEl) InputTextSize(size gk.Size) DialogHeaderEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e DialogHeaderEl) ListPx(size gk.Size) DialogHeaderEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e DialogHeaderEl) ListPy(size gk.Size) DialogHeaderEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e DialogHeaderEl) ListSize(size gk.Size) DialogHeaderEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e DialogHeaderEl) SizeWith(size gk.Size) DialogHeaderEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e DialogHeaderEl) TableCellSize(size gk.Size) DialogHeaderEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // DialogTitleEl is gpui_kit::component::dialog::DialogTitle.
 type DialogTitleEl struct{ rt.ElAnimatableElement }
 
@@ -7465,3 +7938,85 @@ func (e DialogTitleEl) Top(length gk.Length) DialogTitleEl {
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e DialogTitleEl) W(length gk.Length) DialogTitleEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e DialogTitleEl) ButtonTextSize(size gk.Size) DialogTitleEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e DialogTitleEl) InputH(size gk.Size) DialogTitleEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e DialogTitleEl) InputPl(size gk.Size) DialogTitleEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e DialogTitleEl) InputPr(size gk.Size) DialogTitleEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e DialogTitleEl) InputPx(size gk.Size) DialogTitleEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e DialogTitleEl) InputPy(size gk.Size) DialogTitleEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e DialogTitleEl) InputSize(size gk.Size) DialogTitleEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e DialogTitleEl) InputTextSize(size gk.Size) DialogTitleEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e DialogTitleEl) ListPx(size gk.Size) DialogTitleEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e DialogTitleEl) ListPy(size gk.Size) DialogTitleEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e DialogTitleEl) ListSize(size gk.Size) DialogTitleEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e DialogTitleEl) SizeWith(size gk.Size) DialogTitleEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e DialogTitleEl) TableCellSize(size gk.Size) DialogTitleEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

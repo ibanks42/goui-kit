@@ -926,6 +926,88 @@ func (e AccordionEl) Top(length gk.Length) AccordionEl { tStyledTop(rt.N(e.Core)
 // W calls <E as gpui_kit::Styled>::w.
 func (e AccordionEl) W(length gk.Length) AccordionEl { tStyledW(rt.N(e.Core), length); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e AccordionEl) ButtonTextSize(size gk.Size) AccordionEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e AccordionEl) InputH(size gk.Size) AccordionEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e AccordionEl) InputPl(size gk.Size) AccordionEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e AccordionEl) InputPr(size gk.Size) AccordionEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e AccordionEl) InputPx(size gk.Size) AccordionEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e AccordionEl) InputPy(size gk.Size) AccordionEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e AccordionEl) InputSize(size gk.Size) AccordionEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e AccordionEl) InputTextSize(size gk.Size) AccordionEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e AccordionEl) ListPx(size gk.Size) AccordionEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e AccordionEl) ListPy(size gk.Size) AccordionEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e AccordionEl) ListSize(size gk.Size) AccordionEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e AccordionEl) SizeWith(size gk.Size) AccordionEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e AccordionEl) TableCellSize(size gk.Size) AccordionEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // AccordionItemEl is gpui_kit::component::accordion::AccordionItem.
 type AccordionItemEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -2039,5 +2121,87 @@ func (e AccordionItemEl) Top(length gk.Length) AccordionItemEl {
 // W calls <E as gpui_kit::Styled>::w.
 func (e AccordionItemEl) W(length gk.Length) AccordionItemEl {
 	tStyledW(rt.N(e.Core), length)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e AccordionItemEl) ButtonTextSize(size gk.Size) AccordionItemEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e AccordionItemEl) InputH(size gk.Size) AccordionItemEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e AccordionItemEl) InputPl(size gk.Size) AccordionItemEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e AccordionItemEl) InputPr(size gk.Size) AccordionItemEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e AccordionItemEl) InputPx(size gk.Size) AccordionItemEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e AccordionItemEl) InputPy(size gk.Size) AccordionItemEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e AccordionItemEl) InputSize(size gk.Size) AccordionItemEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e AccordionItemEl) InputTextSize(size gk.Size) AccordionItemEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e AccordionItemEl) ListPx(size gk.Size) AccordionItemEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e AccordionItemEl) ListPy(size gk.Size) AccordionItemEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e AccordionItemEl) ListSize(size gk.Size) AccordionItemEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e AccordionItemEl) SizeWith(size gk.Size) AccordionItemEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e AccordionItemEl) TableCellSize(size gk.Size) AccordionItemEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }

@@ -67,7 +67,7 @@ func editorPagesInit(a *App, cx *gk.Cx) {
 	p.number = editor.NewInputState(cx).DefaultValue("4").Build()
 	p.plus = gk.NewRowSource(cx, 1, editorRowLabel("+"), gk.Initial(1))
 	p.minus = gk.NewRowSource(cx, 1, editorRowLabel("-"), gk.Initial(1))
-	p.scroller = kit.NewMessageScrollerState(cx, editorMessages)
+	p.scroller = kit.NewMessageScrollerState(cx, editorMessages).Build()
 	p.messages = gk.NewRowSource(cx, editorMessages, func(cx *gk.Cx, at gk.RowAt) gk.Element {
 		return kit.Label(fmt.Sprintf("message %d", at.Row))
 	}, gk.Initial(editorMessages))

@@ -80,15 +80,6 @@ struct LazyRow {
     row: Option<(Vec<u8>, Rc<dyn Fn(&mut Vec<u8>)>)>,
 }
 
-#[cfg(not(feature = "gpui-fast"))]
-impl IntoElement for LazyRow {
-    type Element = Self;
-
-    fn into_element(self) -> Self {
-        self
-    }
-}
-
 impl Element for LazyRow {
     type RequestLayoutState = AnyElement;
     type PrepaintState = ();
@@ -453,15 +444,6 @@ pub fn host_node(dx: &mut genapi::Dx, args: u32, _first: u32) -> Option<AnyEleme
     let handler = (r.u8() != 0).then(|| dx.handler(r));
     HOSTS.with(|h| h.set(h.get() + 1));
     Some(BlockHost { id, blocks, flows, context, decorations, handler, _keep: dx.pin() }.into_any_element())
-}
-
-#[cfg(not(feature = "gpui-fast"))]
-impl IntoElement for BlockHost {
-    type Element = Self;
-
-    fn into_element(self) -> Self {
-        self
-    }
 }
 
 impl Element for BlockHost {

@@ -67,6 +67,18 @@ func (e SwitchEl) Label(label editor.TextInto) SwitchEl {
 	return e
 }
 
+// Set which side of the switch track the label appears on.
+//
+// Defaults to `Right`. In right-to-left layouts, placement mirrors logically so `Right` remains
+// after the track and `Left` remains before it.
+//
+// LabelSide calls <gpui_kit::component::switch::Switch>::label_side.
+func (e SwitchEl) LabelSide(side gk.Side) SwitchEl {
+	o := rt.Op(rt.N(e.Core), 266)
+	o.U16(uint16(side))
+	return e
+}
+
 // Handle a requested checked value from pointer or keyboard activation.
 //
 // This is a controlled value: the owner must write the requested value for it to show. Disabled
@@ -910,5 +922,60 @@ func (e SwitchEl) Disabled(disabled bool) SwitchEl {
 // FocusRing calls <E as gpui_kit::base::FocusableExt>::focus_ring.
 func (e SwitchEl) FocusRing(enabled bool) SwitchEl {
 	tFocusableExtFocusRing(rt.N(e.Core), enabled)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SwitchEl) ButtonTextSize(size gk.Size) SwitchEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SwitchEl) InputH(size gk.Size) SwitchEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SwitchEl) InputPl(size gk.Size) SwitchEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SwitchEl) InputPr(size gk.Size) SwitchEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SwitchEl) InputPx(size gk.Size) SwitchEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SwitchEl) InputPy(size gk.Size) SwitchEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SwitchEl) InputSize(size gk.Size) SwitchEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SwitchEl) InputTextSize(size gk.Size) SwitchEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SwitchEl) ListPx(size gk.Size) SwitchEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SwitchEl) ListPy(size gk.Size) SwitchEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SwitchEl) ListSize(size gk.Size) SwitchEl { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SwitchEl) SizeWith(size gk.Size) SwitchEl { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SwitchEl) TableCellSize(size gk.Size) SwitchEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }

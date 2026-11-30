@@ -836,7 +836,8 @@ func (s DiffState) ScrollToFile(cx *gk.Cx, path string) {
 	rt.StateSet(cx, o)
 }
 
-// Reveals and scrolls to a source line, expanding its file and hidden context if needed.
+// Reveals and scrolls to a source line, expanding its file and hidden context if needed. The line
+// lands below the pinned file header, not under it.
 //
 // ScrollToLine calls <gpui_kit::component::diff::DiffState>::scroll_to_line.
 func (s DiffState) ScrollToLine(cx *gk.Cx, position DiffLinePosition) {
@@ -1207,6 +1208,8 @@ func (s DisplayMap) BufferLineToDisplayRow(cx *gk.Cx, line int) int {
 // Get the display row range for a buffer line: [start, end) Returns None if the buffer line is
 // completely hidden
 //
+// The range holds the rows of the line's text, not its spacers.
+//
 // BufferLineToDisplayRowRange calls <gpui_kit::base::input::DisplayMap>::buffer_line_to_display_row_range.
 func (s DisplayMap) BufferLineToDisplayRowRange(cx *gk.Cx, line int) gk.Option[gk.Range] {
 	rt.UseBaseInput()
@@ -1231,6 +1234,8 @@ func (s DisplayMap) BufferPosToDisplayPos(cx *gk.Cx, pos BufferPoint) DisplayPoi
 
 // Convert display position to buffer position
 //
+// A spacer row is read as the nearest row of the line it stands beside.
+//
 // DisplayPosToBufferPos calls <gpui_kit::base::input::DisplayMap>::display_pos_to_buffer_pos.
 func (s DisplayMap) DisplayPosToBufferPos(cx *gk.Cx, pos DisplayPoint) BufferPoint {
 	rt.UseBaseInput()
@@ -1241,7 +1246,7 @@ func (s DisplayMap) DisplayPosToBufferPos(cx *gk.Cx, pos DisplayPoint) BufferPoi
 	return rdBufferPoint(r)
 }
 
-// Get total number of visible display rows
+// Get total number of visible display rows, spacer rows included
 //
 // DisplayRowCount calls <gpui_kit::base::input::DisplayMap>::display_row_count.
 func (s DisplayMap) DisplayRowCount(cx *gk.Cx) int {
@@ -1254,6 +1259,8 @@ func (s DisplayMap) DisplayRowCount(cx *gk.Cx) int {
 
 // Get the buffer line for a given display row
 //
+// A spacer row belongs to the line it stands beside.
+//
 // DisplayRowToBufferLine calls <gpui_kit::base::input::DisplayMap>::display_row_to_buffer_line.
 func (s DisplayMap) DisplayRowToBufferLine(cx *gk.Cx, displayRow int) int {
 	rt.UseBaseInput()
@@ -1264,7 +1271,7 @@ func (s DisplayMap) DisplayRowToBufferLine(cx *gk.Cx, displayRow int) int {
 	return int(r.U64())
 }
 
-// Convert a display row to a wrap row.
+// Convert a display row to a wrap row. Returns None for a spacer row.
 //
 // DisplayRowToWrapRow calls <gpui_kit::base::input::DisplayMap>::display_row_to_wrap_row.
 func (s DisplayMap) DisplayRowToWrapRow(cx *gk.Cx, displayRow int) gk.Option[int] {
@@ -1323,6 +1330,19 @@ func (s DisplayMap) IsFoldedAt(cx *gk.Cx, startLine int) bool {
 	return r.Bool()
 }
 
+// Whether a display row is a spacer row: a blank row that holds no text, standing above or below a
+// line. See `Spacer`.
+//
+// IsSpacerRow calls <gpui_kit::base::input::DisplayMap>::is_spacer_row.
+func (s DisplayMap) IsSpacerRow(cx *gk.Cx, displayRow int) bool {
+	rt.UseBaseInput()
+	o := rt.NewReq(1808)
+	o.U64(rt.H(s.HCore))
+	rt.PutUsize(o, displayRow)
+	r := rt.ObjGet(rt.H(s.HCore), cx, o)
+	return r.Bool()
+}
+
 // Find the nearest visible display row for a given wrap row.
 //
 // NearestVisibleDisplayRow calls <gpui_kit::base::input::DisplayMap>::nearest_visible_display_row.
@@ -1344,6 +1364,22 @@ func (s DisplayMap) Text(cx *gk.Cx) string {
 	o.U64(rt.H(s.HCore))
 	r := rt.ObjGet(rt.H(s.HCore), cx, o)
 	return r.Str()
+}
+
+// A number that changes whenever a buffer line may have taken different display rows: an edit, a
+// rewrap, a change of folds or of spacers.
+//
+// Compare versions for equality on the same map to invalidate cached queries. The counter can
+// wrap; it is not a document revision or a count of edits. Scrolling and inline completion ghost
+// lines do not change it, nor does a `SpacerProvider` answering with the spacers already shown.
+//
+// Version calls <gpui_kit::base::input::DisplayMap>::version.
+func (s DisplayMap) Version(cx *gk.Cx) int {
+	rt.UseBaseInput()
+	o := rt.NewReq(1809)
+	o.U64(rt.H(s.HCore))
+	r := rt.ObjGet(rt.H(s.HCore), cx, o)
+	return int(r.U64())
 }
 
 // Calculate how many wrap rows of a buffer line are visible (not folded)
@@ -1565,6 +1601,32 @@ func (s State) ContextMenuCapabilities(cx *gk.Cx) InputContextMenuCapabilitiesRe
 	return InputContextMenuCapabilitiesRead{HCore: rt.MkH(r.U64())}
 }
 
+// Get what the pointer was over at the right-click that last opened the context menu, as `HitTest`
+// told it then.
+//
+// A custom context menu reads this to tell a right-click on the gutter from one on the text, and
+// which row it was beside.
+//
+// ContextMenuHit calls <gpui_kit::base::input::EditorState>::context_menu_hit.
+func (s State) ContextMenuHit(cx *gk.Cx) gk.Option[InputHit] {
+	rt.UseBaseInput()
+	o := rt.NewReq(1810)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) InputHit { return rdInputHit(r) })
+}
+
+// The misspelled word the context menu was last opened on, if it was opened on one.
+//
+// ContextMenuMisspelling calls <gpui_kit::base::input::EditorState>::context_menu_misspelling.
+func (s State) ContextMenuMisspelling(cx *gk.Cx) gk.Option[Misspelling] {
+	rt.UseBaseInput()
+	o := rt.NewReq(1811)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) Misspelling { return rdMisspelling(r) })
+}
+
 // Get byte offset of the text under the pointer at the right-click that last opened the context
 // menu.
 //
@@ -1739,6 +1801,16 @@ func (s State) DisplayMapIsFoldedAt(cx *gk.Cx, startLine int) bool {
 	return r.Bool()
 }
 
+// DisplayMapIsSpacerRow calls (|s: &gpui_kit::base::input::EditorState, a0| <gpui_kit::base::input::DisplayMap>::is_spacer_row(<gpui_kit::base::input::EditorState>::display_map(s), a0)).
+func (s State) DisplayMapIsSpacerRow(cx *gk.Cx, displayRow int) bool {
+	rt.UseBaseInput()
+	o := rt.NewReq(1812)
+	o.U64(rt.H(s.HCore))
+	rt.PutUsize(o, displayRow)
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return r.Bool()
+}
+
 // DisplayMapNearestVisibleDisplayRow calls (|s: &gpui_kit::base::input::EditorState, a0| <gpui_kit::base::input::DisplayMap>::nearest_visible_display_row(<gpui_kit::base::input::EditorState>::display_map(s), a0)).
 func (s State) DisplayMapNearestVisibleDisplayRow(cx *gk.Cx, wrapRow int) int {
 	rt.UseBaseInput()
@@ -1756,6 +1828,15 @@ func (s State) DisplayMapText(cx *gk.Cx) string {
 	o.U64(rt.H(s.HCore))
 	r := rt.StateGet(rt.H(s.HCore), cx, o)
 	return r.Str()
+}
+
+// DisplayMapVersion calls (|s: &gpui_kit::base::input::EditorState| <gpui_kit::base::input::DisplayMap>::version(<gpui_kit::base::input::EditorState>::display_map(s))).
+func (s State) DisplayMapVersion(cx *gk.Cx) int {
+	rt.UseBaseInput()
+	o := rt.NewReq(1813)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return int(r.U64())
 }
 
 // DisplayMapVisibleWrapRowCountForBufferLine calls (|s: &gpui_kit::base::input::EditorState, a0| <gpui_kit::base::input::DisplayMap>::visible_wrap_row_count_for_buffer_line(<gpui_kit::base::input::EditorState>::display_map(s), a0)).
@@ -1807,6 +1888,21 @@ func (s State) HasOverlayActionHandler(cx *gk.Cx) bool {
 	return r.Bool()
 }
 
+// Return what `position`, in window coordinates, is over, as last painted.
+//
+// A point on a spacer row is beside the row of text it stands by, as for a click. Returns `None`
+// before the first paint and outside the input.
+//
+// HitTest calls <gpui_kit::base::input::EditorState>::hit_test.
+func (s State) HitTest(cx *gk.Cx, position gk.GpuiPoint) gk.Option[InputHit] {
+	rt.UseBaseInput()
+	o := rt.NewReq(1814)
+	o.U64(rt.H(s.HCore))
+	putGpuiPoint(o, position)
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) InputHit { return rdInputHit(r) })
+}
+
 // HoverPopover calls <gpui_kit::base::input::EditorState>::hover_popover.
 func (s State) HoverPopover(cx *gk.Cx) gk.Option[HoverPopoverState] {
 	rt.UseBaseInput()
@@ -1831,6 +1927,17 @@ func (s State) InputBounds(cx *gk.Cx) gk.Bounds {
 func (s State) IsCodeEditor(cx *gk.Cx) bool {
 	rt.UseBaseInput()
 	o := rt.NewReq(424)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return r.Bool()
+}
+
+// Returns true if an IME composition is currently in progress.
+//
+// IsComposing calls <gpui_kit::base::input::EditorState>::is_composing.
+func (s State) IsComposing(cx *gk.Cx) bool {
+	rt.UseBaseInput()
+	o := rt.NewReq(1815)
 	o.U64(rt.H(s.HCore))
 	r := rt.StateGet(rt.H(s.HCore), cx, o)
 	return r.Bool()
@@ -1969,6 +2076,22 @@ func (s State) RangeToBounds(cx *gk.Cx, range_ gk.Range) gk.Option[gk.Bounds] {
 	return rt.RdOpt(r, func(r *rt.Reader) gk.Bounds { return rdBounds(r) })
 }
 
+// Return the rendered bounds of a zero-based buffer row, across its soft wraps.
+//
+// The bounds span the input from the gutter to the right edge, and follow the row down past inline
+// completion ghost lines above it. Returns `None` when the row is not currently laid out or
+// visible.
+//
+// RowBounds calls <gpui_kit::base::input::EditorState>::row_bounds.
+func (s State) RowBounds(cx *gk.Cx, row int) gk.Option[gk.Bounds] {
+	rt.UseBaseInput()
+	o := rt.NewReq(1817)
+	o.U64(rt.H(s.HCore))
+	rt.PutUsize(o, row)
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) gk.Bounds { return rdBounds(r) })
+}
+
 // Current scroll offset of the editor viewport.
 //
 // ScrollOffset calls <gpui_kit::base::input::EditorState>::scroll_offset.
@@ -2094,9 +2217,11 @@ func (s State) TextInputConfiguration(cx *gk.Cx) gk.TextInputConfiguration {
 
 // Horizontal offset from the content area's left edge to unscrolled source text.
 //
-// Includes the laid-out gap, line numbers, folding controls, and gutter decorations. Excludes
-// input-frame padding, horizontal scrolling, and text alignment. For left-aligned text, add this
-// to the content area's origin and the horizontal scroll offset to recover the text origin.
+// With the gutter on the left, includes the laid-out gap, line numbers, folding controls, and
+// gutter decorations; with it on the right, only the clearance kept from a scrollbar on the left.
+// Excludes input-frame padding, horizontal scrolling, and text alignment. For left-aligned text,
+// add this to the content area's origin and the horizontal scroll offset to recover the text
+// origin.
 //
 // Returns `None` before the first layout. Like `RangeToBounds`, this describes the most recent
 // layout; render again after changing gutter settings or typography before using it to align a
@@ -2228,6 +2353,29 @@ func (s State) CreateGutterDecorationsCollection(cx *gk.Cx, decorations []Gutter
 	}
 	r := rt.StateCall(rt.H(s.HCore), cx, o)
 	return GutterDecorationCollection{HCore: rt.MkH(r.U64())}
+}
+
+// Create an independently owned collection of line decorations, supplied by `provider`.
+//
+// The provider is asked for the visible rows on every frame. Unlike text and range decorations,
+// rows are not tracked across edits: the provider answers for the text as it is when asked.
+//
+// A background spans the whole row, gutter included, across its soft wraps, under the active line,
+// indent guides, selections and text. A gutter icon is painted in a column of its own, `Icons`,
+// only while the line numbers are shown and its provider says it has gutter icons: square, sized
+// from the line height and centred on its row. In the default order the column sits between the
+// line numbers and the outer edge of the gutter; `GutterOrder` can move it nearer the text. Later
+// collections paint over earlier ones. Neither affects hit testing or focus. Collections live
+// until explicitly disposed or the editor is dropped.
+//
+// CreateLineDecorationsCollection calls <gpui_kit::base::input::EditorState>::create_line_decorations_collection.
+func (s State) CreateLineDecorationsCollection(cx *gk.Cx, provider gk.RowSource) LineDecorationCollection {
+	rt.UseBaseInput()
+	o := rt.NewReq(1845)
+	o.U64(rt.H(s.HCore))
+	o.U64(rt.Held(rt.H(provider.HCore)))
+	r := rt.StateCall(rt.H(s.HCore), cx, o)
+	return LineDecorationCollection{HCore: rt.MkH(r.U64())}
 }
 
 // Create a collection of marks on the vertical scrollbar track, Monaco's overview ruler.
@@ -2681,6 +2829,19 @@ func (s State) Refresh(cx *gk.Cx) {
 	rt.StateSet(cx, o)
 }
 
+// Ask the spacer provider again during the next layout.
+//
+// The editor asks by itself after its own rows change; call this when something the answer depends
+// on changes elsewhere, such as the rows of another editor this one is padded against.
+//
+// RefreshSpacers calls <gpui_kit::base::input::EditorState>::refresh_spacers.
+func (s State) RefreshSpacers(cx *gk.Cx) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1816)
+	o.U64(rt.H(s.HCore))
+	rt.StateSet(cx, o)
+}
+
 // Replace text at the current cursor position.
 //
 // And the cursor will be moved to the end of replaced text.
@@ -2894,6 +3055,31 @@ func (s State) SetGutterDecorationsWidth(cx *gk.Cx, width float32) {
 	o := rt.NewReq(452)
 	o.U64(rt.H(s.HCore))
 	o.F32(width)
+	rt.StateSet(cx, o)
+}
+
+// See `GutterOrder`.
+//
+// SetGutterOrder calls <gpui_kit::base::input::EditorState>::set_gutter_order.
+func (s State) SetGutterOrder(cx *gk.Cx, columns []GutterColumn) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1818)
+	o.U64(rt.H(s.HCore))
+	o.U32(uint32(len(columns)))
+	for _, x0 := range columns {
+		o.U16(uint16(x0))
+	}
+	rt.StateSet(cx, o)
+}
+
+// See `GutterSide`.
+//
+// SetGutterSide calls <gpui_kit::base::input::EditorState>::set_gutter_side.
+func (s State) SetGutterSide(cx *gk.Cx, side gk.Side) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1819)
+	o.U64(rt.H(s.HCore))
+	o.U16(uint16(side))
 	rt.StateSet(cx, o)
 }
 
@@ -3177,6 +3363,42 @@ func (s State) SetSoftWrap(cx *gk.Cx, wrap bool) {
 	rt.StateSet(cx, o)
 }
 
+// Set the provider of this editor's spacers, or `None` to show none.
+//
+// The provider is asked during the next layout, after the text has been wrapped to the editor's
+// width, so it can read how many rows each line takes from `DisplayMap` - of this editor and of
+// another one it pads against.
+//
+// SetSpacerProvider calls <gpui_kit::base::input::EditorState>::set_spacer_provider.
+func (s State) SetSpacerProvider(cx *gk.Cx, provider gk.Option[gk.RowSource]) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1846)
+	o.U64(rt.H(s.HCore))
+	if x0, ok := provider.Get(); ok {
+		o.U8(1)
+		o.U64(rt.Held(rt.H(x0.HCore)))
+	} else {
+		o.U8(0)
+	}
+	rt.StateSet(cx, o)
+}
+
+// Check the input's spelling with `checker`, or with `None` not at all.
+//
+// SetSpellChecker calls <gpui_kit::base::input::EditorState>::set_spell_checker.
+func (s State) SetSpellChecker(cx *gk.Cx, checker gk.Option[gk.RowSource]) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1847)
+	o.U64(rt.H(s.HCore))
+	if x0, ok := checker.Get(); ok {
+		o.U8(1)
+		o.U64(rt.Held(rt.H(x0.HCore)))
+	} else {
+		o.U8(0)
+	}
+	rt.StateSet(cx, o)
+}
+
 // SetSubmitOnEnter calls <gpui_kit::base::input::EditorState>::set_submit_on_enter.
 func (s State) SetSubmitOnEnter(cx *gk.Cx, submit bool) {
 	rt.UseBaseInput()
@@ -3245,6 +3467,25 @@ func (s State) SetWrappingIndent(cx *gk.Cx, wrappingIndent WrappingIndent) {
 func (s State) ShowCompletions(cx *gk.Cx) {
 	rt.UseBaseInput()
 	o := rt.NewReq(470)
+	o.U64(rt.H(s.HCore))
+	rt.StateSet(cx, o)
+}
+
+// Ask the `HoverProvider` about the caret and open the hover popover there, as resting the mouse
+// on the text does. Focuses the editor.
+//
+// There is no default keybinding; applications can dispatch `ShowHover` in the `Input && mode ==
+// editor` context or call this method from a command.
+//
+// The popover is shown without the mouse delay. Escape, editing, moving the caret and losing focus
+// close it, and a late answer is dropped once any of those happened. Disabled editors, editors
+// without a provider and IME preedit issue no request; a popover already open for the symbol under
+// the caret is left as it is.
+//
+// ShowHover calls <gpui_kit::base::input::EditorState>::show_hover.
+func (s State) ShowHover(cx *gk.Cx) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1820)
 	o.U64(rt.H(s.HCore))
 	rt.StateSet(cx, o)
 }
@@ -3410,6 +3651,36 @@ func (b StateBuilder) GutterDecorationsWidth(width float32) StateBuilder {
 	return b
 }
 
+// The order of the gutter's columns from the text outward, default is `GutterColumn::FoldIcons,
+// GutterColumn::LineNumbers, GutterColumn::Icons, GutterColumn::Decorations`.
+//
+// A column left out follows the listed ones in its default order, and a repeated one is ignored.
+// The order holds on either side.
+//
+// GutterOrder calls <gpui_kit::base::input::EditorState>::gutter_order.
+func (b StateBuilder) GutterOrder(columns []GutterColumn) StateBuilder {
+	o := b.sb.Op(16)
+	o.U32(uint32(len(columns)))
+	for _, x0 := range columns {
+		o.U16(uint16(x0))
+	}
+	return b
+}
+
+// The side of the gutter with the line numbers and fold icons, default is `Left`.
+//
+// `Right` is for the left pane of a side-by-side diff, so that both gutters face the center and
+// corresponding line numbers sit next to each other. On the right, the gutter is mirrored: its
+// columns keep their order from the text outward, see `GutterOrder`, and the line numbers are
+// aligned toward the text. A vertical scrollbar on the same side stays outermost.
+//
+// GutterSide calls <gpui_kit::base::input::EditorState>::gutter_side.
+func (b StateBuilder) GutterSide(side gk.Side) StateBuilder {
+	o := b.sb.Op(17)
+	o.U16(uint16(side))
+	return b
+}
+
 // Set the action a software keyboard shows on its enter key, like Search or Send. Pressing it
 // still emits `PressEnter`.
 //
@@ -3490,8 +3761,9 @@ func (b StateBuilder) ScrollBounce(scrollBounce bool) StateBuilder {
 
 // The placement of the scrollbars, default is `BottomRight`.
 //
-// On the left, the vertical scrollbar sits on the input's left edge, over the line numbers. At the
-// top, the horizontal scrollbar overlays the first line, as at the bottom it overlays the last.
+// On the left, the vertical scrollbar sits on the input's left edge, over the gutter when that is
+// on the left too; otherwise the text keeps clear of it. At the top, the horizontal scrollbar
+// overlays the first line, as at the bottom it overlays the last.
 //
 // ScrollbarPlacement calls <gpui_kit::base::input::EditorState>::scrollbar_placement.
 func (b StateBuilder) ScrollbarPlacement(placement gk.ScrollbarPlacement) StateBuilder {
@@ -3511,6 +3783,15 @@ func (b StateBuilder) ScrollbarPlacement(placement gk.ScrollbarPlacement) StateB
 func (b StateBuilder) Searchable(searchable bool) StateBuilder {
 	o := b.sb.Op(13)
 	o.Bool(searchable)
+	return b
+}
+
+// Check the input's spelling with `checker`.
+//
+// SpellChecker calls <gpui_kit::base::input::EditorState>::spell_checker.
+func (b StateBuilder) SpellChecker(checker gk.RowSource) StateBuilder {
+	o := b.sb.Op(18)
+	o.U64(rt.Held(rt.H(checker.HCore)))
 	return b
 }
 
@@ -4083,6 +4364,15 @@ func (s InputPresentation) FocusHandle(cx *gk.Cx) gk.FocusHandle {
 	return gk.FocusHandle{HCore: rt.MkH(r.U64())}
 }
 
+// GutterSide calls <gpui_kit::base::input::InputPresentation>::gutter_side.
+func (s InputPresentation) GutterSide(cx *gk.Cx) gk.Side {
+	rt.UseBaseInput()
+	o := rt.NewReq(1821)
+	o.U64(rt.H(s.HCore))
+	r := rt.ObjGet(rt.H(s.HCore), cx, o)
+	return gk.Side(r.U16())
+}
+
 // IsCodeEditor calls <gpui_kit::base::input::InputPresentation>::is_code_editor.
 func (s InputPresentation) IsCodeEditor(cx *gk.Cx) bool {
 	rt.UseBaseInput()
@@ -4213,6 +4503,32 @@ func (s InputState) ContextMenuCapabilities(cx *gk.Cx) InputContextMenuCapabilit
 	return InputContextMenuCapabilitiesRead{HCore: rt.MkH(r.U64())}
 }
 
+// Get what the pointer was over at the right-click that last opened the context menu, as `HitTest`
+// told it then.
+//
+// A custom context menu reads this to tell a right-click on the gutter from one on the text, and
+// which row it was beside.
+//
+// ContextMenuHit calls <gpui_kit::base::input::InputState>::context_menu_hit.
+func (s InputState) ContextMenuHit(cx *gk.Cx) gk.Option[InputHit] {
+	rt.UseBaseInput()
+	o := rt.NewReq(1822)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) InputHit { return rdInputHit(r) })
+}
+
+// The misspelled word the context menu was last opened on, if it was opened on one.
+//
+// ContextMenuMisspelling calls <gpui_kit::base::input::InputState>::context_menu_misspelling.
+func (s InputState) ContextMenuMisspelling(cx *gk.Cx) gk.Option[Misspelling] {
+	rt.UseBaseInput()
+	o := rt.NewReq(1823)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) Misspelling { return rdMisspelling(r) })
+}
+
 // Get byte offset of the text under the pointer at the right-click that last opened the context
 // menu.
 //
@@ -4250,6 +4566,17 @@ func (s InputState) CursorPosition(cx *gk.Cx) gk.LspPosition {
 	o.U64(rt.H(s.HCore))
 	r := rt.StateGet(rt.H(s.HCore), cx, o)
 	return rt.RdLspPosition(r)
+}
+
+// The input's text decorations, as last set and moved by edits since.
+//
+// Decorations calls <gpui_kit::base::input::InputState>::decorations.
+func (s InputState) Decorations(cx *gk.Cx) []TextDecoration {
+	rt.UseBaseInput()
+	o := rt.NewReq(1824)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdList(r, func(r *rt.Reader) TextDecoration { return rdTextDecoration(r) })
 }
 
 // DiagnosticPopover calls <gpui_kit::base::input::InputState>::diagnostic_popover.
@@ -4387,6 +4714,16 @@ func (s InputState) DisplayMapIsFoldedAt(cx *gk.Cx, startLine int) bool {
 	return r.Bool()
 }
 
+// DisplayMapIsSpacerRow calls (|s: &gpui_kit::base::input::InputState, a0| <gpui_kit::base::input::DisplayMap>::is_spacer_row(<gpui_kit::base::input::InputState>::display_map(s), a0)).
+func (s InputState) DisplayMapIsSpacerRow(cx *gk.Cx, displayRow int) bool {
+	rt.UseBaseInput()
+	o := rt.NewReq(1825)
+	o.U64(rt.H(s.HCore))
+	rt.PutUsize(o, displayRow)
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return r.Bool()
+}
+
 // DisplayMapNearestVisibleDisplayRow calls (|s: &gpui_kit::base::input::InputState, a0| <gpui_kit::base::input::DisplayMap>::nearest_visible_display_row(<gpui_kit::base::input::InputState>::display_map(s), a0)).
 func (s InputState) DisplayMapNearestVisibleDisplayRow(cx *gk.Cx, wrapRow int) int {
 	rt.UseBaseInput()
@@ -4404,6 +4741,15 @@ func (s InputState) DisplayMapText(cx *gk.Cx) string {
 	o.U64(rt.H(s.HCore))
 	r := rt.StateGet(rt.H(s.HCore), cx, o)
 	return r.Str()
+}
+
+// DisplayMapVersion calls (|s: &gpui_kit::base::input::InputState| <gpui_kit::base::input::DisplayMap>::version(<gpui_kit::base::input::InputState>::display_map(s))).
+func (s InputState) DisplayMapVersion(cx *gk.Cx) int {
+	rt.UseBaseInput()
+	o := rt.NewReq(1826)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return int(r.U64())
 }
 
 // DisplayMapVisibleWrapRowCountForBufferLine calls (|s: &gpui_kit::base::input::InputState, a0| <gpui_kit::base::input::DisplayMap>::visible_wrap_row_count_for_buffer_line(<gpui_kit::base::input::InputState>::display_map(s), a0)).
@@ -4435,6 +4781,21 @@ func (s InputState) DisplayMapWrapRowToDisplayRow(cx *gk.Cx, wrapRow int) gk.Opt
 	return rt.RdOpt(r, func(r *rt.Reader) int { return int(r.U64()) })
 }
 
+// Return what `position`, in window coordinates, is over, as last painted.
+//
+// A point on a spacer row is beside the row of text it stands by, as for a click. Returns `None`
+// before the first paint and outside the input.
+//
+// HitTest calls <gpui_kit::base::input::InputState>::hit_test.
+func (s InputState) HitTest(cx *gk.Cx, position gk.GpuiPoint) gk.Option[InputHit] {
+	rt.UseBaseInput()
+	o := rt.NewReq(1827)
+	o.U64(rt.H(s.HCore))
+	putGpuiPoint(o, position)
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) InputHit { return rdInputHit(r) })
+}
+
 // InputBounds calls <gpui_kit::base::input::InputState>::input_bounds.
 func (s InputState) InputBounds(cx *gk.Cx) gk.Bounds {
 	rt.UseBaseInput()
@@ -4450,6 +4811,17 @@ func (s InputState) InputBounds(cx *gk.Cx) gk.Bounds {
 func (s InputState) IsCodeEditor(cx *gk.Cx) bool {
 	rt.UseBaseInput()
 	o := rt.NewReq(488)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return r.Bool()
+}
+
+// Returns true if an IME composition is currently in progress.
+//
+// IsComposing calls <gpui_kit::base::input::InputState>::is_composing.
+func (s InputState) IsComposing(cx *gk.Cx) bool {
+	rt.UseBaseInput()
+	o := rt.NewReq(1828)
 	o.U64(rt.H(s.HCore))
 	r := rt.StateGet(rt.H(s.HCore), cx, o)
 	return r.Bool()
@@ -4559,6 +4931,22 @@ func (s InputState) RangeToBounds(cx *gk.Cx, range_ gk.Range) gk.Option[gk.Bound
 	o := rt.NewReq(498)
 	o.U64(rt.H(s.HCore))
 	rt.PutRange(o, range_)
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) gk.Bounds { return rdBounds(r) })
+}
+
+// Return the rendered bounds of a zero-based buffer row, across its soft wraps.
+//
+// The bounds span the input from the gutter to the right edge, and follow the row down past inline
+// completion ghost lines above it. Returns `None` when the row is not currently laid out or
+// visible.
+//
+// RowBounds calls <gpui_kit::base::input::InputState>::row_bounds.
+func (s InputState) RowBounds(cx *gk.Cx, row int) gk.Option[gk.Bounds] {
+	rt.UseBaseInput()
+	o := rt.NewReq(1829)
+	o.U64(rt.H(s.HCore))
+	rt.PutUsize(o, row)
 	r := rt.StateGet(rt.H(s.HCore), cx, o)
 	return rt.RdOpt(r, func(r *rt.Reader) gk.Bounds { return rdBounds(r) })
 }
@@ -5172,6 +5560,22 @@ func (s InputState) SetCursorSurroundingLines(cx *gk.Cx, lines gk.Option[int]) {
 	rt.StateSet(cx, o)
 }
 
+// Replace the input's text decorations, as UTF-8 byte ranges into `Value`. Ranges follow later
+// edits like an editor's decoration collections, and one whose text is deleted is dropped. A
+// masked input draws none.
+//
+// SetDecorations calls <gpui_kit::base::input::InputState>::set_decorations.
+func (s InputState) SetDecorations(cx *gk.Cx, decorations []TextDecoration) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1830)
+	o.U64(rt.H(s.HCore))
+	o.U32(uint32(len(decorations)))
+	for _, x0 := range decorations {
+		putTextDecoration(o, x0)
+	}
+	rt.StateSet(cx, o)
+}
+
 // SetDisabled calls <gpui_kit::base::input::InputState>::set_disabled.
 func (s InputState) SetDisabled(cx *gk.Cx, disabled bool) {
 	rt.UseBaseInput()
@@ -5466,6 +5870,22 @@ func (s InputState) SetShowWhitespaces(cx *gk.Cx, show bool) {
 	rt.StateSet(cx, o)
 }
 
+// Check the input's spelling with `checker`, or with `None` not at all.
+//
+// SetSpellChecker calls <gpui_kit::base::input::InputState>::set_spell_checker.
+func (s InputState) SetSpellChecker(cx *gk.Cx, checker gk.Option[gk.RowSource]) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1848)
+	o.U64(rt.H(s.HCore))
+	if x0, ok := checker.Get(); ok {
+		o.U8(1)
+		o.U64(rt.Held(rt.H(x0.HCore)))
+	} else {
+		o.U8(0)
+	}
+	rt.StateSet(cx, o)
+}
+
 // Update the step value after construction, `None` to fall back to emitting `Step` (if `min`,
 // `max` are unset).
 //
@@ -5757,6 +6177,15 @@ func (b InputStateBuilder) ScrollBeyondLastLine(rows gk.Option[int]) InputStateB
 	return b
 }
 
+// Check the input's spelling with `checker`.
+//
+// SpellChecker calls <gpui_kit::base::input::InputState>::spell_checker.
+func (b InputStateBuilder) SpellChecker(checker gk.RowSource) InputStateBuilder {
+	o := b.sb.Op(17)
+	o.U64(rt.Held(rt.H(checker.HCore)))
+	return b
+}
+
 // Set the step value of the `NumberInput` for increment/decrement.
 //
 // If any of `step`, `min`, `max` is set, the `NumberInput` will update the value internally (step
@@ -5925,6 +6354,51 @@ func (s LeafGeometry) PositionForIndex(cx *gk.Cx, index int) gk.GpuiPoint {
 	rt.PutUsize(o, index)
 	r := rt.ObjGet(rt.H(s.HCore), cx, o)
 	return rdGpuiPoint(r)
+}
+
+// LineDecorationCollection is a handle to gpui_kit::base::input::LineDecorationCollection, a runtime-owned library object.
+type LineDecorationCollection struct{ rt.HCore }
+
+// Whether this collection has a provider; `false` once cleared, disposed or dropped.
+//
+// HasProvider calls <gpui_kit::base::input::LineDecorationCollection>::has_provider.
+func (s LineDecorationCollection) HasProvider(cx *gk.Cx) bool {
+	rt.UseBaseInput()
+	o := rt.NewReq(1851)
+	o.U64(rt.H(s.HCore))
+	r := rt.ObjGet(rt.H(s.HCore), cx, o)
+	return r.Bool()
+}
+
+// Stop painting this collection without invalidating its handles.
+//
+// Clear calls <gpui_kit::base::input::LineDecorationCollection>::clear.
+func (s LineDecorationCollection) Clear(cx *gk.Cx) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1849)
+	o.U64(rt.H(s.HCore))
+	rt.StateSet(cx, o)
+}
+
+// Release this collection, invalidating all of its cloned handles.
+//
+// Dispose calls <gpui_kit::base::input::LineDecorationCollection>::dispose.
+func (s LineDecorationCollection) Dispose(cx *gk.Cx) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1850)
+	o.U64(rt.H(s.HCore))
+	rt.StateSet(cx, o)
+}
+
+// Replace this collection's provider. The next frame asks the new one.
+//
+// SetProvider calls <gpui_kit::base::input::LineDecorationCollection>::set_provider.
+func (s LineDecorationCollection) SetProvider(cx *gk.Cx, provider gk.RowSource) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1852)
+	o.U64(rt.H(s.HCore))
+	o.U64(rt.Held(rt.H(provider.HCore)))
+	rt.StateSet(cx, o)
 }
 
 // MarkdownExtensionsArc is a handle to std::sync::Arc<gpui_kit::base::MarkdownExtensions>, a runtime-owned library object.
@@ -7375,6 +7849,32 @@ func (s TextareaState) ContextMenuCapabilities(cx *gk.Cx) InputContextMenuCapabi
 	return InputContextMenuCapabilitiesRead{HCore: rt.MkH(r.U64())}
 }
 
+// Get what the pointer was over at the right-click that last opened the context menu, as `HitTest`
+// told it then.
+//
+// A custom context menu reads this to tell a right-click on the gutter from one on the text, and
+// which row it was beside.
+//
+// ContextMenuHit calls <gpui_kit::base::input::TextareaState>::context_menu_hit.
+func (s TextareaState) ContextMenuHit(cx *gk.Cx) gk.Option[InputHit] {
+	rt.UseBaseInput()
+	o := rt.NewReq(1831)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) InputHit { return rdInputHit(r) })
+}
+
+// The misspelled word the context menu was last opened on, if it was opened on one.
+//
+// ContextMenuMisspelling calls <gpui_kit::base::input::TextareaState>::context_menu_misspelling.
+func (s TextareaState) ContextMenuMisspelling(cx *gk.Cx) gk.Option[Misspelling] {
+	rt.UseBaseInput()
+	o := rt.NewReq(1832)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) Misspelling { return rdMisspelling(r) })
+}
+
 // Get byte offset of the text under the pointer at the right-click that last opened the context
 // menu.
 //
@@ -7414,7 +7914,7 @@ func (s TextareaState) CursorPosition(cx *gk.Cx) gk.LspPosition {
 	return rt.RdLspPosition(r)
 }
 
-// The textarea's text decorations, as last set and moved by edits since.
+// The input's text decorations, as last set and moved by edits since.
 //
 // Decorations calls <gpui_kit::base::input::TextareaState>::decorations.
 func (s TextareaState) Decorations(cx *gk.Cx) []TextDecoration {
@@ -7560,6 +8060,16 @@ func (s TextareaState) DisplayMapIsFoldedAt(cx *gk.Cx, startLine int) bool {
 	return r.Bool()
 }
 
+// DisplayMapIsSpacerRow calls (|s: &gpui_kit::base::input::TextareaState, a0| <gpui_kit::base::input::DisplayMap>::is_spacer_row(<gpui_kit::base::input::TextareaState>::display_map(s), a0)).
+func (s TextareaState) DisplayMapIsSpacerRow(cx *gk.Cx, displayRow int) bool {
+	rt.UseBaseInput()
+	o := rt.NewReq(1833)
+	o.U64(rt.H(s.HCore))
+	rt.PutUsize(o, displayRow)
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return r.Bool()
+}
+
 // DisplayMapNearestVisibleDisplayRow calls (|s: &gpui_kit::base::input::TextareaState, a0| <gpui_kit::base::input::DisplayMap>::nearest_visible_display_row(<gpui_kit::base::input::TextareaState>::display_map(s), a0)).
 func (s TextareaState) DisplayMapNearestVisibleDisplayRow(cx *gk.Cx, wrapRow int) int {
 	rt.UseBaseInput()
@@ -7577,6 +8087,15 @@ func (s TextareaState) DisplayMapText(cx *gk.Cx) string {
 	o.U64(rt.H(s.HCore))
 	r := rt.StateGet(rt.H(s.HCore), cx, o)
 	return r.Str()
+}
+
+// DisplayMapVersion calls (|s: &gpui_kit::base::input::TextareaState| <gpui_kit::base::input::DisplayMap>::version(<gpui_kit::base::input::TextareaState>::display_map(s))).
+func (s TextareaState) DisplayMapVersion(cx *gk.Cx) int {
+	rt.UseBaseInput()
+	o := rt.NewReq(1834)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return int(r.U64())
 }
 
 // DisplayMapVisibleWrapRowCountForBufferLine calls (|s: &gpui_kit::base::input::TextareaState, a0| <gpui_kit::base::input::DisplayMap>::visible_wrap_row_count_for_buffer_line(<gpui_kit::base::input::TextareaState>::display_map(s), a0)).
@@ -7608,6 +8127,21 @@ func (s TextareaState) DisplayMapWrapRowToDisplayRow(cx *gk.Cx, wrapRow int) gk.
 	return rt.RdOpt(r, func(r *rt.Reader) int { return int(r.U64()) })
 }
 
+// Return what `position`, in window coordinates, is over, as last painted.
+//
+// A point on a spacer row is beside the row of text it stands by, as for a click. Returns `None`
+// before the first paint and outside the input.
+//
+// HitTest calls <gpui_kit::base::input::TextareaState>::hit_test.
+func (s TextareaState) HitTest(cx *gk.Cx, position gk.GpuiPoint) gk.Option[InputHit] {
+	rt.UseBaseInput()
+	o := rt.NewReq(1835)
+	o.U64(rt.H(s.HCore))
+	putGpuiPoint(o, position)
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) InputHit { return rdInputHit(r) })
+}
+
 // InputBounds calls <gpui_kit::base::input::TextareaState>::input_bounds.
 func (s TextareaState) InputBounds(cx *gk.Cx) gk.Bounds {
 	rt.UseBaseInput()
@@ -7623,6 +8157,17 @@ func (s TextareaState) InputBounds(cx *gk.Cx) gk.Bounds {
 func (s TextareaState) IsCodeEditor(cx *gk.Cx) bool {
 	rt.UseBaseInput()
 	o := rt.NewReq(543)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return r.Bool()
+}
+
+// Returns true if an IME composition is currently in progress.
+//
+// IsComposing calls <gpui_kit::base::input::TextareaState>::is_composing.
+func (s TextareaState) IsComposing(cx *gk.Cx) bool {
+	rt.UseBaseInput()
+	o := rt.NewReq(1836)
 	o.U64(rt.H(s.HCore))
 	r := rt.StateGet(rt.H(s.HCore), cx, o)
 	return r.Bool()
@@ -7732,6 +8277,22 @@ func (s TextareaState) RangeToBounds(cx *gk.Cx, range_ gk.Range) gk.Option[gk.Bo
 	o := rt.NewReq(553)
 	o.U64(rt.H(s.HCore))
 	rt.PutRange(o, range_)
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) gk.Bounds { return rdBounds(r) })
+}
+
+// Return the rendered bounds of a zero-based buffer row, across its soft wraps.
+//
+// The bounds span the input from the gutter to the right edge, and follow the row down past inline
+// completion ghost lines above it. Returns `None` when the row is not currently laid out or
+// visible.
+//
+// RowBounds calls <gpui_kit::base::input::TextareaState>::row_bounds.
+func (s TextareaState) RowBounds(cx *gk.Cx, row int) gk.Option[gk.Bounds] {
+	rt.UseBaseInput()
+	o := rt.NewReq(1837)
+	o.U64(rt.H(s.HCore))
+	rt.PutUsize(o, row)
 	r := rt.StateGet(rt.H(s.HCore), cx, o)
 	return rt.RdOpt(r, func(r *rt.Reader) gk.Bounds { return rdBounds(r) })
 }
@@ -8355,8 +8916,9 @@ func (s TextareaState) SetCursorSurroundingLines(cx *gk.Cx, lines gk.Option[int]
 	rt.StateSet(cx, o)
 }
 
-// Replace the textarea's text decorations, as UTF-8 byte ranges into `Value`. Ranges follow later
-// edits like an editor's decoration collections, and one whose text is deleted is dropped.
+// Replace the input's text decorations, as UTF-8 byte ranges into `Value`. Ranges follow later
+// edits like an editor's decoration collections, and one whose text is deleted is dropped. A
+// masked input draws none.
 //
 // SetDecorations calls <gpui_kit::base::input::TextareaState>::set_decorations.
 func (s TextareaState) SetDecorations(cx *gk.Cx, decorations []TextDecoration) {
@@ -8418,6 +8980,31 @@ func (s TextareaState) SetFoldPlaceholderRenderer(cx *gk.Cx, renderer gk.Option[
 	} else {
 		o.U8(0)
 	}
+	rt.StateSet(cx, o)
+}
+
+// See `GutterOrder`.
+//
+// SetGutterOrder calls <gpui_kit::base::input::TextareaState>::set_gutter_order.
+func (s TextareaState) SetGutterOrder(cx *gk.Cx, columns []GutterColumn) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1838)
+	o.U64(rt.H(s.HCore))
+	o.U32(uint32(len(columns)))
+	for _, x0 := range columns {
+		o.U16(uint16(x0))
+	}
+	rt.StateSet(cx, o)
+}
+
+// See `GutterSide`.
+//
+// SetGutterSide calls <gpui_kit::base::input::TextareaState>::set_gutter_side.
+func (s TextareaState) SetGutterSide(cx *gk.Cx, side gk.Side) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1839)
+	o.U64(rt.H(s.HCore))
+	o.U16(uint16(side))
 	rt.StateSet(cx, o)
 }
 
@@ -8664,6 +9251,22 @@ func (s TextareaState) SetSoftWrap(cx *gk.Cx, wrap bool) {
 	rt.StateSet(cx, o)
 }
 
+// Check the input's spelling with `checker`, or with `None` not at all.
+//
+// SetSpellChecker calls <gpui_kit::base::input::TextareaState>::set_spell_checker.
+func (s TextareaState) SetSpellChecker(cx *gk.Cx, checker gk.Option[gk.RowSource]) {
+	rt.UseBaseInput()
+	o := rt.NewReq(1853)
+	o.U64(rt.H(s.HCore))
+	if x0, ok := checker.Get(); ok {
+		o.U8(1)
+		o.U64(rt.Held(rt.H(x0.HCore)))
+	} else {
+		o.U8(0)
+	}
+	rt.StateSet(cx, o)
+}
+
 // SetSubmitOnEnter calls <gpui_kit::base::input::TextareaState>::set_submit_on_enter.
 func (s TextareaState) SetSubmitOnEnter(cx *gk.Cx, submit bool) {
 	rt.UseBaseInput()
@@ -8869,6 +9472,36 @@ func (b TextareaStateBuilder) DefaultValue(value string) TextareaStateBuilder {
 	return b
 }
 
+// The order of the gutter's columns from the text outward, default is `GutterColumn::FoldIcons,
+// GutterColumn::LineNumbers, GutterColumn::Icons, GutterColumn::Decorations`.
+//
+// A column left out follows the listed ones in its default order, and a repeated one is ignored.
+// The order holds on either side.
+//
+// GutterOrder calls <gpui_kit::base::input::TextareaState>::gutter_order.
+func (b TextareaStateBuilder) GutterOrder(columns []GutterColumn) TextareaStateBuilder {
+	o := b.sb.Op(15)
+	o.U32(uint32(len(columns)))
+	for _, x0 := range columns {
+		o.U16(uint16(x0))
+	}
+	return b
+}
+
+// The side of the gutter with the line numbers and fold icons, default is `Left`.
+//
+// `Right` is for the left pane of a side-by-side diff, so that both gutters face the center and
+// corresponding line numbers sit next to each other. On the right, the gutter is mirrored: its
+// columns keep their order from the text outward, see `GutterOrder`, and the line numbers are
+// aligned toward the text. A vertical scrollbar on the same side stays outermost.
+//
+// GutterSide calls <gpui_kit::base::input::TextareaState>::gutter_side.
+func (b TextareaStateBuilder) GutterSide(side gk.Side) TextareaStateBuilder {
+	o := b.sb.Op(16)
+	o.U16(uint16(side))
+	return b
+}
+
 // Set the action a software keyboard shows on its enter key, like Search or Send. Pressing it
 // still emits `PressEnter`.
 //
@@ -8938,8 +9571,9 @@ func (b TextareaStateBuilder) ScrollBounce(scrollBounce bool) TextareaStateBuild
 
 // The placement of the scrollbars, default is `BottomRight`.
 //
-// On the left, the vertical scrollbar sits on the input's left edge, over the line numbers. At the
-// top, the horizontal scrollbar overlays the first line, as at the bottom it overlays the last.
+// On the left, the vertical scrollbar sits on the input's left edge, over the gutter when that is
+// on the left too; otherwise the text keeps clear of it. At the top, the horizontal scrollbar
+// overlays the first line, as at the bottom it overlays the last.
 //
 // ScrollbarPlacement calls <gpui_kit::base::input::TextareaState>::scrollbar_placement.
 func (b TextareaStateBuilder) ScrollbarPlacement(placement gk.ScrollbarPlacement) TextareaStateBuilder {
@@ -8959,6 +9593,15 @@ func (b TextareaStateBuilder) ScrollbarPlacement(placement gk.ScrollbarPlacement
 func (b TextareaStateBuilder) Searchable(searchable bool) TextareaStateBuilder {
 	o := b.sb.Op(12)
 	o.Bool(searchable)
+	return b
+}
+
+// Check the input's spelling with `checker`.
+//
+// SpellChecker calls <gpui_kit::base::input::TextareaState>::spell_checker.
+func (b TextareaStateBuilder) SpellChecker(checker gk.RowSource) TextareaStateBuilder {
+	o := b.sb.Op(17)
+	o.U64(rt.Held(rt.H(checker.HCore)))
 	return b
 }
 

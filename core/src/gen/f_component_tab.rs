@@ -22,10 +22,10 @@ pub fn motion_wrap__component_tab(dx: &mut Dx, n: u32, w: crate::motion::Wrap) -
         _ => return None,
     })
 }
-pub static FAM_118: Fam = Fam { name: "component/tab", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_tab), node: Some(node__component_tab), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_119: Fam = Fam { name: "component/tab", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_tab), node: Some(node__component_tab), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/tab component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_tab() { fam_register(118, &FAM_118); }
+pub extern "C" fn gk_use_component_tab() { fam_register(119, &FAM_119); }
 pub fn build_component_tab(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::tab::Tab> {
     let (ty, args, first) = dx.node(n);
     make_component_tab(dx, ty, args, first)
@@ -56,10 +56,10 @@ pub fn apply_component_tab(dx: &mut Dx, mut el: gpui_kit::component::tab::Tab, f
             264 => { el = { <gpui_kit::component::tab::Tab>::segmented(el) }; }
             265 => { el = { let a0 = dx.child(r.u32()); <gpui_kit::component::tab::Tab>::suffix(el, a0) }; }
             266 => { el = { <gpui_kit::component::tab::Tab>::underline(el) }; }
-            267 => { el = { let a0 = en_118(r.u16()); <gpui_kit::component::tab::Tab>::with_variant(el, a0) }; }
-            268 => { el = { let a0 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())); <gpui_kit::component::tab::Tab>::icon(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18432..=18559 => { el = tr_theme_styled_55(el, op, r, dx); }
+            267 => { el = { let a0 = en_119(r.u16()); <gpui_kit::component::tab::Tab>::with_variant(el, a0) }; }
+            268 => { el = { let a0 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())); <gpui_kit::component::tab::Tab>::icon(el, a0) }; }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18432..=18559 => { el = tr_theme_styled_58(el, op, r, dx); }
             17152..=17279 => { el = tr_element_ext_6(el, op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
@@ -71,7 +71,8 @@ pub fn apply_component_tab(dx: &mut Dx, mut el: gpui_kit::component::tab::Tab, f
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Tab", op),
         }
     }
@@ -95,8 +96,8 @@ pub fn apply_component_tab_bar(dx: &mut Dx, mut el: gpui_kit::component::tab::Ta
     while let Some((op, mut r)) = dx.op(&mut at) {
         let r = &mut r;
         match op {
-            256 => { el = { let Some((a0,)) = (|| Some((in_41(r, dx)?,)))() else { continue }; <gpui_kit::component::tab::TabBar>::child(el, a0) }; }
-            257 => { el = { let Some((a0,)) = (|| Some(({ let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(in_41(r, dx)?); } v },)))() else { continue }; <gpui_kit::component::tab::TabBar>::children(el, a0) }; }
+            256 => { el = { let Some((a0,)) = (|| Some((in_42(r, dx)?,)))() else { continue }; <gpui_kit::component::tab::TabBar>::child(el, a0) }; }
+            257 => { el = { let Some((a0,)) = (|| Some(({ let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(in_42(r, dx)?); } v },)))() else { continue }; <gpui_kit::component::tab::TabBar>::children(el, a0) }; }
             258 => { el = { <gpui_kit::component::tab::TabBar>::folder(el) }; }
             259 => { el = { let a0 = dx.child(r.u32()); <gpui_kit::component::tab::TabBar>::last_empty_space(el, a0) }; }
             260 => { el = { let a0 = gpui_kit::px(r.f32()); <gpui_kit::component::tab::TabBar>::max_width(el, a0) }; }
@@ -109,14 +110,16 @@ pub fn apply_component_tab_bar(dx: &mut Dx, mut el: gpui_kit::component::tab::Ta
             267 => { el = { let a0 = r.u64() as usize; <gpui_kit::component::tab::TabBar>::selected_index(el, a0) }; }
             268 => { el = { let a0 = dx.child(r.u32()); <gpui_kit::component::tab::TabBar>::suffix(el, a0) }; }
             269 => { el = { <gpui_kit::component::tab::TabBar>::underline(el) }; }
-            270 => { el = { let a0 = en_118(r.u16()); <gpui_kit::component::tab::TabBar>::with_variant(el, a0) }; }
+            270 => { el = { let a0 = en_119(r.u16()); <gpui_kit::component::tab::TabBar>::with_variant(el, a0) }; }
             271 => { el = { let a0 = genapi::obj_shown::<gpui_kit::ScrollHandle>(r.u64()); <gpui_kit::component::tab::TabBar>::track_scroll(el, &a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            272 => { el = { let a0 = crate::shim_rows::tab_menu(r.u64()); <gpui_kit::component::tab::TabBar>::context_menu(el, a0) }; }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("TabBar", op),
         }
     }

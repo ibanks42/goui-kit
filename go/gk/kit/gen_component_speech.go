@@ -988,6 +988,88 @@ func (e SpeechButtonEl) Disabled(disabled bool) SpeechButtonEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SpeechButtonEl) ButtonTextSize(size gk.Size) SpeechButtonEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SpeechButtonEl) InputH(size gk.Size) SpeechButtonEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SpeechButtonEl) InputPl(size gk.Size) SpeechButtonEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SpeechButtonEl) InputPr(size gk.Size) SpeechButtonEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SpeechButtonEl) InputPx(size gk.Size) SpeechButtonEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SpeechButtonEl) InputPy(size gk.Size) SpeechButtonEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SpeechButtonEl) InputSize(size gk.Size) SpeechButtonEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SpeechButtonEl) InputTextSize(size gk.Size) SpeechButtonEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SpeechButtonEl) ListPx(size gk.Size) SpeechButtonEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SpeechButtonEl) ListPy(size gk.Size) SpeechButtonEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SpeechButtonEl) ListSize(size gk.Size) SpeechButtonEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SpeechButtonEl) SizeWith(size gk.Size) SpeechButtonEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SpeechButtonEl) TableCellSize(size gk.Size) SpeechButtonEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // SpeechIndicatorEl is gpui_kit::component::speech::SpeechIndicator.
 type SpeechIndicatorEl struct{ rt.ElSizableNode }
 
@@ -2044,5 +2126,87 @@ func (e SpeechWaveformEl) Top(length gk.Length) SpeechWaveformEl {
 // W calls <E as gpui_kit::Styled>::w.
 func (e SpeechWaveformEl) W(length gk.Length) SpeechWaveformEl {
 	tStyledW(rt.N(e.Core), length)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SpeechWaveformEl) ButtonTextSize(size gk.Size) SpeechWaveformEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SpeechWaveformEl) InputH(size gk.Size) SpeechWaveformEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SpeechWaveformEl) InputPl(size gk.Size) SpeechWaveformEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SpeechWaveformEl) InputPr(size gk.Size) SpeechWaveformEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SpeechWaveformEl) InputPx(size gk.Size) SpeechWaveformEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SpeechWaveformEl) InputPy(size gk.Size) SpeechWaveformEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SpeechWaveformEl) InputSize(size gk.Size) SpeechWaveformEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SpeechWaveformEl) InputTextSize(size gk.Size) SpeechWaveformEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SpeechWaveformEl) ListPx(size gk.Size) SpeechWaveformEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SpeechWaveformEl) ListPy(size gk.Size) SpeechWaveformEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SpeechWaveformEl) ListSize(size gk.Size) SpeechWaveformEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SpeechWaveformEl) SizeWith(size gk.Size) SpeechWaveformEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SpeechWaveformEl) TableCellSize(size gk.Size) SpeechWaveformEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }

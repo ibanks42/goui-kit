@@ -20,10 +20,10 @@ pub fn motion_wrap__component_popover(dx: &mut Dx, n: u32, w: crate::motion::Wra
         _ => return None,
     })
 }
-pub static FAM_97: Fam = Fam { name: "component/popover", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_popover), node: Some(node__component_popover), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_98: Fam = Fam { name: "component/popover", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_popover), node: Some(node__component_popover), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/popover component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_popover() { fam_register(97, &FAM_97); }
+pub extern "C" fn gk_use_component_popover() { fam_register(98, &FAM_98); }
 pub fn build_component_popover(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::popover::Popover> {
     let (ty, args, first) = dx.node(n);
     make_component_popover(dx, ty, args, first)
@@ -55,8 +55,9 @@ pub fn apply_component_popover(dx: &mut Dx, mut el: gpui_kit::component::popover
             266 => { el = { let Some((a0,)) = (|| Some((build_gpui_style_refinement(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::popover::Popover>::trigger_style(el, a0) }; }
             267 => { el = { let n = r.u32(); let (ty, a, f) = dx.node(n); match ty { 289 => match make_base_button(dx, ty, a, f) { Some(v) => <gpui_kit::component::popover::Popover>::trigger(el, v), None => { continue } }, 605 => match make_component_button(dx, ty, a, f) { Some(v) => <gpui_kit::component::popover::Popover>::trigger(el, v), None => { continue } }, 608 => match make_component_dropdown_button(dx, ty, a, f) { Some(v) => <gpui_kit::component::popover::Popover>::trigger(el, v), None => { continue } }, 620 => match make_component_checkbox(dx, ty, a, f) { Some(v) => <gpui_kit::component::popover::Popover>::trigger(el, v), None => { continue } }, 675 => match make_component_input(dx, ty, a, f) { Some(v) => <gpui_kit::component::popover::Popover>::trigger(el, v), None => { continue } }, 678 => match make_component_input_group_button(dx, ty, a, f) { Some(v) => <gpui_kit::component::popover::Popover>::trigger(el, v), None => { continue } }, 687 => match make_component_list_item(dx, ty, a, f) { Some(v) => <gpui_kit::component::popover::Popover>::trigger(el, v), None => { continue } }, 739 => match make_component_searchable_list_item_element(dx, ty, a, f) { Some(v) => <gpui_kit::component::popover::Popover>::trigger(el, v), None => { continue } }, 753 => match make_component_sidebar_footer(dx, ty, a, f) { Some(v) => <gpui_kit::component::popover::Popover>::trigger(el, v), None => { continue } }, 754 | 755 => match make_component_sidebar_header(dx, ty, a, f) { Some(v) => <gpui_kit::component::popover::Popover>::trigger(el, v), None => { continue } }, 769 | 770 => match make_component_tab(dx, ty, a, f) { Some(v) => <gpui_kit::component::popover::Popover>::trigger(el, v), None => { continue } }, _ => { bad_node::<()>("a child element", ty); continue } } }; }
             268 => { el = { let a0 = { let src = r.u64(); move |k0: &mut gpui_kit::base::PopoverState, window: &mut gpui_kit::Window, cx: &mut gpui_kit::Context<gpui_kit::base::PopoverState>| -> gpui_kit::AnyElement { let mut p: Vec<u8> = Vec::new(); genapi::Wire::put(&crate::items::Reads(&*k0), &mut p); let b0 = { let mut b = Vec::new(); genapi::Wire::put(&crate::items::Reads(&*k0), &mut b); b }; crate::source::ctx_row(src, None, p, std::rc::Rc::new(move |o: &mut Vec<u8>| { o.extend_from_slice(&b0); }), window, cx) } }; <gpui_kit::component::popover::Popover>::content(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18432..=18559 => { el = tr_theme_styled_55(el, op, r, dx); }
+            269 => { el = { let Some((a0,)) = (|| Some((rc_11(r, dx)?,)))() else { continue }; <gpui_kit::component::popover::Popover>::boundary(el, a0) }; }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18432..=18559 => { el = tr_theme_styled_58(el, op, r, dx); }
             17152..=17279 => { el = tr_element_ext_6(el, op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
@@ -65,6 +66,7 @@ pub fn apply_component_popover(dx: &mut Dx, mut el: gpui_kit::component::popover
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Popover", op),
         }
     }

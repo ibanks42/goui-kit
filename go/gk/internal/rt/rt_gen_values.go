@@ -276,6 +276,24 @@ func RdCodeBlock(r *Reader) CodeBlock {
 	return CodeBlock{l, c, RdOpt(r, (*Reader).Str)}
 }
 
+// TextLink holds a Markdown link's destination URL and optional title string.
+type TextLink struct {
+	URL   string
+	Title Option[string]
+}
+
+// PutTextLink encodes l onto o.
+func PutTextLink(o *Tape, l TextLink) {
+	o.Str(l.URL)
+	putOptString(o, l.Title)
+}
+
+// RdTextLink decodes a TextLink from r.
+func RdTextLink(r *Reader) TextLink {
+	u := r.Str()
+	return TextLink{URL: u, Title: RdOpt(r, (*Reader).Str)}
+}
+
 func putSearchItem(o *Tape, it SearchItem) {
 	o.Str(it.Value)
 	o.Str(it.Title)

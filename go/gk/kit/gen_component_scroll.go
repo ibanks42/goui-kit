@@ -1550,3 +1550,85 @@ func (e ScrollableDivEl) WindowControlArea(area gk.WindowControlArea) Scrollable
 	tInteractiveElementWindowControlArea(rt.N(e.Core), area)
 	return e
 }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e ScrollableDivEl) ButtonTextSize(size gk.Size) ScrollableDivEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e ScrollableDivEl) InputH(size gk.Size) ScrollableDivEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e ScrollableDivEl) InputPl(size gk.Size) ScrollableDivEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e ScrollableDivEl) InputPr(size gk.Size) ScrollableDivEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e ScrollableDivEl) InputPx(size gk.Size) ScrollableDivEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e ScrollableDivEl) InputPy(size gk.Size) ScrollableDivEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e ScrollableDivEl) InputSize(size gk.Size) ScrollableDivEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e ScrollableDivEl) InputTextSize(size gk.Size) ScrollableDivEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e ScrollableDivEl) ListPx(size gk.Size) ScrollableDivEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e ScrollableDivEl) ListPy(size gk.Size) ScrollableDivEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e ScrollableDivEl) ListSize(size gk.Size) ScrollableDivEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e ScrollableDivEl) SizeWith(size gk.Size) ScrollableDivEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e ScrollableDivEl) TableCellSize(size gk.Size) ScrollableDivEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

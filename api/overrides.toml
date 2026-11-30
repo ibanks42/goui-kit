@@ -88,6 +88,9 @@ TabGroupRenderer = "todo:protocol: delegates (a trait the app implements: one br
 InputModeKind = "skip:rust-only-extension"
 InputExtras = "skip:rust-only-extension"
 InputHighlighter = "todo:protocol: delegates (a trait the app implements: one bridge per trait)"
+LineDecorationProvider = "todo:protocol: delegates (a trait the app implements: one bridge per trait)"
+SpacerProvider = "todo:protocol: delegates (a trait the app implements: one bridge per trait)"
+SpellChecker = "todo:protocol: delegates (a trait the app implements: one bridge per trait)"
 MarkdownPlugin = "todo:protocol: delegates (a trait the app implements: one bridge per trait)"
 CompletionProvider = "todo:protocol: delegates (a trait the app implements: one bridge per trait)"
 CodeActionProvider = "todo:protocol: delegates (a trait the app implements: one bridge per trait)"
@@ -173,6 +176,7 @@ try_reads = ["value"]
 "RootPlugin::decorate" = "rust-only-extension: a method of a Rust view type registered in every window's Root (Root::register_plugin and Root::plugin are skipped the same way)"
 "RootPlugin::prepare" = "rust-only-extension: a method of a Rust view type registered in every window's Root (Root::register_plugin and Root::plugin are skipped the same way)"
 "RootPlugin::style" = "rust-only-extension: a method of a Rust view type registered in every window's Root (Root::register_plugin and Root::plugin are skipped the same way)"
+"RootPlugin::has_open_layers" = "rust-only-extension: a method of a Rust view type registered in every window's Root (Root::register_plugin and Root::plugin are skipped the same way)"
 "MarkdownParseContext::source" = "rust-only-extension: the context upstream hands a Rust parser on its background parsing task; the library's data plugin reads it for the app's rule (core/src/editor_text.rs DataPlugin, PROTOCOLS.md 9.23)"
 "MarkdownParseContext::offset" = "rust-only-extension: the context upstream hands a Rust parser on its background parsing task; the library's data plugin reads it for the app's rule (core/src/editor_text.rs DataPlugin, PROTOCOLS.md 9.23)"
 "MarkdownParseContext::node_source" = "rust-only-extension: the context upstream hands a Rust parser on its background parsing task; the library's data plugin reads it for the app's rule (core/src/editor_text.rs DataPlugin, PROTOCOLS.md 9.23)"
@@ -219,6 +223,7 @@ try_reads = ["value"]
 "gpui_kit::base::input::NativeMenu::menu" = "value-helper: the editor's context-menu model, which upstream makes and hands to on_context_menu's handler (its items read back); no public function takes one"
 "gpui_kit::base::input::NativeMenu::menu_with_disabled" = "value-helper: the editor's context-menu model, which upstream makes and hands to on_context_menu's handler (its items read back); no public function takes one"
 "gpui_kit::base::input::NativeMenu::separator" = "value-helper: the editor's context-menu model, which upstream makes and hands to on_context_menu's handler (its items read back); no public function takes one"
+"gpui_kit::component::input::default_context_menu" = "value-helper: populates the editor's default NativeMenu from InputContextMenuCapabilities; upstream already calls it before on_context_menu"
 "gpui_kit::base::input::DiagnosticSummary::Default::default" = "value-helper: the summary upstream's diagnostics sum tree keeps per subtree (sum_tree::Summary); no public function takes one"
 "gpui_kit::base::input::EditorExtras::Default::default" = "rust-only-extension: the editor mode's own state (InputModeKind::Extras), which the kit makes inside every EditorState; no public function takes one"
 "gpui_kit::base::measure" = "rust-only-extension: times a Rust closure (a profiling helper of the kit's own code); app code runs in Go and times itself"
@@ -333,6 +338,7 @@ try_reads = ["value"]
 "SearchableListItem::title" = "core/src/shim_select.rs GkItem: gk.Search_Item.title"
 "SearchableListItem::display_title" = "core/src/shim_select.rs GkItem: gk.Search_Item.display, shown in the trigger"
 "SearchableListItem::render" = "core/src/shim_select.rs GkItem: the title (a source with a row procedure draws its rows instead)"
+"SearchableListItem::render_highlighted" = "core/src/shim_select.rs GkItem: upstream's default highlight_matches over the item's title (a source with a row procedure draws its rows instead)"
 "SearchableListItem::value" = "core/src/shim_select.rs GkItem: gk.Search_Item.value"
 "SearchableListItem::matches" = "core/src/shim_select.rs GkItem: the title or the keywords contain the query, ignoring case"
 "SearchableListItem::disabled" = "core/src/shim_select.rs GkItem: gk.Search_Item.disabled"
@@ -368,6 +374,13 @@ try_reads = ["value"]
 "Plot::id" = "core/src/plot.rs GkPlot: the id given to gk.plot_with (PROTOCOLS.md 12.14)"
 "Plot::interactive" = "core/src/plot.rs GkPlot: false when gk.plot_with was given not_interactive"
 "Plot::appear_generation" = "core/src/plot.rs GkPlot: the appear generation given to gk.plot_with (0: none)"
+"Plot::accessibility_label" = "core/src/plot.rs GkPlot: the accessibility label given to chart.PlotWith (PlotOptions.AccessibilityLabel)"
+"LineDecorationProvider::line_decorations" = "core/src/shim_editor.rs GkLineDecorations: the app's line decorations for visible rows, asked between frames (editor.NewLineDecorations)"
+"LineDecorationProvider::has_gutter_icons" = "core/src/shim_editor.rs GkLineDecorations: the hasGutterIcons flag given to editor.NewLineDecorations"
+"SpacerProvider::spacers" = "core/src/shim_editor.rs GkSpacerProvider: the app's spacers for buffer lines, asked between frames (editor.NewSpacerProvider)"
+"SpellChecker::misspelled_words" = "core/src/shim_editor.rs GkSpellChecker: the app's misspelled UTF-8 byte ranges for the text, asked between frames (editor.NewSpellChecker)"
+"SpellChecker::guesses" = "core/src/shim_editor.rs GkSpellChecker: the app's spelling suggestions for a misspelled word, pre-asked between frames (editor.NewSpellChecker)"
+"SpellChecker::learn" = "core/src/shim_editor.rs GkSpellChecker: invokes the app's learn callback and clears the cache so the word is accepted"
 "AnySettingField::field_type" = "core/src/values.rs AnyField: the field's own type (switch, input, dropdown, number, element)"
 "AnySettingField::style" = "core/src/values.rs AnyField: the field's style (its Styled builders)"
 "AnySettingField::is_resettable" = "core/src/values.rs AnyField: the field's dirty test, its value cell against its default"
@@ -378,7 +391,8 @@ try_reads = ["value"]
 # Keys match the normalized Rust Fn(...) signature built by gk_model.closure().
 [rows]
 "Fn(usize, &gpui_kit::base::TreeEntry, bool, &mut gpui_kit::Window, &mut gpui_kit::App) -> gpui_kit::component::list::ListItem" = "crate::shim_rows::tree_item"
-"Fn(usize, &gpui_kit::base::TreeEntry, gpui_kit::component::menu::PopupMenu, &mut gpui_kit::Window, &mut gpui_kit::Context<gpui_kit::base::TreeState>) -> gpui_kit::component::menu::PopupMenu" = "crate::shim_rows::tree_menu"
+"Fn(usize, &gpui_kit::base::TreeEntry, gpui_kit::component::menu::PopupMenu, &mut gpui_kit::Window, &mut gpui_kit::Context<gpui_kit::component::menu::PopupMenu>) -> gpui_kit::component::menu::PopupMenu" = "crate::shim_rows::tree_menu"
+"Fn(usize, gpui_kit::component::menu::PopupMenu, &mut gpui_kit::Window, &mut gpui_kit::Context<gpui_kit::component::menu::PopupMenu>) -> gpui_kit::component::menu::PopupMenu" = "crate::shim_rows::tab_menu"
 
 # Non-element value types forced into the tape node table even though they do not
 # implement IntoElement. Used for described values built through ViewBuild closures
@@ -427,7 +441,7 @@ enum_nodes = ["SettingItem", "PopupMenuItem"]
 assoc = { "crate::shim_select::GkSearchDelegate::Item" = "crate::shim_select::GkItem", "crate::shim_select::GkItem::Value" = "SharedString" }
 values = { "crate::shim_select::GkItem" = "Search_Item", "crate::values::Drag" = "Drag_Value" }
 unions = { "ChildElement" = "Table_Child", "Sizable" = "Sizable_Element", "Selectable" = "Selectable_Element" }
-delegates = { "InputHighlighterFactory" = "crate::shim_editor::highlighter_factory", "dyn LanguageProvider" = "crate::shim_editor::language_provider" }
+delegates = { "InputHighlighterFactory" = "crate::shim_editor::highlighter_factory", "dyn LanguageProvider" = "crate::shim_editor::language_provider", "dyn LineDecorationProvider" = "crate::shim_editor::line_decoration_provider", "dyn SpacerProvider" = "crate::shim_editor::spacer_provider", "dyn SpellChecker" = "crate::shim_editor::spell_checker", "impl SpellChecker" = "crate::shim_editor::spell_checker_impl" }
 
 # State call methods excluded from generated Go smoke tests (gen/gk_tests_go.py)
 # because calling them with synthetic sample indices violates panel-tree invariants.

@@ -1814,6 +1814,58 @@ func (e TabEl) WithSize(size gk.SizeInto) TabEl { tSizableWithSize(rt.N(e.Core),
 // Xsmall calls <E as gpui_kit::component::Sizable>::xsmall.
 func (e TabEl) Xsmall() TabEl { tSizableXsmall(rt.N(e.Core)); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e TabEl) ButtonTextSize(size gk.Size) TabEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e TabEl) InputH(size gk.Size) TabEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e TabEl) InputPl(size gk.Size) TabEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e TabEl) InputPr(size gk.Size) TabEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e TabEl) InputPx(size gk.Size) TabEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e TabEl) InputPy(size gk.Size) TabEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e TabEl) InputSize(size gk.Size) TabEl { tStyleSizedInputSize(rt.N(e.Core), size); return e }
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e TabEl) InputTextSize(size gk.Size) TabEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e TabEl) ListPx(size gk.Size) TabEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e TabEl) ListPy(size gk.Size) TabEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e TabEl) ListSize(size gk.Size) TabEl { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e TabEl) SizeWith(size gk.Size) TabEl { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e TabEl) TableCellSize(size gk.Size) TabEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // TabBarEl is gpui_kit::component::tab::TabBar.
 type TabBarEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -1849,6 +1901,20 @@ func (e TabBarEl) Children(children []TabInto) TabBarEl {
 	for _, x0 := range children {
 		putTabInto(o, x0)
 	}
+	return e
+}
+
+// Set a context menu for the tabs, shown when one is right-clicked (or long-pressed); the builder
+// receives the index of that tab, so its items (Close, Close Others, Close to the Right, ...) act
+// on it.
+//
+// A `TabEl` handed to the bar cannot carry a menu of its own, as the bar takes each child as a
+// `Tab`; this is the per-tab menu editors and browsers put on their tabs.
+//
+// ContextMenu calls <gpui_kit::component::tab::TabBar>::context_menu.
+func (e TabBarEl) ContextMenu(f gk.RowSource) TabBarEl {
+	o := rt.Op(rt.N(e.Core), 272)
+	o.U64(rt.Held(rt.H(f.HCore)))
 	return e
 }
 
@@ -2753,3 +2819,58 @@ func (e TabBarEl) WithSize(size gk.SizeInto) TabBarEl { tSizableWithSize(rt.N(e.
 //
 // Xsmall calls <E as gpui_kit::component::Sizable>::xsmall.
 func (e TabBarEl) Xsmall() TabBarEl { tSizableXsmall(rt.N(e.Core)); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e TabBarEl) ButtonTextSize(size gk.Size) TabBarEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e TabBarEl) InputH(size gk.Size) TabBarEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e TabBarEl) InputPl(size gk.Size) TabBarEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e TabBarEl) InputPr(size gk.Size) TabBarEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e TabBarEl) InputPx(size gk.Size) TabBarEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e TabBarEl) InputPy(size gk.Size) TabBarEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e TabBarEl) InputSize(size gk.Size) TabBarEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e TabBarEl) InputTextSize(size gk.Size) TabBarEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e TabBarEl) ListPx(size gk.Size) TabBarEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e TabBarEl) ListPy(size gk.Size) TabBarEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e TabBarEl) ListSize(size gk.Size) TabBarEl { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e TabBarEl) SizeWith(size gk.Size) TabBarEl { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e TabBarEl) TableCellSize(size gk.Size) TabBarEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

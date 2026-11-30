@@ -1,6 +1,8 @@
 # C ABI robustness tests sending truncated buffers, unknown/empty/null ops,
 # forged/wrong-kind/double-released handles, off-thread calls, and bad replies.
-CGO_ENABLED=1 CGO_LDFLAGS="-L$lib" build attack-go attack
+# Stamp CGO_CFLAGS with gk_ops.h's hash because Go's build cache only tracks headers inside the package directory.
+hdr_hash=$(sha256sum "$repo/core/include/gk_ops.h" | cut -c1-16)
+CGO_ENABLED=1 CGO_CFLAGS="-DGK_HDR_HASH=$hdr_hash" CGO_LDFLAGS="-L$lib" build attack-go attack
 # Proves a truncated call buffer returns ERR_POISONED (6) with an out-of-range message
 # and keeps the runtime poisoned on subsequent calls, exiting 1.
 GK_PROTO_BIN=attack-go run truncated 1 'attack truncated rc=6 msg=".*out of range' 'attack truncated after rc=6'

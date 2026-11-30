@@ -88,4 +88,20 @@ GK_PROTO_BIN=editor2-go run lsp-ask 0 'editor2 lsp-ask asked query="" label="fir
 GK_PROTO_BIN=editor2-go run diagnostic-shown 0 \
   'editor2 diagnostic-shown popover=true' 'editor2 diagnostic-shown cleared popover=false'
 
+# Proves 0.12.0 line decorations, spacers, spell checker, TabBar.ContextMenu, ThemePath, and Plot accessibility labels.
+GK_PROTO_BIN=editor2-go run line-decorations 0 \
+  'editor2 line-decorations asked=[1-9][0-9]* has=true cleared=false reset=true disposed=false'
+GK_PROTO_BIN=editor2-go run spacers 0 \
+  'editor2 spacers asked=[1-9][0-9]* lines=[1-9][0-9]* rows=[1-9][0-9]* padded=true' \
+  'editor2 spacers cleared lines=[1-9][0-9]* rows=[1-9][0-9]* equal=true'
+GK_PROTO_BIN=editor2-go run spell-checker 0 \
+  'editor2 spell-checker asked=[1-9][0-9]* guesses_asked=[1-9][0-9]* found=true word="helo" guesses=\["hello"\]' \
+  'editor2 spell-checker learned="helo" still_bad=false'
+GK_PROTO_BIN=editor2-go run release-012 0 \
+  'editor2 release-012 tab_menu_rows=[1-9][0-9]* theme_path_ok=true'
+GK_PROTO_BIN=editor2-go run text-link 0 \
+  'editor2 text-link asked=[2-9][0-9]* clicked="https://example.com/intro"'
+GK_PROTO_BIN=editor2-go run vlist-sized 0 \
+  'editor2 vlist-sized rows=[1-9][0-9]* base_ok=true'
+
 out=$editor2_out

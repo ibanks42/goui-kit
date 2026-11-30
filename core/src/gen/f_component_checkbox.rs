@@ -44,7 +44,7 @@ pub fn apply_component_checkbox(dx: &mut Dx, mut el: gpui_kit::component::checkb
         match op {
             256 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::checkbox::Checkbox>::accessibility_label(el, a0) }; }
             257 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::checkbox::Checkbox>::checked(el, a0) }; }
-            258 => { el = { let Some((a0,)) = (|| Some((in_43(r, dx)?,)))() else { continue }; <gpui_kit::component::checkbox::Checkbox>::label(el, a0) }; }
+            258 => { el = { let Some((a0,)) = (|| Some((in_44(r, dx)?,)))() else { continue }; <gpui_kit::component::checkbox::Checkbox>::label(el, a0) }; }
             259 => { el = { let a0 = { let h = dx.handler(r); let k = dx.pin(); move |a0: &bool, window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire::<_, ()>(h, 4, a0, window, cx) } }; <gpui_kit::component::checkbox::Checkbox>::on_change(el, a0) }; }
             260 => { el = { let a0 = { let h = dx.handler(r); let k = dx.pin(); move |a0: &bool, window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire::<_, ()>(h, 4, a0, window, cx) } }; <gpui_kit::component::checkbox::Checkbox>::on_click(el, a0) }; }
             261 => { el = { let Some((a0,)) = (|| Some((de_20(r, dx)?,)))() else { continue }; <gpui_kit::component::checkbox::Checkbox>::role(el, a0) }; }
@@ -53,8 +53,8 @@ pub fn apply_component_checkbox(dx: &mut Dx, mut el: gpui_kit::component::checkb
             264 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::checkbox::Checkbox>::tooltip(el, a0) }; }
             265 => { el = { let a0 = std::time::Duration::from_millis(r.u32() as u64); <gpui_kit::component::checkbox::Checkbox>::tooltip_show_delay(el, a0) }; }
             266 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::checkbox::Checkbox>::indeterminate(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18432..=18559 => { el = tr_theme_styled_55(el, op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18432..=18559 => { el = tr_theme_styled_58(el, op, r, dx); }
             17152..=17279 => { el = tr_element_ext_6(el, op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
@@ -68,7 +68,8 @@ pub fn apply_component_checkbox(dx: &mut Dx, mut el: gpui_kit::component::checkb
             1 => { let c = dx.child(r.u32()); el = gpui_kit::ParentElement::child(el, c); }
             2 => { if let Some(v) = dx.child_view(r.u64()) { el = gpui_kit::ParentElement::child(el, v); } }
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Checkbox", op),
         }
     }

@@ -1031,3 +1031,85 @@ func (e ShimmerTextEl) Top(length gk.Length) ShimmerTextEl {
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e ShimmerTextEl) W(length gk.Length) ShimmerTextEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e ShimmerTextEl) ButtonTextSize(size gk.Size) ShimmerTextEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e ShimmerTextEl) InputH(size gk.Size) ShimmerTextEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e ShimmerTextEl) InputPl(size gk.Size) ShimmerTextEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e ShimmerTextEl) InputPr(size gk.Size) ShimmerTextEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e ShimmerTextEl) InputPx(size gk.Size) ShimmerTextEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e ShimmerTextEl) InputPy(size gk.Size) ShimmerTextEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e ShimmerTextEl) InputSize(size gk.Size) ShimmerTextEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e ShimmerTextEl) InputTextSize(size gk.Size) ShimmerTextEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e ShimmerTextEl) ListPx(size gk.Size) ShimmerTextEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e ShimmerTextEl) ListPy(size gk.Size) ShimmerTextEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e ShimmerTextEl) ListSize(size gk.Size) ShimmerTextEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e ShimmerTextEl) SizeWith(size gk.Size) ShimmerTextEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e ShimmerTextEl) TableCellSize(size gk.Size) ShimmerTextEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

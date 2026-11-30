@@ -622,15 +622,86 @@ func (s MessageScrollerState) ScrollToEnd(cx *gk.Cx) {
 	rt.StateSet(cx, o)
 }
 
+// MessageScrollerStateBuilder accumulates chained MessageScrollerState builder options before creating the handle in Build.
+type MessageScrollerStateBuilder struct{ sb *rt.StateBuilder }
+
+// Estimate every row not yet measured at `height`, so the scrollbar is sized for the whole
+// transcript before its rows are rendered.
+//
+// Measured heights replace the estimate as rows render. `Reset` applies it to the new rows too.
+// Use it when rows are close to one height; `height` covers the row with its spacing.
+//
+// WithUniformItemHeight calls <gpui_kit::component::message_scroller::MessageScrollerState>::with_uniform_item_height.
+func (b MessageScrollerStateBuilder) WithUniformItemHeight(height float32) MessageScrollerStateBuilder {
+	o := b.sb.Op(1)
+	o.F32(height)
+	return b
+}
+
+// Build commits the queued options and returns the new MessageScrollerState handle.
+func (b MessageScrollerStateBuilder) Build() MessageScrollerState {
+	return MessageScrollerState{HCore: rt.MkH(b.sb.Build())}
+}
+
 // Create a state for `item_count` rows and enable tail following.
 //
 // NewMessageScrollerState calls <gpui_kit::component::message_scroller::MessageScrollerState>::new.
-func NewMessageScrollerState(cx *gk.Cx, itemCount int) MessageScrollerState {
+func NewMessageScrollerState(cx *gk.Cx, itemCount int) MessageScrollerStateBuilder {
 	rt.UseComponentMessageScroller()
 	o := rt.NewReq(384)
 	rt.PutUsize(o, itemCount)
+	return MessageScrollerStateBuilder{rt.NewStateBuilder(cx, o)}
+}
+
+// SettingsState is a handle to gpui_kit::component::setting::SettingsState, a runtime-owned kit state entity.
+type SettingsState struct{ rt.HCore }
+
+// The page on display, and the group the sidebar marks in it.
+//
+// Indices are those of the pages and groups as added, whatever the search shows.
+//
+// SelectedIndex calls <gpui_kit::component::setting::SettingsState>::selected_index.
+func (s SettingsState) SelectedIndex(cx *gk.Cx) SelectIndex {
+	rt.UseComponentSetting()
+	o := rt.NewReq(1842)
+	o.U64(rt.H(s.HCore))
+	r := rt.StateGet(rt.H(s.HCore), cx, o)
+	return rdSelectIndex(r)
+}
+
+// Search the settings for the given text, as if typed in the search box.
+//
+// SetQuery calls <gpui_kit::component::setting::SettingsState>::set_query.
+func (s SettingsState) SetQuery(cx *gk.Cx, query string) {
+	rt.UseComponentSetting()
+	o := rt.NewReq(1843)
+	o.U64(rt.H(s.HCore))
+	o.Str(query)
+	rt.StateSet(cx, o)
+}
+
+// Show a page, scrolled to the given group if any.
+//
+// While a search hides the page or the group, the first page that matches is shown, as when the
+// selected page stops matching.
+//
+// SetSelectedIndex calls <gpui_kit::component::setting::SettingsState>::set_selected_index.
+func (s SettingsState) SetSelectedIndex(cx *gk.Cx, index SelectIndex) {
+	rt.UseComponentSetting()
+	o := rt.NewReq(1844)
+	o.U64(rt.H(s.HCore))
+	putSelectIndex(o, index)
+	rt.StateSet(cx, o)
+}
+
+// Create a state with the first page selected and an empty search.
+//
+// NewSettingsState calls <gpui_kit::component::setting::SettingsState>::new.
+func NewSettingsState(cx *gk.Cx) SettingsState {
+	rt.UseComponentSetting()
+	o := rt.NewReq(1841)
 	o.U16(0) // zero chained builder ops
-	return MessageScrollerState{HCore: rt.MkH(rt.StateMake(cx, o))}
+	return SettingsState{HCore: rt.MkH(rt.StateMake(cx, o))}
 }
 
 // SpeechState is a handle to gpui_kit::component::speech::SpeechState, a runtime-owned kit state entity.

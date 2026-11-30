@@ -6,6 +6,24 @@ use super::*;
 use gpui_kit::AppContext as _;
 use gpui_kit::IntoElement as _;
 
+pub fn sb_component_settings_state(s: gpui_kit::component::setting::SettingsState, op: u16, r: &mut R) -> gpui_kit::component::setting::SettingsState {
+    match op {
+        _ => s,
+    }
+}
+pub fn c_1841(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let window = c.window()?; let entity = c.cx.new(|cx| { let mut s = <gpui_kit::component::setting::SettingsState>::new(window, cx); for _ in 0..r.u16() { let op = r.u16(); s = sb_component_settings_state(s, op, r); } s }); let h = genapi::state_new(entity, c); c.out.extend_from_slice(&h.to_le_bytes()); Ok(()) }
+pub fn c_1842(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::component::setting::SettingsState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::component::setting::SettingsState>::selected_index(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1843(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = gpui_kit::SharedString::new(r.str()); genapi::state_update::<gpui_kit::component::setting::SettingsState>(h, c, move |s, window, cx| { <gpui_kit::component::setting::SettingsState>::set_query(s, a0, window, cx); })?; Ok(()) }
+pub fn c_1844(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_103_c(r))?; genapi::state_update::<gpui_kit::component::setting::SettingsState>(h, c, move |s, window, cx| { <gpui_kit::component::setting::SettingsState>::set_selected_index(s, a0, cx); })?; Ok(()) }
+pub fn call__component_setting(op: u16, r: &mut R, c: &mut genapi::Call) -> Option<genapi::GkResult<()>> {
+    Some(match op {
+        1841 => c_1841(r, c),
+        1842 => c_1842(r, c),
+        1843 => c_1843(r, c),
+        1844 => c_1844(r, c),
+        _ => return None,
+    })
+}
 pub fn node__component_setting(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Option<gpui_kit::AnyElement> {
     let el = match ty {
         748 => make_component_settings(dx, ty, args, first).map(|e| e.into_any_element()),
@@ -22,10 +40,10 @@ pub fn traitval_any_setting_field__component_setting(dx: &mut Dx, n: u32) -> Opt
         _ => None,
     }
 }
-pub static FAM_107: Fam = Fam { name: "component/setting", call: None, motion_scope: None, motion_trap: None, motion_wrap: None, node: Some(node__component_setting), paint_part: None, traitval_any_setting_field: Some(traitval_any_setting_field__component_setting), value_action: None, };
+pub static FAM_108: Fam = Fam { name: "component/setting", call: Some(call__component_setting), motion_scope: None, motion_trap: None, motion_wrap: None, node: Some(node__component_setting), paint_part: None, traitval_any_setting_field: Some(traitval_any_setting_field__component_setting), value_action: None, };
 /// Register the component/setting component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_setting() { fam_register(107, &FAM_107); }
+pub extern "C" fn gk_use_component_setting() { fam_register(108, &FAM_108); }
 pub fn build_component_setting_field_bool(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::setting::SettingField<bool>> {
     let (ty, args, first) = dx.node(n);
     make_component_setting_field_bool(dx, ty, args, first)
@@ -47,11 +65,12 @@ pub fn apply_component_setting_field_bool(dx: &mut Dx, mut el: gpui_kit::compone
         match op {
             256 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::setting::SettingField<bool>>::default_value(el, a0) }; }
             257 => { el = { let a0 = { let cell = crate::values::cell_shown(r.u64()); move |_a0: &gpui_kit::App| -> bool { crate::values::cell_read(&cell, |r| r.u8() != 0) } }; let a1 = { let h = dx.handler(r); let k = dx.pin(); move |window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire::<_, ()>(h, 3, &(), window, cx) } }; <gpui_kit::component::setting::SettingField<bool>>::on_reset(el, a0, a1) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("SettingFieldBool", op),
         }
     }
@@ -64,7 +83,7 @@ pub fn build_component_setting_field_number(dx: &mut Dx, n: u32) -> Option<gpui_
 pub fn make_component_setting_field_number(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Option<gpui_kit::component::setting::SettingField<f64>> {
     let r = &mut dx.args(args);
     let el: gpui_kit::component::setting::SettingField<f64> = match ty {
-        852 => { let a0 = rc_100(r, dx)?; let a1 = { let cell = crate::values::cell_shown(r.u64()); move |_a0: &gpui_kit::App| -> f64 { crate::values::cell_read(&cell, |r| r.f64()) } }; let a2 = { let h = dx.handler(r); let k = dx.pin(); move |a0: f64, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire_app::<_, ()>(h, 10, &a0, cx) } }; <gpui_kit::component::setting::SettingField<f64>>::number_input(a0, a1, a2) }
+        852 => { let a0 = rc_102(r, dx)?; let a1 = { let cell = crate::values::cell_shown(r.u64()); move |_a0: &gpui_kit::App| -> f64 { crate::values::cell_read(&cell, |r| r.f64()) } }; let a2 = { let h = dx.handler(r); let k = dx.pin(); move |a0: f64, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire_app::<_, ()>(h, 10, &a0, cx) } }; <gpui_kit::component::setting::SettingField<f64>>::number_input(a0, a1, a2) }
         _ => return bad_node("SettingFieldNumber", ty),
     };
     Some(apply_component_setting_field_number(dx, el, first))
@@ -77,11 +96,12 @@ pub fn apply_component_setting_field_number(dx: &mut Dx, mut el: gpui_kit::compo
         match op {
             256 => { el = { let a0 = r.f64(); <gpui_kit::component::setting::SettingField<f64>>::default_value(el, a0) }; }
             257 => { el = { let a0 = { let cell = crate::values::cell_shown(r.u64()); move |_a0: &gpui_kit::App| -> bool { crate::values::cell_read(&cell, |r| r.u8() != 0) } }; let a1 = { let h = dx.handler(r); let k = dx.pin(); move |window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire::<_, ()>(h, 3, &(), window, cx) } }; <gpui_kit::component::setting::SettingField<f64>>::on_reset(el, a0, a1) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("SettingFieldNumber", op),
         }
     }
@@ -111,11 +131,12 @@ pub fn apply_component_setting_field_text(dx: &mut Dx, mut el: gpui_kit::compone
         match op {
             256 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::setting::SettingField<gpui_kit::SharedString>>::default_value(el, a0) }; }
             257 => { el = { let a0 = { let cell = crate::values::cell_shown(r.u64()); move |_a0: &gpui_kit::App| -> bool { crate::values::cell_read(&cell, |r| r.u8() != 0) } }; let a1 = { let h = dx.handler(r); let k = dx.pin(); move |window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire::<_, ()>(h, 3, &(), window, cx) } }; <gpui_kit::component::setting::SettingField<gpui_kit::SharedString>>::on_reset(el, a0, a1) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("SettingFieldText", op),
         }
     }
@@ -141,15 +162,16 @@ pub fn apply_component_setting_group(dx: &mut Dx, mut el: gpui_kit::component::s
         match op {
             256 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::setting::SettingGroup>::description(el, a0) }; }
             257 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::setting::SettingGroup>::title(el, a0) }; }
-            258 => { el = { let a0 = en_107(r.u16()); <gpui_kit::component::setting::SettingGroup>::variant(el, a0) }; }
+            258 => { el = { let a0 = en_108(r.u16()); <gpui_kit::component::setting::SettingGroup>::variant(el, a0) }; }
             259 => { el = { let a0 = { let f = dx.frag(r.u32()); move |window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| f.with(window, cx, |dx, n| dx.child(n)) }; <gpui_kit::component::setting::SettingGroup>::footer(el, a0) }; }
             260 => { el = { let Some((a0,)) = (|| Some((build_component_setting_item(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::setting::SettingGroup>::item(el, a0) }; }
             261 => { el = { let Some((a0,)) = (|| Some(({ let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(build_component_setting_item(dx, r.u32())?); } v },)))() else { continue }; <gpui_kit::component::setting::SettingGroup>::items(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("SettingGroup", op),
         }
     }
@@ -174,7 +196,7 @@ pub fn apply_component_setting_item(dx: &mut Dx, mut el: gpui_kit::component::se
     while let Some((op, mut r)) = dx.op(&mut at) {
         let r = &mut r;
         match op {
-            256 => { el = { let Some((a0,)) = (|| Some((in_43(r, dx)?,)))() else { continue }; <gpui_kit::component::setting::SettingItem>::description(el, a0) }; }
+            256 => { el = { let Some((a0,)) = (|| Some((in_44(r, dx)?,)))() else { continue }; <gpui_kit::component::setting::SettingItem>::description(el, a0) }; }
             257 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::setting::SettingItem>::disabled(el, a0) }; }
             258 => { el = { let a0 = { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(gpui_kit::SharedString::new(r.str())); } v }; <gpui_kit::component::setting::SettingItem>::keywords(el, a0) }; }
             259 => { el = { let a0 = en_4(r.u16()); <gpui_kit::component::setting::SettingItem>::layout(el, a0) }; }
@@ -210,8 +232,33 @@ pub fn apply_component_setting_page(dx: &mut Dx, mut el: gpui_kit::component::se
             261 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::setting::SettingPage>::resettable(el, a0) }; }
             262 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::setting::SettingPage>::title(el, a0) }; }
             263 => { el = { let a0 = { let f = dx.frag(r.u32()); move |window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| f.with(window, cx, |dx, n| dx.child(n)) }; <gpui_kit::component::setting::SettingPage>::title_suffix(el, a0) }; }
-            264 => { el = { let a0 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())); <gpui_kit::component::setting::SettingPage>::icon(el, a0) }; }
+            264 => { el = { let a0 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())); <gpui_kit::component::setting::SettingPage>::icon(el, a0) }; }
             _ => bad_op("SettingPage", op),
+        }
+    }
+    el
+}
+pub fn build_component_setting_section(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::setting::SettingSection> {
+    let (ty, args, first) = dx.node(n);
+    make_component_setting_section(dx, ty, args, first)
+}
+pub fn make_component_setting_section(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Option<gpui_kit::component::setting::SettingSection> {
+    let r = &mut dx.args(args);
+    let el: gpui_kit::component::setting::SettingSection = match ty {
+        906 => { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::setting::SettingSection>::new(a0) }
+        _ => return bad_node("SettingSection", ty),
+    };
+    Some(apply_component_setting_section(dx, el, first))
+}
+#[inline]
+pub fn apply_component_setting_section(dx: &mut Dx, mut el: gpui_kit::component::setting::SettingSection, first: u32) -> gpui_kit::component::setting::SettingSection {
+    let mut at = first;
+    while let Some((op, mut r)) = dx.op(&mut at) {
+        let r = &mut r;
+        match op {
+            256 => { el = { let Some((a0,)) = (|| Some((build_component_setting_page(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::setting::SettingSection>::page(el, a0) }; }
+            257 => { el = { let Some((a0,)) = (|| Some(({ let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(build_component_setting_page(dx, r.u32())?); } v },)))() else { continue }; <gpui_kit::component::setting::SettingSection>::pages(el, a0) }; }
+            _ => bad_op("SettingSection", op),
         }
     }
     el
@@ -234,15 +281,17 @@ pub fn apply_component_settings(dx: &mut Dx, mut el: gpui_kit::component::settin
     while let Some((op, mut r)) = dx.op(&mut at) {
         let r = &mut r;
         match op {
-            256 => { el = { let Some((a0,)) = (|| Some((rc_101(r, dx)?,)))() else { continue }; <gpui_kit::component::setting::Settings>::default_selected_index(el, a0) }; }
+            256 => { el = { let Some((a0,)) = (|| Some((rc_103(r, dx)?,)))() else { continue }; <gpui_kit::component::setting::Settings>::default_selected_index(el, a0) }; }
             257 => { el = { let Some((a0,)) = (|| Some((build_gpui_style_refinement(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::setting::Settings>::header_style(el, &a0) }; }
             258 => { el = { let Some((a0,)) = (|| Some((build_component_setting_page(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::setting::Settings>::page(el, a0) }; }
             259 => { el = { let Some((a0,)) = (|| Some(({ let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(build_component_setting_page(dx, r.u32())?); } v },)))() else { continue }; <gpui_kit::component::setting::Settings>::pages(el, a0) }; }
             260 => { el = { let Some((a0,)) = (|| Some((build_gpui_style_refinement(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::setting::Settings>::sidebar_style(el, &a0) }; }
             261 => { el = { let a0 = gpui_kit::px(r.f32()); <gpui_kit::component::setting::Settings>::sidebar_width(el, a0) }; }
-            262 => { el = { let a0 = en_107(r.u16()); <gpui_kit::component::setting::Settings>::with_group_variant(el, a0) }; }
+            262 => { el = { let a0 = en_108(r.u16()); <gpui_kit::component::setting::Settings>::with_group_variant(el, a0) }; }
             263 => { el = { let a0 = { let a = gpui_kit::px(r.f32()); a..gpui_kit::px(r.f32()) }; <gpui_kit::component::setting::Settings>::sidebar_size_range(el, a0) }; }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            264 => { el = { let Some((a0,)) = (|| Some((build_component_setting_section(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::setting::Settings>::section(el, a0) }; }
+            265 => { el = { let a0 = genapi::shown::<gpui_kit::component::setting::SettingsState>(r.u64()); <gpui_kit::component::setting::Settings>::state(el, &a0) }; }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             _ => bad_op("Settings", op),
         }
     }

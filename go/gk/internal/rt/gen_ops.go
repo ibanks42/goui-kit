@@ -2,7 +2,7 @@
 
 package rt
 
-const ApiHash uint64 = 0x0b7f2db689d7f30a
+const ApiHash uint64 = 0x804cf6961e2a11b0
 
 const AbiMajor = 0
 const AbiMinor = 6
@@ -175,6 +175,9 @@ const CEditorTest = 186
 const NEditorHost = 40
 const ShapeLeafGeometry = 46
 const CEditorHostTest = 187
+const CLineDecorationsNew = 188
+const CSpacerProviderNew = 189
+const CSpellCheckerNew = 190
 const CCellNew = 211
 const CCellSet = 212
 const CCellGet = 213

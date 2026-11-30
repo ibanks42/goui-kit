@@ -1027,6 +1027,88 @@ func (e SettingFieldBool) W(length gk.Length) SettingFieldBool {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SettingFieldBool) ButtonTextSize(size gk.Size) SettingFieldBool {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SettingFieldBool) InputH(size gk.Size) SettingFieldBool {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SettingFieldBool) InputPl(size gk.Size) SettingFieldBool {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SettingFieldBool) InputPr(size gk.Size) SettingFieldBool {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SettingFieldBool) InputPx(size gk.Size) SettingFieldBool {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SettingFieldBool) InputPy(size gk.Size) SettingFieldBool {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SettingFieldBool) InputSize(size gk.Size) SettingFieldBool {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SettingFieldBool) InputTextSize(size gk.Size) SettingFieldBool {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SettingFieldBool) ListPx(size gk.Size) SettingFieldBool {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SettingFieldBool) ListPy(size gk.Size) SettingFieldBool {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SettingFieldBool) ListSize(size gk.Size) SettingFieldBool {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SettingFieldBool) SizeWith(size gk.Size) SettingFieldBool {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SettingFieldBool) TableCellSize(size gk.Size) SettingFieldBool {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // SettingFieldNumber is gpui_kit::component::setting::SettingField<f64>.
 type SettingFieldNumber struct{ rt.ValAnySettingField }
 
@@ -2055,6 +2137,88 @@ func (e SettingFieldNumber) Top(length gk.Length) SettingFieldNumber {
 // W calls <E as gpui_kit::Styled>::w.
 func (e SettingFieldNumber) W(length gk.Length) SettingFieldNumber {
 	tStyledW(rt.N(e.Core), length)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SettingFieldNumber) ButtonTextSize(size gk.Size) SettingFieldNumber {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SettingFieldNumber) InputH(size gk.Size) SettingFieldNumber {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SettingFieldNumber) InputPl(size gk.Size) SettingFieldNumber {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SettingFieldNumber) InputPr(size gk.Size) SettingFieldNumber {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SettingFieldNumber) InputPx(size gk.Size) SettingFieldNumber {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SettingFieldNumber) InputPy(size gk.Size) SettingFieldNumber {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SettingFieldNumber) InputSize(size gk.Size) SettingFieldNumber {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SettingFieldNumber) InputTextSize(size gk.Size) SettingFieldNumber {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SettingFieldNumber) ListPx(size gk.Size) SettingFieldNumber {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SettingFieldNumber) ListPy(size gk.Size) SettingFieldNumber {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SettingFieldNumber) ListSize(size gk.Size) SettingFieldNumber {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SettingFieldNumber) SizeWith(size gk.Size) SettingFieldNumber {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SettingFieldNumber) TableCellSize(size gk.Size) SettingFieldNumber {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 
@@ -3135,6 +3299,88 @@ func (e SettingFieldText) W(length gk.Length) SettingFieldText {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SettingFieldText) ButtonTextSize(size gk.Size) SettingFieldText {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SettingFieldText) InputH(size gk.Size) SettingFieldText {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SettingFieldText) InputPl(size gk.Size) SettingFieldText {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SettingFieldText) InputPr(size gk.Size) SettingFieldText {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SettingFieldText) InputPx(size gk.Size) SettingFieldText {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SettingFieldText) InputPy(size gk.Size) SettingFieldText {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SettingFieldText) InputSize(size gk.Size) SettingFieldText {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SettingFieldText) InputTextSize(size gk.Size) SettingFieldText {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SettingFieldText) ListPx(size gk.Size) SettingFieldText {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SettingFieldText) ListPy(size gk.Size) SettingFieldText {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SettingFieldText) ListSize(size gk.Size) SettingFieldText {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SettingFieldText) SizeWith(size gk.Size) SettingFieldText {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SettingFieldText) TableCellSize(size gk.Size) SettingFieldText {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // SettingGroup is gpui_kit::component::setting::SettingGroup.
 type SettingGroup struct{ rt.Val }
 
@@ -4071,6 +4317,88 @@ func (e SettingGroup) Top(length gk.Length) SettingGroup { tStyledTop(rt.N(e.Cor
 // W calls <E as gpui_kit::Styled>::w.
 func (e SettingGroup) W(length gk.Length) SettingGroup { tStyledW(rt.N(e.Core), length); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SettingGroup) ButtonTextSize(size gk.Size) SettingGroup {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SettingGroup) InputH(size gk.Size) SettingGroup {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SettingGroup) InputPl(size gk.Size) SettingGroup {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SettingGroup) InputPr(size gk.Size) SettingGroup {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SettingGroup) InputPx(size gk.Size) SettingGroup {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SettingGroup) InputPy(size gk.Size) SettingGroup {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SettingGroup) InputSize(size gk.Size) SettingGroup {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SettingGroup) InputTextSize(size gk.Size) SettingGroup {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SettingGroup) ListPx(size gk.Size) SettingGroup {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SettingGroup) ListPy(size gk.Size) SettingGroup {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SettingGroup) ListSize(size gk.Size) SettingGroup {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SettingGroup) SizeWith(size gk.Size) SettingGroup {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SettingGroup) TableCellSize(size gk.Size) SettingGroup {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // SettingItem is gpui_kit::component::setting::SettingItem.
 type SettingItem struct{ rt.Val }
 
@@ -4270,6 +4598,40 @@ func (e SettingPage) TitleSuffix(suffix gk.Element) SettingPage {
 	return e
 }
 
+// SettingSection is gpui_kit::component::setting::SettingSection.
+type SettingSection struct{ rt.Val }
+
+// Create a new section with the given heading.
+//
+// NewSettingSection calls <gpui_kit::component::setting::SettingSection>::new.
+func NewSettingSection(heading string) SettingSection {
+	n := rt.NewValue(906)
+	o := rt.NodeArgs(n)
+	o.Str(heading)
+	return SettingSection{Val: rt.MkVal(n)}
+}
+
+// Add a page to the section.
+//
+// Page calls <gpui_kit::component::setting::SettingSection>::page.
+func (e SettingSection) Page(page SettingPage) SettingSection {
+	o := rt.Op(rt.N(e.Core), 256)
+	o.U32(rt.TakeValue(rt.N(page.Core)))
+	return e
+}
+
+// Add pages to the section.
+//
+// Pages calls <gpui_kit::component::setting::SettingSection>::pages.
+func (e SettingSection) Pages(pages []SettingPage) SettingSection {
+	o := rt.Op(rt.N(e.Core), 257)
+	o.U32(uint32(len(pages)))
+	for _, x0 := range pages {
+		o.U32(rt.TakeValue(rt.N(x0.Core)))
+	}
+	return e
+}
+
 // SettingsEl is gpui_kit::component::setting::Settings.
 type SettingsEl struct{ rt.ElSizableNode }
 
@@ -4285,6 +4647,8 @@ func Settings(id gk.ID) SettingsEl {
 }
 
 // Set the default index of the page to be selected.
+//
+// Not used with `State`: select the page on the state instead.
 //
 // DefaultSelectedIndex calls <gpui_kit::component::setting::Settings>::default_selected_index.
 func (e SettingsEl) DefaultSelectedIndex(index SelectIndex) SettingsEl {
@@ -4323,6 +4687,18 @@ func (e SettingsEl) Pages(pages []SettingPage) SettingsEl {
 	return e
 }
 
+// Add a section of pages, listed in the sidebar under its heading.
+//
+// Pages added with `Page` are listed without a heading. A heading is hidden while the search
+// leaves none of its pages.
+//
+// Section calls <gpui_kit::component::setting::Settings>::section.
+func (e SettingsEl) Section(section SettingSection) SettingsEl {
+	o := rt.Op(rt.N(e.Core), 264)
+	o.U32(rt.TakeValue(rt.N(section.Core)))
+	return e
+}
+
 // Set the resize range of the sidebar, default is `160px..360px`.
 //
 // SidebarSizeRange calls <gpui_kit::component::setting::Settings>::sidebar_size_range.
@@ -4348,6 +4724,18 @@ func (e SettingsEl) SidebarStyle(style gk.StyleRefinement) SettingsEl {
 func (e SettingsEl) SidebarWidth(width float32) SettingsEl {
 	o := rt.Op(rt.N(e.Core), 261)
 	o.F32(width)
+	return e
+}
+
+// Use a `SettingsState` owned by the application, to select a page or search from outside the
+// settings and to read the page on display.
+//
+// Without it, the settings keep their own state.
+//
+// State calls <gpui_kit::component::setting::Settings>::state.
+func (e SettingsEl) State(state SettingsState) SettingsEl {
+	o := rt.Op(rt.N(e.Core), 265)
+	o.U64(rt.Held(rt.H(state.HCore)))
 	return e
 }
 

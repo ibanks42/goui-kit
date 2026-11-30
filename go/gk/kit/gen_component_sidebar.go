@@ -1050,6 +1050,88 @@ func (e GroupedSidebarEl) W(length gk.Length) GroupedSidebarEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e GroupedSidebarEl) ButtonTextSize(size gk.Size) GroupedSidebarEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e GroupedSidebarEl) InputH(size gk.Size) GroupedSidebarEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e GroupedSidebarEl) InputPl(size gk.Size) GroupedSidebarEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e GroupedSidebarEl) InputPr(size gk.Size) GroupedSidebarEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e GroupedSidebarEl) InputPx(size gk.Size) GroupedSidebarEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e GroupedSidebarEl) InputPy(size gk.Size) GroupedSidebarEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e GroupedSidebarEl) InputSize(size gk.Size) GroupedSidebarEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e GroupedSidebarEl) InputTextSize(size gk.Size) GroupedSidebarEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e GroupedSidebarEl) ListPx(size gk.Size) GroupedSidebarEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e GroupedSidebarEl) ListPy(size gk.Size) GroupedSidebarEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e GroupedSidebarEl) ListSize(size gk.Size) GroupedSidebarEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e GroupedSidebarEl) SizeWith(size gk.Size) GroupedSidebarEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e GroupedSidebarEl) TableCellSize(size gk.Size) GroupedSidebarEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // SidebarEl is gpui_kit::component::sidebar::Sidebar<gpui_kit::component::sidebar::SidebarMenu>.
 type SidebarEl struct{ rt.ElAnimatableElement }
 
@@ -1933,6 +2015,67 @@ func (e SidebarEl) Top(length gk.Length) SidebarEl { tStyledTop(rt.N(e.Core), le
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e SidebarEl) W(length gk.Length) SidebarEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SidebarEl) ButtonTextSize(size gk.Size) SidebarEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SidebarEl) InputH(size gk.Size) SidebarEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SidebarEl) InputPl(size gk.Size) SidebarEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SidebarEl) InputPr(size gk.Size) SidebarEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SidebarEl) InputPx(size gk.Size) SidebarEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SidebarEl) InputPy(size gk.Size) SidebarEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SidebarEl) InputSize(size gk.Size) SidebarEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SidebarEl) InputTextSize(size gk.Size) SidebarEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SidebarEl) ListPx(size gk.Size) SidebarEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SidebarEl) ListPy(size gk.Size) SidebarEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SidebarEl) ListSize(size gk.Size) SidebarEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SidebarEl) SizeWith(size gk.Size) SidebarEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SidebarEl) TableCellSize(size gk.Size) SidebarEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
 
 // SidebarFooterEl is gpui_kit::component::sidebar::SidebarFooter.
 type SidebarFooterEl struct {
@@ -3494,6 +3637,88 @@ func (e SidebarFooterEl) TrackFocus(focusHandle gk.FocusHandle) SidebarFooterEl 
 // WindowControlArea calls <E as gpui_kit::InteractiveElement>::window_control_area.
 func (e SidebarFooterEl) WindowControlArea(area gk.WindowControlArea) SidebarFooterEl {
 	tInteractiveElementWindowControlArea(rt.N(e.Core), area)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SidebarFooterEl) ButtonTextSize(size gk.Size) SidebarFooterEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SidebarFooterEl) InputH(size gk.Size) SidebarFooterEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SidebarFooterEl) InputPl(size gk.Size) SidebarFooterEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SidebarFooterEl) InputPr(size gk.Size) SidebarFooterEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SidebarFooterEl) InputPx(size gk.Size) SidebarFooterEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SidebarFooterEl) InputPy(size gk.Size) SidebarFooterEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SidebarFooterEl) InputSize(size gk.Size) SidebarFooterEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SidebarFooterEl) InputTextSize(size gk.Size) SidebarFooterEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SidebarFooterEl) ListPx(size gk.Size) SidebarFooterEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SidebarFooterEl) ListPy(size gk.Size) SidebarFooterEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SidebarFooterEl) ListSize(size gk.Size) SidebarFooterEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SidebarFooterEl) SizeWith(size gk.Size) SidebarFooterEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SidebarFooterEl) TableCellSize(size gk.Size) SidebarFooterEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 
@@ -5123,6 +5348,88 @@ func (e SidebarHeaderEl) WindowControlArea(area gk.WindowControlArea) SidebarHea
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SidebarHeaderEl) ButtonTextSize(size gk.Size) SidebarHeaderEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SidebarHeaderEl) InputH(size gk.Size) SidebarHeaderEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SidebarHeaderEl) InputPl(size gk.Size) SidebarHeaderEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SidebarHeaderEl) InputPr(size gk.Size) SidebarHeaderEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SidebarHeaderEl) InputPx(size gk.Size) SidebarHeaderEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SidebarHeaderEl) InputPy(size gk.Size) SidebarHeaderEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SidebarHeaderEl) InputSize(size gk.Size) SidebarHeaderEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SidebarHeaderEl) InputTextSize(size gk.Size) SidebarHeaderEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SidebarHeaderEl) ListPx(size gk.Size) SidebarHeaderEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SidebarHeaderEl) ListPy(size gk.Size) SidebarHeaderEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SidebarHeaderEl) ListSize(size gk.Size) SidebarHeaderEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SidebarHeaderEl) SizeWith(size gk.Size) SidebarHeaderEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SidebarHeaderEl) TableCellSize(size gk.Size) SidebarHeaderEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // SidebarMenu is gpui_kit::component::sidebar::SidebarMenu.
 type SidebarMenu struct{ rt.Val }
 
@@ -5992,6 +6299,88 @@ func (e SidebarMenu) Top(length gk.Length) SidebarMenu { tStyledTop(rt.N(e.Core)
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e SidebarMenu) W(length gk.Length) SidebarMenu { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SidebarMenu) ButtonTextSize(size gk.Size) SidebarMenu {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SidebarMenu) InputH(size gk.Size) SidebarMenu {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SidebarMenu) InputPl(size gk.Size) SidebarMenu {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SidebarMenu) InputPr(size gk.Size) SidebarMenu {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SidebarMenu) InputPx(size gk.Size) SidebarMenu {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SidebarMenu) InputPy(size gk.Size) SidebarMenu {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SidebarMenu) InputSize(size gk.Size) SidebarMenu {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SidebarMenu) InputTextSize(size gk.Size) SidebarMenu {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SidebarMenu) ListPx(size gk.Size) SidebarMenu {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SidebarMenu) ListPy(size gk.Size) SidebarMenu {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SidebarMenu) ListSize(size gk.Size) SidebarMenu {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SidebarMenu) SizeWith(size gk.Size) SidebarMenu {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SidebarMenu) TableCellSize(size gk.Size) SidebarMenu {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
 
 // SidebarMenuItem is gpui_kit::component::sidebar::SidebarMenuItem.
 type SidebarMenuItem struct{ rt.Val }
@@ -7090,6 +7479,88 @@ func (e SidebarMenuItem) Top(length gk.Length) SidebarMenuItem {
 // W calls <E as gpui_kit::Styled>::w.
 func (e SidebarMenuItem) W(length gk.Length) SidebarMenuItem {
 	tStyledW(rt.N(e.Core), length)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SidebarMenuItem) ButtonTextSize(size gk.Size) SidebarMenuItem {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SidebarMenuItem) InputH(size gk.Size) SidebarMenuItem {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SidebarMenuItem) InputPl(size gk.Size) SidebarMenuItem {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SidebarMenuItem) InputPr(size gk.Size) SidebarMenuItem {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SidebarMenuItem) InputPx(size gk.Size) SidebarMenuItem {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SidebarMenuItem) InputPy(size gk.Size) SidebarMenuItem {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SidebarMenuItem) InputSize(size gk.Size) SidebarMenuItem {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SidebarMenuItem) InputTextSize(size gk.Size) SidebarMenuItem {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SidebarMenuItem) ListPx(size gk.Size) SidebarMenuItem {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SidebarMenuItem) ListPy(size gk.Size) SidebarMenuItem {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SidebarMenuItem) ListSize(size gk.Size) SidebarMenuItem {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SidebarMenuItem) SizeWith(size gk.Size) SidebarMenuItem {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SidebarMenuItem) TableCellSize(size gk.Size) SidebarMenuItem {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 

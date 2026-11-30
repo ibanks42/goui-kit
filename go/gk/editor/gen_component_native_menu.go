@@ -24,6 +24,27 @@ func NewNativeMenuDefault() NativeMenu {
 	return NativeMenu{Val: rt.MkVal(n)}
 }
 
+// Append what can be done about `misspelling` to `menu` and return it: each of the spell checker's
+// guesses, which replaces the word, then Learn Spelling. With no misspelling, `menu` is returned
+// as it was.
+//
+// The built-in context menu begins with these; a custom one reads the word it was opened on with
+// `context_menu_misspelling()`.
+//
+// NewSpellingContextMenu calls gpui_kit::component::input::spelling_context_menu.
+func NewSpellingContextMenu(menu NativeMenu, misspelling gk.Option[Misspelling]) NativeMenu {
+	n := rt.NewValue(905)
+	o := rt.NodeArgs(n)
+	o.U32(rt.TakeValue(rt.N(menu.Core)))
+	if x0, ok := misspelling.Get(); ok {
+		o.U8(1)
+		putMisspelling(o, x0)
+	} else {
+		o.U8(0)
+	}
+	return NativeMenu{Val: rt.MkVal(n)}
+}
+
 // Append a clickable item that dispatches `action` when selected.
 //
 // Menu calls <gpui_kit::component::native_menu::NativeMenu>::menu.

@@ -20,10 +20,10 @@ pub fn motion_wrap__component_separator(dx: &mut Dx, n: u32, w: crate::motion::W
         _ => return None,
     })
 }
-pub static FAM_106: Fam = Fam { name: "component/separator", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_separator), node: Some(node__component_separator), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_107: Fam = Fam { name: "component/separator", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_separator), node: Some(node__component_separator), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/separator component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_separator() { fam_register(106, &FAM_106); }
+pub extern "C" fn gk_use_component_separator() { fam_register(107, &FAM_107); }
 pub fn build_component_separator(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::separator::Separator> {
     let (ty, args, first) = dx.node(n);
     make_component_separator(dx, ty, args, first)
@@ -48,11 +48,12 @@ pub fn apply_component_separator(dx: &mut Dx, mut el: gpui_kit::component::separ
             256 => { el = { let a0 = genapi::color(r, &*dx.cx); <gpui_kit::component::separator::Separator>::color(el, a0) }; }
             257 => { el = { <gpui_kit::component::separator::Separator>::dashed(el) }; }
             258 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::separator::Separator>::label(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Separator", op),
         }
     }

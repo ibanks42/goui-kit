@@ -13,10 +13,10 @@ pub fn node__component_window_border(dx: &mut Dx, ty: u16, args: u32, first: u32
     };
     Some(el.unwrap_or_else(|| gpui_kit::div().into_any_element()))
 }
-pub static FAM_126: Fam = Fam { name: "component/window_border", call: None, motion_scope: None, motion_trap: None, motion_wrap: None, node: Some(node__component_window_border), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_127: Fam = Fam { name: "component/window_border", call: None, motion_scope: None, motion_trap: None, motion_wrap: None, node: Some(node__component_window_border), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/window_border component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_window_border() { fam_register(126, &FAM_126); }
+pub extern "C" fn gk_use_component_window_border() { fam_register(127, &FAM_127); }
 pub fn build_component_window_border(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::WindowBorder> {
     let (ty, args, first) = dx.node(n);
     make_component_window_border(dx, ty, args, first)

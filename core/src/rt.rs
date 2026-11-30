@@ -234,6 +234,8 @@ pub struct Session {
     pub(crate) dirty: IdMap<Vec<u64>>,
     /// Views marked dirty before being mounted into any window.
     unmounted_dirty: Vec<u64>,
+    /// Overlay views opened during a turn that need a tape before the first draw.
+    eager_views: Vec<(u64, u64)>,
     /// Reverse index from `HK_STATE` handle to views that listed it in their tape `deps`.
     dep_views: IdMap<Vec<u64>>,
     /// Windows that already have a `pre_frame` next-frame hook scheduled.
@@ -336,6 +338,7 @@ pub fn install(callback: GkCallback, user: *mut c_void) {
             view_window: IdMap::default(),
             dirty: IdMap::default(),
             unmounted_dirty: Vec::new(),
+            eager_views: Vec::new(),
             dep_views: IdMap::default(),
             hooked: IdSet::default(),
             in_hook: None,
@@ -534,6 +537,17 @@ impl Session {
             Item::State(s) => Ok(s),
             _ => err(ERR_STALE_HANDLE, "not a state"),
         }
+    }
+
+    /// Returns every live state entity of type `T` currently held in the session handle table.
+    pub fn live_states<T: 'static>(&self) -> Vec<Entity<T>> {
+        self.slots
+            .iter()
+            .filter_map(|slot| match &slot.item {
+                Some(Item::State(st)) => st.any.downcast_ref::<Entity<T>>().cloned(),
+                _ => None,
+            })
+            .collect()
     }
 
     /// Looks up a library object entry by its `HK_OBJ` handle.
@@ -1094,6 +1108,11 @@ fn fire_inner(
             if wh != 0 && crate::objects::needs_sweep() {
                 ensure_hook(wh, window.as_deref_mut(), cx);
             }
+            if wh != 0 {
+                if let Some(w) = window.as_deref_mut() {
+                    drain_eager(wh, w, cx);
+                }
+            }
             ret
         });
         if buf.capacity() <= 64 * 1024 {
@@ -1167,6 +1186,41 @@ pub fn mark_dirty(view: u64, window: Option<&mut Window>, cx: &mut App) {
     });
     if let Some(w) = target {
         ensure_hook(w, window, cx);
+    }
+}
+
+/// Records an overlay view opened during a turn so it is described before the window draws.
+pub fn mark_eager(wh: u64, view: u64) {
+    with(|s| {
+        if !s.eager_views.contains(&(wh, view)) {
+            s.eager_views.push((wh, view));
+        }
+    });
+}
+
+fn drain_eager(wh: u64, window: &mut Window, cx: &mut App) {
+    let eager = with(|s| {
+        if s.eager_views.is_empty() || s.in_hook == Some(wh) {
+            return Vec::new();
+        }
+        let mut mine = Vec::new();
+        s.eager_views.retain(|&(ewh, v)| {
+            if ewh == wh {
+                if !mine.contains(&v) {
+                    mine.push(v);
+                }
+                false
+            } else {
+                true
+            }
+        });
+        if let Some(list) = s.dirty.get_mut(&wh) {
+            list.retain(|v| !mine.contains(v));
+        }
+        mine
+    });
+    if !eager.is_empty() {
+        describe(wh, &eager, window, cx);
     }
 }
 

@@ -653,7 +653,7 @@ pub fn a11y_children(
     move |b| {
         for (key, role, label) in &nodes {
             let id = b.synthetic_node_id(key);
-            let mut node = accesskit::Node::new(*role);
+            let mut node = gpui_kit::accesskit::Node::new(*role);
             if !label.is_empty() {
                 node.set_label(label.clone());
             }

@@ -81,16 +81,16 @@ pub struct GkApp {
 }
 
 #[cfg(feature = "gpui-fast")]
-macro_rules! engine { () => { "gpui-fast 0.1.19" } }
+macro_rules! engine { () => { "gpui-fast 0.1.20" } }
 #[cfg(not(feature = "gpui-fast"))]
-macro_rules! engine { () => { "gpui-pre 0.3.14" } }
+macro_rules! engine { () => { "gpui-pre 0.3.15" } }
 
 const VERSIONS: &str = concat!(
     "gk-capi ",
     env!("CARGO_PKG_VERSION"),
-    "; gpui-kit 0.11.0; ",
+    "; gpui-kit 0.12.0; ",
     engine!(),
-    "; rustc 1.99.1"
+    "; rustc 1.100.0"
 );
 
 static INFO: GkInfo = GkInfo {

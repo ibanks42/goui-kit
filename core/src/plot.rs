@@ -5,7 +5,7 @@
 //!
 //! All coordinates inside `N_PLOT_PATH` and `N_PLOT_QUAD` are expressed in local pixels relative
 //! to the laid-out `Bounds<Pixels>` origin passed to `Plot::paint`:
-//! - `N_PLOT`: `[n_parts: u32][part_node_id: u32*][has_id: u8][element_id?][interactive: u8][appear_gen: u64]`
+//! - `N_PLOT`: `[n_parts: u32][part_node_id: u32*][has_id: u8][element_id?][interactive: u8][appear_gen: u64][has_a11y_label: u8][a11y_label?]`
 //!   (where `appear_gen == 0` disables appear-animation tracking).
 //! - `N_PLOT_PATH`: `[fill: u8 (1=fill+close, 0=stroke)][stroke_width: f32][n_pts: u32][(x: f32, y: f32)*][background]`
 //!   (paths with fewer than 2 points are skipped cleanly; `n_pts` pre-allocation caps at 65,536).
@@ -28,6 +28,7 @@ pub struct GkPlot {
     id: Option<ElementId>,
     interactive: bool,
     appear: Option<u64>,
+    accessibility_label: Option<gpui_kit::SharedString>,
 }
 
 impl Plot for GkPlot {
@@ -41,6 +42,10 @@ impl Plot for GkPlot {
 
     fn appear_generation(&self) -> Option<u64> {
         self.appear
+    }
+
+    fn accessibility_label(&self) -> Option<gpui_kit::SharedString> {
+        self.accessibility_label.clone()
     }
 
     fn paint(&mut self, bounds: Bounds<Pixels>, window: &mut Window, cx: &mut App) {
@@ -69,8 +74,9 @@ pub fn node(dx: &mut Dx, ty: u16, args: u32, _first: u32) -> Option<AnyElement> 
     let id = (r.u8() != 0).then(|| crate::generated::element_id(&mut r));
     let interactive = r.u8() != 0;
     let appear = Some(r.u64()).filter(|g| *g != 0);
+    let accessibility_label = (r.u8() != 0).then(|| gpui_kit::SharedString::new(r.str()));
     let parts = nodes.into_iter().filter_map(|n| part(dx, n)).collect();
-    Some(GkPlot { parts, id, interactive, appear }.into_any_element())
+    Some(GkPlot { parts, id, interactive, appear, accessibility_label }.into_any_element())
 }
 
 /// Decodes one child primitive node of an `N_PLOT` container into a `PaintFn` closure.

@@ -348,6 +348,16 @@ impl Wire for SharedString {
         out.put_str(self)
     }
 }
+impl Wire for std::path::Path {
+    fn put(&self, out: &mut Vec<u8>) {
+        out.put_str(&self.to_string_lossy())
+    }
+}
+impl Wire for std::path::PathBuf {
+    fn put(&self, out: &mut Vec<u8>) {
+        self.as_path().put(out)
+    }
+}
 impl Unwire for String {
     fn get(r: &mut R) -> Self {
         r.str().to_owned()
@@ -696,7 +706,7 @@ pub fn state_new<T: 'static>(entity: Entity<T>, c: &mut Call) -> u64 {
             rt::guard("marking a view dirty", || rt::mark_dirty(view, None, cx));
         })
     });
-    rt::with(|s| {
+    let handle = rt::with(|s| {
         s.insert(
             HK_STATE,
             Item::State(StateItem {
@@ -706,7 +716,9 @@ pub fn state_new<T: 'static>(entity: Entity<T>, c: &mut Call) -> u64 {
                 observe,
             }),
         )
-    })
+    });
+    crate::shim_editor::attach_pending_spell_checker(handle);
+    handle
 }
 
 fn state_parts<T: 'static>(handle: u64) -> GkResult<(Entity<T>, Option<AnyWindowHandle>)> {
@@ -813,6 +825,7 @@ pub fn state_update<T: 'static>(
     };
     rt::with_window(any, c.window_opt(), c.cx, |window, cx| {
         entity.update(cx, |s, cx| f(s, window, cx));
+        crate::shim_editor::attach_pending_spell_checker(handle);
         rt::written(handle, Some(window), cx);
     })
 }

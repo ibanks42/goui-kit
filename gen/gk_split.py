@@ -86,7 +86,8 @@ FAMILY_PKG = {f: p for p, fs in PACKAGE.items() for f in fs}
 # and re-exported into root `gk` via gen_rt.go.
 PIN_GK = {"ButtonVariant", "ButtonCustomVariant"}
 PIN_RT = {"LinearColorStop", "Bounds", "GpuiPoint", "GpuiSize", "FocusHandle", "ScrollHandle", "Role", "FontStyle",
-          "ImageFormat", "SyntaxContext", "FoldRange"}
+          "ImageFormat", "SyntaxContext", "FoldRange", "VirtualListScrollHandle", "BaseVirtualListScrollHandle",
+          "ScrollStrategy", "ListSizingBehavior"}
 # Hand-written rt marker interfaces whose cross-package implementors cannot declare an unexported
 # marker method outside package rt; instead, their generated structs embed an rt base struct that
 # carries the marker method.

@@ -1062,6 +1062,88 @@ func (e QuestionnaireEl) Children(children ...gk.Element) QuestionnaireEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireEl) ButtonTextSize(size gk.Size) QuestionnaireEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireEl) InputH(size gk.Size) QuestionnaireEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireEl) InputPl(size gk.Size) QuestionnaireEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireEl) InputPr(size gk.Size) QuestionnaireEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireEl) InputPx(size gk.Size) QuestionnaireEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireEl) InputPy(size gk.Size) QuestionnaireEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireEl) InputSize(size gk.Size) QuestionnaireEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireEl) InputTextSize(size gk.Size) QuestionnaireEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireEl) ListPx(size gk.Size) QuestionnaireEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireEl) ListPy(size gk.Size) QuestionnaireEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireEl) ListSize(size gk.Size) QuestionnaireEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireEl) SizeWith(size gk.Size) QuestionnaireEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireEl) TableCellSize(size gk.Size) QuestionnaireEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // QuestionnaireActionsEl is gpui_kit::component::questionnaire::QuestionnaireActions.
 type QuestionnaireActionsEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -2170,6 +2252,88 @@ func (e QuestionnaireActionsEl) Child(child gk.Element) QuestionnaireActionsEl {
 // Children calls <E as gpui_kit::ParentElement>::children.
 func (e QuestionnaireActionsEl) Children(children ...gk.Element) QuestionnaireActionsEl {
 	tParentElementChildren(rt.N(e.Core), children...)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireActionsEl) ButtonTextSize(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireActionsEl) InputH(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireActionsEl) InputPl(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireActionsEl) InputPr(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireActionsEl) InputPx(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireActionsEl) InputPy(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireActionsEl) InputSize(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireActionsEl) InputTextSize(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireActionsEl) ListPx(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireActionsEl) ListPy(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireActionsEl) ListSize(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireActionsEl) SizeWith(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireActionsEl) TableCellSize(size gk.Size) QuestionnaireActionsEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 
@@ -3312,6 +3476,88 @@ func (e QuestionnaireChoiceEl) Children(children ...gk.Element) QuestionnaireCho
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireChoiceEl) ButtonTextSize(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireChoiceEl) InputH(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireChoiceEl) InputPl(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireChoiceEl) InputPr(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireChoiceEl) InputPx(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireChoiceEl) InputPy(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireChoiceEl) InputSize(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireChoiceEl) InputTextSize(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireChoiceEl) ListPx(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireChoiceEl) ListPy(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireChoiceEl) ListSize(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireChoiceEl) SizeWith(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireChoiceEl) TableCellSize(size gk.Size) QuestionnaireChoiceEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // QuestionnaireChoiceDescriptionEl is gpui_kit::component::questionnaire::QuestionnaireChoiceDescription.
 type QuestionnaireChoiceDescriptionEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -4435,6 +4681,88 @@ func (e QuestionnaireChoiceDescriptionEl) Children(children ...gk.Element) Quest
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireChoiceDescriptionEl) ButtonTextSize(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireChoiceDescriptionEl) InputH(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireChoiceDescriptionEl) InputPl(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireChoiceDescriptionEl) InputPr(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireChoiceDescriptionEl) InputPx(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireChoiceDescriptionEl) InputPy(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireChoiceDescriptionEl) InputSize(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireChoiceDescriptionEl) InputTextSize(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireChoiceDescriptionEl) ListPx(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireChoiceDescriptionEl) ListPy(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireChoiceDescriptionEl) ListSize(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireChoiceDescriptionEl) SizeWith(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireChoiceDescriptionEl) TableCellSize(size gk.Size) QuestionnaireChoiceDescriptionEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // QuestionnaireChoicesEl is gpui_kit::component::questionnaire::QuestionnaireChoices.
 type QuestionnaireChoicesEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -5544,6 +5872,88 @@ func (e QuestionnaireChoicesEl) Child(child gk.Element) QuestionnaireChoicesEl {
 // Children calls <E as gpui_kit::ParentElement>::children.
 func (e QuestionnaireChoicesEl) Children(children ...gk.Element) QuestionnaireChoicesEl {
 	tParentElementChildren(rt.N(e.Core), children...)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireChoicesEl) ButtonTextSize(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireChoicesEl) InputH(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireChoicesEl) InputPl(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireChoicesEl) InputPr(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireChoicesEl) InputPx(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireChoicesEl) InputPy(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireChoicesEl) InputSize(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireChoicesEl) InputTextSize(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireChoicesEl) ListPx(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireChoicesEl) ListPy(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireChoicesEl) ListSize(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireChoicesEl) SizeWith(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireChoicesEl) TableCellSize(size gk.Size) QuestionnaireChoicesEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 
@@ -6665,6 +7075,88 @@ func (e QuestionnaireDescriptionEl) Children(children ...gk.Element) Questionnai
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireDescriptionEl) ButtonTextSize(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireDescriptionEl) InputH(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireDescriptionEl) InputPl(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireDescriptionEl) InputPr(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireDescriptionEl) InputPx(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireDescriptionEl) InputPy(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireDescriptionEl) InputSize(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireDescriptionEl) InputTextSize(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireDescriptionEl) ListPx(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireDescriptionEl) ListPy(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireDescriptionEl) ListSize(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireDescriptionEl) SizeWith(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireDescriptionEl) TableCellSize(size gk.Size) QuestionnaireDescriptionEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // QuestionnaireErrorEl is gpui_kit::component::questionnaire::QuestionnaireError.
 type QuestionnaireErrorEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -7768,6 +8260,88 @@ func (e QuestionnaireErrorEl) Children(children ...gk.Element) QuestionnaireErro
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireErrorEl) ButtonTextSize(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireErrorEl) InputH(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireErrorEl) InputPl(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireErrorEl) InputPr(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireErrorEl) InputPx(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireErrorEl) InputPy(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireErrorEl) InputSize(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireErrorEl) InputTextSize(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireErrorEl) ListPx(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireErrorEl) ListPy(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireErrorEl) ListSize(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireErrorEl) SizeWith(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireErrorEl) TableCellSize(size gk.Size) QuestionnaireErrorEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // QuestionnaireInputEl is gpui_kit::component::questionnaire::QuestionnaireInput.
 type QuestionnaireInputEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -8798,6 +9372,88 @@ func (e QuestionnaireInputEl) Top(length gk.Length) QuestionnaireInputEl {
 // W calls <E as gpui_kit::Styled>::w.
 func (e QuestionnaireInputEl) W(length gk.Length) QuestionnaireInputEl {
 	tStyledW(rt.N(e.Core), length)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireInputEl) ButtonTextSize(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireInputEl) InputH(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireInputEl) InputPl(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireInputEl) InputPr(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireInputEl) InputPx(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireInputEl) InputPy(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireInputEl) InputSize(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireInputEl) InputTextSize(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireInputEl) ListPx(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireInputEl) ListPy(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireInputEl) ListSize(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireInputEl) SizeWith(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireInputEl) TableCellSize(size gk.Size) QuestionnaireInputEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 
@@ -9904,6 +10560,88 @@ func (e QuestionnaireItemEl) Children(children ...gk.Element) QuestionnaireItemE
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireItemEl) ButtonTextSize(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireItemEl) InputH(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireItemEl) InputPl(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireItemEl) InputPr(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireItemEl) InputPx(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireItemEl) InputPy(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireItemEl) InputSize(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireItemEl) InputTextSize(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireItemEl) ListPx(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireItemEl) ListPy(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireItemEl) ListSize(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireItemEl) SizeWith(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireItemEl) TableCellSize(size gk.Size) QuestionnaireItemEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // QuestionnaireNextEl is gpui_kit::component::questionnaire::QuestionnaireNext.
 type QuestionnaireNextEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -11003,6 +11741,88 @@ func (e QuestionnaireNextEl) Child(child gk.Element) QuestionnaireNextEl {
 // Children calls <E as gpui_kit::ParentElement>::children.
 func (e QuestionnaireNextEl) Children(children ...gk.Element) QuestionnaireNextEl {
 	tParentElementChildren(rt.N(e.Core), children...)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireNextEl) ButtonTextSize(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireNextEl) InputH(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireNextEl) InputPl(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireNextEl) InputPr(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireNextEl) InputPx(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireNextEl) InputPy(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireNextEl) InputSize(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireNextEl) InputTextSize(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireNextEl) ListPx(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireNextEl) ListPy(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireNextEl) ListSize(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireNextEl) SizeWith(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireNextEl) TableCellSize(size gk.Size) QuestionnaireNextEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 
@@ -12123,6 +12943,88 @@ func (e QuestionnairePreviousEl) Children(children ...gk.Element) QuestionnaireP
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnairePreviousEl) ButtonTextSize(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnairePreviousEl) InputH(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnairePreviousEl) InputPl(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnairePreviousEl) InputPr(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnairePreviousEl) InputPx(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnairePreviousEl) InputPy(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnairePreviousEl) InputSize(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnairePreviousEl) InputTextSize(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnairePreviousEl) ListPx(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnairePreviousEl) ListPy(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnairePreviousEl) ListSize(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnairePreviousEl) SizeWith(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnairePreviousEl) TableCellSize(size gk.Size) QuestionnairePreviousEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // QuestionnaireProgressEl is gpui_kit::component::questionnaire::QuestionnaireProgress.
 type QuestionnaireProgressEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -13240,6 +14142,88 @@ func (e QuestionnaireProgressEl) Children(children ...gk.Element) QuestionnaireP
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireProgressEl) ButtonTextSize(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireProgressEl) InputH(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireProgressEl) InputPl(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireProgressEl) InputPr(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireProgressEl) InputPx(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireProgressEl) InputPy(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireProgressEl) InputSize(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireProgressEl) InputTextSize(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireProgressEl) ListPx(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireProgressEl) ListPy(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireProgressEl) ListSize(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireProgressEl) SizeWith(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireProgressEl) TableCellSize(size gk.Size) QuestionnaireProgressEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // QuestionnaireSkipEl is gpui_kit::component::questionnaire::QuestionnaireSkip.
 type QuestionnaireSkipEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -14339,6 +15323,88 @@ func (e QuestionnaireSkipEl) Child(child gk.Element) QuestionnaireSkipEl {
 // Children calls <E as gpui_kit::ParentElement>::children.
 func (e QuestionnaireSkipEl) Children(children ...gk.Element) QuestionnaireSkipEl {
 	tParentElementChildren(rt.N(e.Core), children...)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireSkipEl) ButtonTextSize(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireSkipEl) InputH(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireSkipEl) InputPl(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireSkipEl) InputPr(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireSkipEl) InputPx(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireSkipEl) InputPy(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireSkipEl) InputSize(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireSkipEl) InputTextSize(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireSkipEl) ListPx(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireSkipEl) ListPy(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireSkipEl) ListSize(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireSkipEl) SizeWith(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireSkipEl) TableCellSize(size gk.Size) QuestionnaireSkipEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 
@@ -15444,6 +16510,88 @@ func (e QuestionnaireSubmitEl) Children(children ...gk.Element) QuestionnaireSub
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireSubmitEl) ButtonTextSize(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireSubmitEl) InputH(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireSubmitEl) InputPl(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireSubmitEl) InputPr(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireSubmitEl) InputPx(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireSubmitEl) InputPy(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireSubmitEl) InputSize(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireSubmitEl) InputTextSize(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireSubmitEl) ListPx(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireSubmitEl) ListPy(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireSubmitEl) ListSize(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireSubmitEl) SizeWith(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireSubmitEl) TableCellSize(size gk.Size) QuestionnaireSubmitEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // QuestionnaireTitleEl is gpui_kit::component::questionnaire::QuestionnaireTitle.
 type QuestionnaireTitleEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -16544,5 +17692,87 @@ func (e QuestionnaireTitleEl) Child(child gk.Element) QuestionnaireTitleEl {
 // Children calls <E as gpui_kit::ParentElement>::children.
 func (e QuestionnaireTitleEl) Children(children ...gk.Element) QuestionnaireTitleEl {
 	tParentElementChildren(rt.N(e.Core), children...)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e QuestionnaireTitleEl) ButtonTextSize(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e QuestionnaireTitleEl) InputH(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e QuestionnaireTitleEl) InputPl(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e QuestionnaireTitleEl) InputPr(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e QuestionnaireTitleEl) InputPx(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e QuestionnaireTitleEl) InputPy(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e QuestionnaireTitleEl) InputSize(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e QuestionnaireTitleEl) InputTextSize(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e QuestionnaireTitleEl) ListPx(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e QuestionnaireTitleEl) ListPy(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e QuestionnaireTitleEl) ListSize(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e QuestionnaireTitleEl) SizeWith(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e QuestionnaireTitleEl) TableCellSize(size gk.Size) QuestionnaireTitleEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }

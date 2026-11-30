@@ -24,10 +24,10 @@ pub fn motion_wrap__component_marker(dx: &mut Dx, n: u32, w: crate::motion::Wrap
         _ => return None,
     })
 }
-pub static FAM_90: Fam = Fam { name: "component/marker", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_marker), node: Some(node__component_marker), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_91: Fam = Fam { name: "component/marker", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_marker), node: Some(node__component_marker), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/marker component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_marker() { fam_register(90, &FAM_90); }
+pub extern "C" fn gk_use_component_marker() { fam_register(91, &FAM_91); }
 pub fn build_component_marker(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::marker::Marker> {
     let (ty, args, first) = dx.node(n);
     make_component_marker(dx, ty, args, first)
@@ -47,18 +47,18 @@ pub fn apply_component_marker(dx: &mut Dx, mut el: gpui_kit::component::marker::
     while let Some((op, mut r)) = dx.op(&mut at) {
         let r = &mut r;
         match op {
-            256 => { el = { let a0 = en_110(r.u16()); <gpui_kit::component::marker::Marker>::alignment(el, a0) }; }
+            256 => { el = { let a0 = en_111(r.u16()); <gpui_kit::component::marker::Marker>::alignment(el, a0) }; }
             257 => { el = { let Some((a0,)) = (|| Some((build_component_marker_content(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::marker::Marker>::content(el, a0) }; }
             258 => { el = { let Some((a0,)) = (|| Some((build_component_marker_icon(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::marker::Marker>::icon(el, a0) }; }
             259 => { el = { let a0 = element_id(r); <gpui_kit::component::marker::Marker>::id(el, a0) }; }
             260 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::marker::Marker>::loading(el, a0) }; }
             261 => { el = { let Some((a0,)) = (|| Some((de_20(r, dx)?,)))() else { continue }; <gpui_kit::component::marker::Marker>::role(el, a0) }; }
             262 => { el = { let Some((a0,)) = (|| Some((build_gpui_style_refinement(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::marker::Marker>::separator_style(el, a0) }; }
-            263 => { el = { let a0 = en_111(r.u16()); <gpui_kit::component::marker::Marker>::with_loading_style(el, a0) }; }
+            263 => { el = { let a0 = en_112(r.u16()); <gpui_kit::component::marker::Marker>::with_loading_style(el, a0) }; }
             264 => { el = { let Some((a0,)) = (|| Some((build_component_shimmer_style(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::marker::Marker>::with_shimmer_style(el, a0) }; }
-            265 => { el = { let a0 = en_112(r.u16()); <gpui_kit::component::marker::Marker>::with_variant(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18432..=18559 => { el = tr_theme_styled_55(el, op, r, dx); }
+            265 => { el = { let a0 = en_113(r.u16()); <gpui_kit::component::marker::Marker>::with_variant(el, a0) }; }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18432..=18559 => { el = tr_theme_styled_58(el, op, r, dx); }
             17152..=17279 => { el = tr_element_ext_6(el, op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
@@ -67,6 +67,7 @@ pub fn apply_component_marker(dx: &mut Dx, mut el: gpui_kit::component::marker::
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Marker", op),
         }
     }
@@ -92,8 +93,8 @@ pub fn apply_component_marker_content(dx: &mut Dx, mut el: gpui_kit::component::
         let r = &mut r;
         match op {
             256 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::marker::MarkerContent>::text(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18432..=18559 => { el = tr_theme_styled_55(el, op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18432..=18559 => { el = tr_theme_styled_58(el, op, r, dx); }
             17152..=17279 => { el = tr_element_ext_6(el, op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
@@ -102,6 +103,7 @@ pub fn apply_component_marker_content(dx: &mut Dx, mut el: gpui_kit::component::
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("MarkerContent", op),
         }
     }
@@ -126,8 +128,8 @@ pub fn apply_component_marker_icon(dx: &mut Dx, mut el: gpui_kit::component::mar
     while let Some((op, mut r)) = dx.op(&mut at) {
         let r = &mut r;
         match op {
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18432..=18559 => { el = tr_theme_styled_55(el, op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18432..=18559 => { el = tr_theme_styled_58(el, op, r, dx); }
             17152..=17279 => { el = tr_element_ext_6(el, op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
@@ -136,6 +138,7 @@ pub fn apply_component_marker_icon(dx: &mut Dx, mut el: gpui_kit::component::mar
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("MarkerIcon", op),
         }
     }

@@ -1254,6 +1254,12 @@ func rdTitlebarOptions(r *rt.Reader) (v gk.TitlebarOptions) {
 	return
 }
 
+func rdSelectIndex(r *rt.Reader) (v SelectIndex) {
+	v.PageIx = int(r.U64())
+	v.GroupIx = rt.RdOpt(r, func(r *rt.Reader) int { return int(r.U64()) })
+	return
+}
+
 func rdSpeechError(r *rt.Reader) SpeechError {
 	switch r.U16() {
 	case 0:

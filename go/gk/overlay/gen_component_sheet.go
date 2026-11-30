@@ -879,6 +879,58 @@ func (e SheetEl) Top(length gk.Length) SheetEl { tStyledTop(rt.N(e.Core), length
 // W calls <E as gpui_kit::Styled>::w.
 func (e SheetEl) W(length gk.Length) SheetEl { tStyledW(rt.N(e.Core), length); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SheetEl) ButtonTextSize(size gk.Size) SheetEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SheetEl) InputH(size gk.Size) SheetEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SheetEl) InputPl(size gk.Size) SheetEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SheetEl) InputPr(size gk.Size) SheetEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SheetEl) InputPx(size gk.Size) SheetEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SheetEl) InputPy(size gk.Size) SheetEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SheetEl) InputSize(size gk.Size) SheetEl { tStyleSizedInputSize(rt.N(e.Core), size); return e }
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SheetEl) InputTextSize(size gk.Size) SheetEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SheetEl) ListPx(size gk.Size) SheetEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SheetEl) ListPy(size gk.Size) SheetEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SheetEl) ListSize(size gk.Size) SheetEl { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SheetEl) SizeWith(size gk.Size) SheetEl { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SheetEl) TableCellSize(size gk.Size) SheetEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // NewSheetSettingsDefault calls <gpui_kit::component::sheet::SheetSettings as Default>::default.
 func NewSheetSettingsDefault() gk.SheetSettings {
 	n := rt.NewValue(749)

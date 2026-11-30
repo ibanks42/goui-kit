@@ -544,6 +544,9 @@ var pageIDs = []string{
 	"InputGroupButton.dropdown_caret",
 	"InputGroupText.new",
 	"InputGroupText.default",
+	"Kbd.label",
+	"Kbd.appearance",
+	"Kbd.outline",
 	"Label.new",
 	"Label.id",
 	"Label.secondary",
@@ -557,6 +560,8 @@ var pageIDs = []string{
 	"ListItem.confirmed",
 	"ListItem.accessibility_label",
 	"ListItem.disabled",
+	"LiveRegion.new",
+	"LiveRegion.assertive",
 	"Marker.new",
 	"Marker.default",
 	"Marker.id",
@@ -676,6 +681,7 @@ var pageIDs = []string{
 	"StepperItem.disabled",
 	"component::Switch.new",
 	"component::Switch.checked",
+	"component::Switch.label_side",
 	"component::Switch.accessibility_label",
 	"component::Switch.color",
 	"component::Switch.tooltip",
@@ -1304,6 +1310,9 @@ var confPages = []Page{
 	{"InputGroupButton.dropdown_caret", confInputGroupButtonDropdown_caret},
 	{"InputGroupText.new", confInputGroupTextNew},
 	{"InputGroupText.default", confInputGroupTextDefault},
+	{"Kbd.label", confKbdLabel},
+	{"Kbd.appearance", confKbdAppearance},
+	{"Kbd.outline", confKbdOutline},
 	{"Label.new", confLabelNew},
 	{"Label.id", confLabelId},
 	{"Label.secondary", confLabelSecondary},
@@ -1317,6 +1326,8 @@ var confPages = []Page{
 	{"ListItem.confirmed", confListItemConfirmed},
 	{"ListItem.accessibility_label", confListItemAccessibility_label},
 	{"ListItem.disabled", confListItemDisabled},
+	{"LiveRegion.new", confLiveRegionNew},
+	{"LiveRegion.assertive", confLiveRegionAssertive},
 	{"Marker.new", confMarkerNew},
 	{"Marker.default", confMarkerDefault},
 	{"Marker.id", confMarkerId},
@@ -1436,6 +1447,7 @@ var confPages = []Page{
 	{"StepperItem.disabled", confStepperItemDisabled},
 	{"component::Switch.new", confComponentSwitchNew},
 	{"component::Switch.checked", confComponentSwitchChecked},
+	{"component::Switch.label_side", confComponentSwitchLabel_side},
 	{"component::Switch.accessibility_label", confComponentSwitchAccessibility_label},
 	{"component::Switch.color", confComponentSwitchColor},
 	{"component::Switch.tooltip", confComponentSwitchTooltip},
@@ -4009,6 +4021,24 @@ func confInputGroupTextDefault(a *App, cx *gk.Cx) gk.Element {
 	return confPair(base, el)
 }
 
+func confKbdLabel(a *App, cx *gk.Cx) gk.Element {
+	base := kit.KbdLabel("Sample")
+	el := kit.KbdLabel("Sample")
+	return confPair(base, el)
+}
+
+func confKbdAppearance(a *App, cx *gk.Cx) gk.Element {
+	base := kit.KbdLabel("Sample")
+	el := kit.KbdLabel("Sample").Appearance(true)
+	return confPair(base, el)
+}
+
+func confKbdOutline(a *App, cx *gk.Cx) gk.Element {
+	base := kit.KbdLabel("Sample")
+	el := kit.KbdLabel("Sample").Outline()
+	return confPair(base, el)
+}
+
 func confLabelNew(a *App, cx *gk.Cx) gk.Element {
 	base := kit.Label("Sample")
 	el := kit.Label("Sample")
@@ -4084,6 +4114,18 @@ func confListItemAccessibility_label(a *App, cx *gk.Cx) gk.Element {
 func confListItemDisabled(a *App, cx *gk.Cx) gk.Element {
 	base := table.ListItem("conf-a")
 	el := table.ListItem("conf-b").Disabled(true)
+	return confPair(base, el)
+}
+
+func confLiveRegionNew(a *App, cx *gk.Cx) gk.Element {
+	base := kit.LiveRegion("conf-a", "Sample")
+	el := kit.LiveRegion("conf-b", "Sample")
+	return confPair(base, el)
+}
+
+func confLiveRegionAssertive(a *App, cx *gk.Cx) gk.Element {
+	base := kit.LiveRegion("conf-a", "Sample")
+	el := kit.LiveRegion("conf-b", "Sample").Assertive()
 	return confPair(base, el)
 }
 
@@ -4798,6 +4840,12 @@ func confComponentSwitchNew(a *App, cx *gk.Cx) gk.Element {
 func confComponentSwitchChecked(a *App, cx *gk.Cx) gk.Element {
 	base := kit.Switch("conf-a")
 	el := kit.Switch("conf-b").Checked(true)
+	return confPair(base, el)
+}
+
+func confComponentSwitchLabel_side(a *App, cx *gk.Cx) gk.Element {
+	base := kit.Switch("conf-a")
+	el := kit.Switch("conf-b").LabelSide(gk.SideRight)
 	return confPair(base, el)
 }
 

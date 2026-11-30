@@ -904,3 +904,85 @@ func (e SeparatorEl) Top(length gk.Length) SeparatorEl { tStyledTop(rt.N(e.Core)
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e SeparatorEl) W(length gk.Length) SeparatorEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SeparatorEl) ButtonTextSize(size gk.Size) SeparatorEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SeparatorEl) InputH(size gk.Size) SeparatorEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SeparatorEl) InputPl(size gk.Size) SeparatorEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SeparatorEl) InputPr(size gk.Size) SeparatorEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SeparatorEl) InputPx(size gk.Size) SeparatorEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SeparatorEl) InputPy(size gk.Size) SeparatorEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SeparatorEl) InputSize(size gk.Size) SeparatorEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SeparatorEl) InputTextSize(size gk.Size) SeparatorEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SeparatorEl) ListPx(size gk.Size) SeparatorEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SeparatorEl) ListPy(size gk.Size) SeparatorEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SeparatorEl) ListSize(size gk.Size) SeparatorEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SeparatorEl) SizeWith(size gk.Size) SeparatorEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SeparatorEl) TableCellSize(size gk.Size) SeparatorEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

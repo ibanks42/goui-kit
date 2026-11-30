@@ -28,6 +28,15 @@ const (
 	ImageFormatPnm  ImageFormat = 8
 )
 
+// ListSizingBehavior is gpui_kit::ListSizingBehavior.
+type ListSizingBehavior uint16
+
+// ListSizingBehavior enum values.
+const (
+	ListSizingBehaviorInfer ListSizingBehavior = 0
+	ListSizingBehaviorAuto  ListSizingBehavior = 1
+)
+
 // Role is gpui_kit::Role.
 type Role uint16
 
@@ -215,6 +224,17 @@ const (
 	RoleDocToc                 Role = 179
 	RoleListGrid               Role = 180
 	RoleTerminal               Role = 181
+)
+
+// ScrollStrategy is gpui_kit::ScrollStrategy.
+type ScrollStrategy uint16
+
+// ScrollStrategy enum values.
+const (
+	ScrollStrategyTop     ScrollStrategy = 0
+	ScrollStrategyCenter  ScrollStrategy = 1
+	ScrollStrategyBottom  ScrollStrategy = 2
+	ScrollStrategyNearest ScrollStrategy = 3
 )
 
 // SyntaxContext is gpui_kit::base::input::SyntaxContext.

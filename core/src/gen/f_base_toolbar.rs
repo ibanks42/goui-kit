@@ -56,6 +56,7 @@ pub fn apply_base_toolbar(dx: &mut Dx, mut el: gpui_kit::base::Toolbar, first: u
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Toolbar", op),
         }
     }
@@ -90,6 +91,7 @@ pub fn apply_base_toolbar_group(dx: &mut Dx, mut el: gpui_kit::base::ToolbarGrou
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("ToolbarGroup", op),
         }
     }

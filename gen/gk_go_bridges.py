@@ -102,18 +102,7 @@ def rd(go, d, out=True):
 
 # Bridged upstream items intentionally left unbound in Go because no generated Rust decoder
 # routes to them (reported explicitly in gen/out/go-coverage.md rather than silently dropped).
-# StyleSized trait ops live in core/src/gen/traits.rs, but no element's generated decoder calls
-# tr_style_sized_53; VirtualList is handled by core/src/source.rs with style-only ops.
-_STYLE_SIZED = ("no element's decoder dispatches to "
-                "core/src/gen/traits.rs tr_style_sized_53 (the library answers 'op is not an op of Div')")
-UNBOUND = {
-    **{f"gpui_kit::component::StyleSized::{n}": _STYLE_SIZED for n in (
-        "button_text_size", "input_h", "input_pl", "input_pr", "input_px", "input_py", "input_size", "input_text_size",
-        "list_px", "list_py", "list_size", "size_with", "table_cell_size")},
-    "gpui_kit::base::VirtualList::track_scroll": "the library's virtual list node (core/src/source.rs) takes only style ops: no decoder to call",
-    "gpui_kit::base::VirtualList::with_sizing_behavior": "the library's virtual list node (core/src/source.rs) takes only style ops: no decoder to call",
-    "gpui_kit::base::VirtualList::with_item_to_measure_index": "the library's virtual list node (core/src/source.rs) takes only style ops: no decoder to call",
-}
+UNBOUND = {}
 
 
 # Mapping from bridged upstream item IDs (or `Trait::` prefixes) to the exported Go symbols
@@ -149,6 +138,9 @@ PORTED = {
     "gpui_kit::base::TextSelectionScopeId::new": ("NewTextSelectionScopeID",),
     "gpui_kit::base::v_virtual_list": ("VVirtualList",),
     "gpui_kit::base::h_virtual_list": ("HVirtualList",),
+    "gpui_kit::base::VirtualList::track_scroll": ("VirtualListEl",),
+    "gpui_kit::base::VirtualList::with_sizing_behavior": ("VirtualListEl",),
+    "gpui_kit::base::VirtualList::with_item_to_measure_index": ("VirtualListEl",),
     "gpui_kit::base::dock::Panel::": _DOCK_PANEL,
     "gpui_kit::base::dock::PanelView::": _DOCK_PANEL,
     "gpui_kit::component::dock::Panel::": _DOCK_PANEL,
@@ -191,6 +183,9 @@ PORTED = {
     "gpui_kit::base::input::DocumentRangeSemanticTokensProvider::": ("EditorProviders", "ProviderRequest"),
     "gpui_kit::base::input::InputHighlighter::": ("NewHighlighter",),
     "gpui_kit::base::input::LanguageProvider::": ("NewLanguageProvider",),
+    "gpui_kit::base::input::LineDecorationProvider::": ("NewLineDecorations",),
+    "gpui_kit::base::input::SpacerProvider::": ("NewSpacerProvider",),
+    "gpui_kit::base::input::SpellChecker::": ("NewSpellChecker",),
     "gpui_kit::base::input::SyntaxContextProvider::context_at": ("NewLanguageProvider",),
     "gpui_kit::base::input::HighlightStyleResolver::style": ("NewAsk",),
     "gpui_kit::base::MarkdownPlugin::": ("MarkdownPlugin",),

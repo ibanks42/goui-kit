@@ -5,7 +5,7 @@ use crate::genapi::{self, Dx, R};
 use super::*;
 
 #[inline(always)]
-pub fn tr_button_variants_57<E: gpui_kit::component::button::ButtonVariants>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
+pub fn tr_button_variants_60<E: gpui_kit::component::button::ButtonVariants>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
     match op {
         18560 => { let Some((a0,)) = (|| Some((build_component_button_custom_variant(dx, r.u32())?,)))() else { return el }; <E as gpui_kit::component::button::ButtonVariants>::custom(el, a0) }
         18561 => { <E as gpui_kit::component::button::ButtonVariants>::danger(el) }
@@ -17,12 +17,12 @@ pub fn tr_button_variants_57<E: gpui_kit::component::button::ButtonVariants>(el:
         18567 => { <E as gpui_kit::component::button::ButtonVariants>::success(el) }
         18568 => { <E as gpui_kit::component::button::ButtonVariants>::text(el) }
         18569 => { <E as gpui_kit::component::button::ButtonVariants>::warning(el) }
-        18570 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::button::ButtonVariants>::with_variant(el, a0) }
+        18570 => { let Some((a0,)) = (|| Some((de_42(r, dx)?,)))() else { return el }; <E as gpui_kit::component::button::ButtonVariants>::with_variant(el, a0) }
         _ => { bad_op("ButtonVariants", op); el }
     }
 }
 #[inline(always)]
-pub fn tr_child_element_49<E: gpui_kit::component::ChildElement>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
+pub fn tr_child_element_52<E: gpui_kit::component::ChildElement>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
     match op {
         18048 => { let a0 = r.u64() as usize; <E as gpui_kit::component::ChildElement>::with_ix(el, a0) }
         _ => { bad_op("ChildElement", op); el }
@@ -58,12 +58,12 @@ pub fn tr_focusable_ext_8<E: gpui_kit::base::FocusableExt>(el: E, op: u16, r: &m
     }
 }
 #[inline(always)]
-pub fn tr_group_box_variants_62<E: gpui_kit::component::group_box::GroupBoxVariants>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
+pub fn tr_group_box_variants_65<E: gpui_kit::component::group_box::GroupBoxVariants>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
     match op {
         18816 => { <E as gpui_kit::component::group_box::GroupBoxVariants>::fill(el) }
         18817 => { <E as gpui_kit::component::group_box::GroupBoxVariants>::normal(el) }
         18818 => { <E as gpui_kit::component::group_box::GroupBoxVariants>::outline(el) }
-        18819 => { let a0 = en_107(r.u16()); <E as gpui_kit::component::group_box::GroupBoxVariants>::with_variant(el, a0) }
+        18819 => { let a0 = en_108(r.u16()); <E as gpui_kit::component::group_box::GroupBoxVariants>::with_variant(el, a0) }
         _ => { bad_op("GroupBoxVariants", op); el }
     }
 }
@@ -152,7 +152,7 @@ pub fn tr_logical_styled_ext_13<E: gpui_kit::base::LogicalStyledExt>(el: E, op: 
     }
 }
 #[inline(always)]
-pub fn tr_scrollable_element_66<E: gpui_kit::component::scroll::ScrollableElement>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
+pub fn tr_scrollable_element_69<E: gpui_kit::component::scroll::ScrollableElement>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
     match op {
         19072 => { let a0 = genapi::obj_shown::<gpui_kit::ScrollHandle>(r.u64()); <E as gpui_kit::component::scroll::ScrollableElement>::horizontal_scrollbar(el, &a0) }
         19073 => { let Some((a0, a1)) = (|| Some((genapi::obj_shown::<gpui_kit::ScrollHandle>(r.u64()), in_11(r, dx)?)))() else { return el }; <E as gpui_kit::component::scroll::ScrollableElement>::scrollbar(el, &a0, a1) }
@@ -170,11 +170,11 @@ pub fn tr_selectable_18<E: gpui_kit::base::Selectable>(el: E, op: u16, r: &mut R
     }
 }
 #[inline(always)]
-pub fn tr_sizable_52<E: gpui_kit::component::Sizable>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
+pub fn tr_sizable_55<E: gpui_kit::component::Sizable>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
     match op {
         18176 => { <E as gpui_kit::component::Sizable>::large(el) }
         18177 => { <E as gpui_kit::component::Sizable>::small(el) }
-        18178 => { let Some((a0,)) = (|| Some((in_23(r, dx)?,)))() else { return el }; <E as gpui_kit::component::Sizable>::with_size(el, a0) }
+        18178 => { let Some((a0,)) = (|| Some((in_24(r, dx)?,)))() else { return el }; <E as gpui_kit::component::Sizable>::with_size(el, a0) }
         18179 => { <E as gpui_kit::component::Sizable>::xsmall(el) }
         _ => { bad_op("Sizable", op); el }
     }
@@ -225,21 +225,21 @@ pub fn tr_stateful_interactive_element_2<E: gpui_kit::StatefulInteractiveElement
         _ => { bad_op("StatefulInteractiveElement", op); el }
     }
 }
-pub fn tr_style_sized_53<E: gpui_kit::component::StyleSized<E> + gpui_kit::Styled>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
+pub fn tr_style_sized_56<E: gpui_kit::component::StyleSized<E> + gpui_kit::Styled>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
     match op {
-        18944 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::button_text_size(el, a0) }
-        18945 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_h(el, a0) }
-        18946 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_pl(el, a0) }
-        18947 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_pr(el, a0) }
-        18948 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_px(el, a0) }
-        18949 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_py(el, a0) }
-        18950 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_size(el, a0) }
-        18951 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_text_size(el, a0) }
-        18952 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::list_px(el, a0) }
-        18953 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::list_py(el, a0) }
-        18954 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::list_size(el, a0) }
-        18955 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::size_with(el, a0) }
-        18956 => { let Some((a0,)) = (|| Some((de_38(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::table_cell_size(el, a0) }
+        18944 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::button_text_size(el, a0) }
+        18945 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_h(el, a0) }
+        18946 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_pl(el, a0) }
+        18947 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_pr(el, a0) }
+        18948 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_px(el, a0) }
+        18949 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_py(el, a0) }
+        18950 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_size(el, a0) }
+        18951 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::input_text_size(el, a0) }
+        18952 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::list_px(el, a0) }
+        18953 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::list_py(el, a0) }
+        18954 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::list_size(el, a0) }
+        18955 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::size_with(el, a0) }
+        18956 => { let Some((a0,)) = (|| Some((de_40(r, dx)?,)))() else { return el }; <E as gpui_kit::component::StyleSized<E>>::table_cell_size(el, a0) }
         _ => { bad_op("StyleSized", op); el }
     }
 }
@@ -362,25 +362,25 @@ pub fn tr_styled_ext_19<E: gpui_kit::base::StyledExt>(el: E, op: u16, r: &mut R,
         _ => { bad_op("StyledExt", op); el }
     }
 }
-pub fn tr_theme_styled_54<E: gpui_kit::component::ThemeStyled>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
+pub fn tr_theme_styled_57<E: gpui_kit::component::ThemeStyled>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
     match op {
         18304 => { <E as gpui_kit::component::ThemeStyled>::popover_style(el, &*dx.cx) }
         18305 => { <E as gpui_kit::component::ThemeStyled>::rounded_full_style(el, &*dx.cx) }
         _ => { bad_op("ThemeStyled", op); el }
     }
 }
-pub fn tr_theme_styled_55<E: gpui_kit::component::ThemeStyled + gpui_kit::ParentElement>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
+pub fn tr_theme_styled_58<E: gpui_kit::component::ThemeStyled + gpui_kit::ParentElement>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
     match op {
         18432 => { <E as gpui_kit::component::ThemeStyled>::focus_ring_style(el, &*dx.window, &*dx.cx) }
         _ => { bad_op("ThemeStyled", op); el }
     }
 }
 #[inline(always)]
-pub fn tr_toggle_variants_58<E: gpui_kit::component::button::ToggleVariants>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
+pub fn tr_toggle_variants_61<E: gpui_kit::component::button::ToggleVariants>(el: E, op: u16, r: &mut R, dx: &mut Dx) -> E {
     match op {
         18688 => { <E as gpui_kit::component::button::ToggleVariants>::ghost(el) }
         18689 => { <E as gpui_kit::component::button::ToggleVariants>::outline(el) }
-        18690 => { let a0 = en_95(r.u16()); <E as gpui_kit::component::button::ToggleVariants>::with_variant(el, a0) }
+        18690 => { let a0 = en_96(r.u16()); <E as gpui_kit::component::button::ToggleVariants>::with_variant(el, a0) }
         _ => { bad_op("ToggleVariants", op); el }
     }
 }

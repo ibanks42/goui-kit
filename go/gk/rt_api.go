@@ -268,6 +268,28 @@ func NewLanguageProvider(cx *Cx, aliases []LanguageAlias, syntax func(cx *Cx, q 
 	return rt.NewLanguageProvider(cx, aliases, syntax)
 }
 
+// LineDecorationItem describes a background band and/or gutter icon for one buffer row.
+type LineDecorationItem = rt.LineDecorationItem
+
+// SpacerItem describes blank spacer rows inserted above or below a buffer line.
+type SpacerItem = rt.SpacerItem
+
+// NewLineDecorations registers a line decoration provider backed by f.
+func NewLineDecorations(cx *Cx, f func(cx *Cx, rows Range) []LineDecorationItem, hasGutterIcons bool) RowSource {
+	return rt.NewLineDecorations(cx, f, hasGutterIcons)
+}
+
+// NewSpacerProvider registers a spacer provider backed by f.
+func NewSpacerProvider(cx *Cx, f func(cx *Cx, lines Range) []SpacerItem) RowSource {
+	return rt.NewSpacerProvider(cx, f)
+}
+
+// NewSpellChecker registers a spell checker backed by misspelled, optional
+// guesses, and optional learn callbacks.
+func NewSpellChecker(cx *Cx, misspelled func(cx *Cx, text string) []Range, guesses func(cx *Cx, word string) []string, learn func(cx *Cx, word string)) RowSource {
+	return rt.NewSpellChecker(cx, misspelled, guesses, learn)
+}
+
 // Element is implemented by every renderable element handle built inside a view function.
 type Element = rt.Element
 
@@ -537,6 +559,9 @@ type CompletionItem = rt.CompletionItem
 
 // CodeBlock holds a fenced markdown code block's language, source, and metadata.
 type CodeBlock = rt.CodeBlock
+
+// TextLink holds a Markdown link's destination URL and optional title string.
+type TextLink = rt.TextLink
 
 // ArcData holds the computed geometry of one pie or donut chart slice.
 type ArcData = rt.ArcData

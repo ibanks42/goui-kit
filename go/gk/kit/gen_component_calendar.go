@@ -875,3 +875,76 @@ func (e CalendarEl) Top(length gk.Length) CalendarEl { tStyledTop(rt.N(e.Core), 
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e CalendarEl) W(length gk.Length) CalendarEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e CalendarEl) ButtonTextSize(size gk.Size) CalendarEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e CalendarEl) InputH(size gk.Size) CalendarEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e CalendarEl) InputPl(size gk.Size) CalendarEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e CalendarEl) InputPr(size gk.Size) CalendarEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e CalendarEl) InputPx(size gk.Size) CalendarEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e CalendarEl) InputPy(size gk.Size) CalendarEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e CalendarEl) InputSize(size gk.Size) CalendarEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e CalendarEl) InputTextSize(size gk.Size) CalendarEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e CalendarEl) ListPx(size gk.Size) CalendarEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e CalendarEl) ListPy(size gk.Size) CalendarEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e CalendarEl) ListSize(size gk.Size) CalendarEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e CalendarEl) SizeWith(size gk.Size) CalendarEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e CalendarEl) TableCellSize(size gk.Size) CalendarEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

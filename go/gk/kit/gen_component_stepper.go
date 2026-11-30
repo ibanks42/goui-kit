@@ -927,6 +927,67 @@ func (e StepperEl) Top(length gk.Length) StepperEl { tStyledTop(rt.N(e.Core), le
 // W calls <E as gpui_kit::Styled>::w.
 func (e StepperEl) W(length gk.Length) StepperEl { tStyledW(rt.N(e.Core), length); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e StepperEl) ButtonTextSize(size gk.Size) StepperEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e StepperEl) InputH(size gk.Size) StepperEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e StepperEl) InputPl(size gk.Size) StepperEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e StepperEl) InputPr(size gk.Size) StepperEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e StepperEl) InputPx(size gk.Size) StepperEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e StepperEl) InputPy(size gk.Size) StepperEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e StepperEl) InputSize(size gk.Size) StepperEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e StepperEl) InputTextSize(size gk.Size) StepperEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e StepperEl) ListPx(size gk.Size) StepperEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e StepperEl) ListPy(size gk.Size) StepperEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e StepperEl) ListSize(size gk.Size) StepperEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e StepperEl) SizeWith(size gk.Size) StepperEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e StepperEl) TableCellSize(size gk.Size) StepperEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // StepperItemEl is gpui_kit::component::stepper::StepperItem.
 type StepperItemEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -1928,3 +1989,85 @@ func (e StepperItemEl) Top(length gk.Length) StepperItemEl {
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e StepperItemEl) W(length gk.Length) StepperItemEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e StepperItemEl) ButtonTextSize(size gk.Size) StepperItemEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e StepperItemEl) InputH(size gk.Size) StepperItemEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e StepperItemEl) InputPl(size gk.Size) StepperItemEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e StepperItemEl) InputPr(size gk.Size) StepperItemEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e StepperItemEl) InputPx(size gk.Size) StepperItemEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e StepperItemEl) InputPy(size gk.Size) StepperItemEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e StepperItemEl) InputSize(size gk.Size) StepperItemEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e StepperItemEl) InputTextSize(size gk.Size) StepperItemEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e StepperItemEl) ListPx(size gk.Size) StepperItemEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e StepperItemEl) ListPy(size gk.Size) StepperItemEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e StepperItemEl) ListSize(size gk.Size) StepperItemEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e StepperItemEl) SizeWith(size gk.Size) StepperItemEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e StepperItemEl) TableCellSize(size gk.Size) StepperItemEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

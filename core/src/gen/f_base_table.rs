@@ -67,6 +67,7 @@ pub fn apply_base_table(dx: &mut Dx, mut el: gpui_kit::base::Table, first: u32) 
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Table", op),
         }
     }
@@ -100,6 +101,7 @@ pub fn apply_base_table_body(dx: &mut Dx, mut el: gpui_kit::base::TableBody, fir
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("TableBody", op),
         }
     }
@@ -133,6 +135,7 @@ pub fn apply_base_table_caption(dx: &mut Dx, mut el: gpui_kit::base::TableCaptio
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("TableCaption", op),
         }
     }
@@ -166,6 +169,7 @@ pub fn apply_base_table_cell(dx: &mut Dx, mut el: gpui_kit::base::TableCell, fir
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("TableCell", op),
         }
     }
@@ -199,6 +203,7 @@ pub fn apply_base_table_head(dx: &mut Dx, mut el: gpui_kit::base::TableHead, fir
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("TableHead", op),
         }
     }
@@ -232,6 +237,7 @@ pub fn apply_base_table_header(dx: &mut Dx, mut el: gpui_kit::base::TableHeader,
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("TableHeader", op),
         }
     }
@@ -265,6 +271,7 @@ pub fn apply_base_table_row(dx: &mut Dx, mut el: gpui_kit::base::TableRow, first
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("TableRow", op),
         }
     }

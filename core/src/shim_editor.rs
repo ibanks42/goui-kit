@@ -7,7 +7,8 @@
 //! - Temporary lending (`lend`/`give_back`) of cloned sub-values out of GPUI
 //!   entity state so the host can mutate them via object handles within a turn.
 //! - `Ask`-backed implementations of `InputHighlighter`, `LanguageProvider`,
-//!   and `SyntaxContextProvider`.
+//!   `SyntaxContextProvider`, `LineDecorationProvider`, `SpacerProvider`, and
+//!   `SpellChecker`.
 //! - `Expr`, a small recursive-descent parser and stack VM used to evaluate
 //!   host-supplied numeric formulas on the Rust side.
 
@@ -26,7 +27,8 @@ impl Unwire for char {
 }
 
 /// Dispatches editor-helper call opcodes (`C_LEND_TEST`, `C_HIGHLIGHTER_NEW`,
-/// `C_LANGUAGES_NEW`) and falls through to `editor_text::call`.
+/// `C_LANGUAGES_NEW`, `C_LINE_DECORATIONS_NEW`, `C_SPACER_PROVIDER_NEW`,
+/// `C_SPELL_CHECKER_NEW`) and falls through to `editor_text::call`.
 pub fn call(op: u16, r: &mut R, c: &mut Call) -> Option<GkResult<()>> {
     use crate::ops::*;
     Some(match op {
@@ -64,6 +66,75 @@ pub fn call(op: u16, r: &mut R, c: &mut Call) -> Option<GkResult<()>> {
             }
             let syntax = has_syntax.then(|| crate::shim_text::Ask::take(src));
             LANGUAGES.with(|l| l.borrow_mut().insert(src, Rc::new(GkLanguages { aliases, syntax })));
+            Ok(())
+        })(),
+        C_LINE_DECORATIONS_NEW => (|| {
+            // Payload: src: u64, has_gutter_icons: u8.
+            let (src, gutter_icons) = (r.u64(), r.u8() != 0);
+            let ask = crate::shim_text::Ask::take(src);
+            if !ask.is_live() {
+                return crate::rt::err(ERR_BAD_OP, "gk.NewLineDecorations: the decorations function's ask was not made by gk.NewAsk");
+            }
+            LINE_DECORATIONS.with(|m| m.borrow_mut().insert(src, Rc::new(GkLineDecorations { ask, gutter_icons })));
+            Ok(())
+        })(),
+        C_SPACER_PROVIDER_NEW => (|| {
+            // Payload: src: u64.
+            let src = r.u64();
+            let ask = crate::shim_text::Ask::take(src);
+            if !ask.is_live() {
+                return crate::rt::err(ERR_BAD_OP, "gk.NewSpacerProvider: the spacers function's ask was not made by gk.NewAsk");
+            }
+            ask.set_on_answer(|_, _, cx| {
+                for editor in crate::rt::with(|s| s.live_states::<EditorState>()) {
+                    if crate::rt::probe(&editor, cx, |_| ()).is_ok() {
+                        editor.update(cx, |s, cx| s.refresh_spacers(cx));
+                    }
+                }
+            });
+            SPACER_PROVIDERS.with(|m| m.borrow_mut().insert(src, Rc::new(GkSpacerProvider { ask })));
+            Ok(())
+        })(),
+        C_SPELL_CHECKER_NEW => (|| {
+            // Payload: misspelled_src: u64, guesses_src: u64 (0 if none),
+            // has_learn: u8, [learn_handler: u32, learn_gen: u32].
+            let (misspelled_src, guesses_src, has_learn) = (r.u64(), r.u64(), r.u8() != 0);
+            let learn = has_learn.then(|| kept(r));
+            let misspelled = crate::shim_text::Ask::take(misspelled_src);
+            if !misspelled.is_live() {
+                return crate::rt::err(ERR_BAD_OP, "gk.NewSpellChecker: the misspelled-words function's ask was not made by gk.NewAsk");
+            }
+            let guesses = if guesses_src != 0 {
+                let g = crate::shim_text::Ask::take(guesses_src);
+                if !g.is_live() {
+                    return crate::rt::err(ERR_BAD_OP, "gk.NewSpellChecker: the guesses function's ask was not made by gk.NewAsk");
+                }
+                Some(g)
+            } else {
+                None
+            };
+            let g_pre = guesses.clone();
+            misspelled.set_on_answer(move |key, val, cx| {
+                // Pre-warm guesses for every misspelled word so the first context menu open has them ready.
+                if let Some(g) = &g_pre {
+                    if let Some(ranges) = val.downcast_ref::<Vec<Range<usize>>>() {
+                        let mut kr = R::new(key);
+                        let text = kr.str();
+                        for range in ranges {
+                            if let Some(word) = text.get(range.clone()) {
+                                g.pre_ask(crate::shim_text::key(word), read_shared_strings);
+                            }
+                        }
+                    }
+                }
+                refresh_spell_owners(misspelled_src, cx);
+            });
+            SPELL_CHECKERS.with(|m| {
+                m.borrow_mut().insert(
+                    misspelled_src,
+                    Rc::new(SpellInner { src: misspelled_src, misspelled, guesses, learn }),
+                )
+            });
             Ok(())
         })(),
 
@@ -111,11 +182,14 @@ fn give_back<S: 'static, T: Clone + 'static>(state: u64, h: u64, acc: fn(&mut S)
     LENT.with(|l| l.set((l.get().0, l.get().1 + 1)));
 }
 
-use gpui_kit::base::input::{EditorState, FoldRange, HighlightStyleResolver, InputEdit, InputHighlighter};
-use gpui_kit::base::input::{LanguageProvider, SyntaxContext, SyntaxContextProvider};
+use gpui_kit::base::input::{
+    EditorState, FoldRange, HighlightStyleResolver, InputEdit, InputHighlighter, InputState,
+    LanguageProvider, LineDecoration, LineDecorationProvider, Spacer, SpacerProvider, SpellChecker,
+    SyntaxContext, SyntaxContextProvider, TextareaState,
+};
 use std::cell::RefCell;
 use std::ops::Range;
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
 /// Configuration registered by `C_HIGHLIGHTER_NEW`, shared across per-language
 /// `GkHighlighter` instances created by `highlighter_factory`.
@@ -130,6 +204,16 @@ thread_local! {
     static HIGHLIGHTERS: RefCell<std::collections::HashMap<u64, Rc<Highlighter>>> = RefCell::new(std::collections::HashMap::new());
     /// Language providers keyed by their source handle.
     static LANGUAGES: RefCell<std::collections::HashMap<u64, Rc<GkLanguages>>> = RefCell::new(std::collections::HashMap::new());
+    /// Line decoration providers keyed by their ask source handle.
+    static LINE_DECORATIONS: RefCell<std::collections::HashMap<u64, Rc<GkLineDecorations>>> = RefCell::new(std::collections::HashMap::new());
+    /// Spacer providers keyed by their ask source handle.
+    static SPACER_PROVIDERS: RefCell<std::collections::HashMap<u64, Rc<GkSpacerProvider>>> = RefCell::new(std::collections::HashMap::new());
+    /// Spell checkers keyed by their misspelled-words ask source handle.
+    static SPELL_CHECKERS: RefCell<std::collections::HashMap<u64, Rc<SpellInner>>> = RefCell::new(std::collections::HashMap::new());
+    /// Spell checker tokens created during a builder or setter call, awaiting attachment to the target state handle.
+    static PENDING_SPELL: RefCell<Vec<(u64, Weak<()>)>> = RefCell::new(Vec::new());
+    /// Live `(state_handle, spell_src, token)` bindings used to invalidate upstream's revision cache when answers arrive.
+    static SPELL_OWNERS: RefCell<Vec<(u64, u64, Weak<()>)>> = RefCell::new(Vec::new());
 }
 
 /// Returns a GPUI highlighter factory closure backed by the host-registered
@@ -297,6 +381,252 @@ impl SyntaxContextProvider for GkSyntax {
             2 => SyntaxContext::Comment,
             _ => SyntaxContext::Code,
         }
+    }
+}
+
+/// `Ask`-backed `LineDecorationProvider` for per-row backgrounds and gutter icons.
+struct GkLineDecorations {
+    ask: crate::shim_text::Ask,
+    gutter_icons: bool,
+}
+
+/// Decodes line decorations: `count: u32`, then per item: `row: u64`,
+/// `has_bg: u8` + optional `Color`, `has_icon: u8` + optional `(icon: str, Color)`.
+fn read_line_decorations(r: &mut R, dx: &mut crate::genapi::Dx) -> Option<Vec<LineDecoration>> {
+    let n = r.u32() as usize;
+    let mut out = Vec::with_capacity(n.min(4096));
+    for _ in 0..n {
+        let mut d = LineDecoration::new(r.u64() as usize);
+        if r.u8() != 0 {
+            d = d.with_background(crate::genapi::color(r, &*dx.cx));
+        }
+        if r.u8() != 0 {
+            let icon = r.str().to_string();
+            let color = crate::genapi::color(r, &*dx.cx);
+            d = d.with_gutter_icon(icon, color);
+        }
+        out.push(d);
+    }
+    Some(out)
+}
+
+/// Looks up the registered `LineDecorationProvider` for `src`, falling back to
+/// an empty provider if `src` was not registered.
+pub fn line_decoration_provider(src: u64) -> Rc<dyn LineDecorationProvider> {
+    match LINE_DECORATIONS.with(|m| m.borrow().get(&src).cloned()) {
+        Some(p) => p,
+        None => {
+            eprintln!("gk: a line decoration provider was given a handle {src:#x} gk.NewLineDecorations did not make; it decorates nothing");
+            Rc::new(GkLineDecorations { ask: crate::shim_text::Ask::take(0), gutter_icons: false })
+        }
+    }
+}
+
+impl LineDecorationProvider for GkLineDecorations {
+    fn line_decorations(&self, rows: Range<usize>, _cx: &gpui_kit::App) -> Vec<LineDecoration> {
+        let key = crate::shim_text::key(&rows);
+        self.ask.get(key, read_line_decorations, |v| v, Vec::new)
+    }
+
+    fn has_gutter_icons(&self) -> bool {
+        self.gutter_icons
+    }
+}
+
+/// `Ask`-backed `SpacerProvider` supplying blank spacer rows above or below buffer lines.
+struct GkSpacerProvider {
+    ask: crate::shim_text::Ask,
+}
+
+/// Decodes spacers: `count: u32`, then per item: `line: u64`, `rows: u64`,
+/// `above: u8`, `has_bg: u8` + optional `Color`.
+fn read_spacers(r: &mut R, dx: &mut crate::genapi::Dx) -> Option<Vec<Spacer>> {
+    let n = r.u32() as usize;
+    let mut out = Vec::with_capacity(n.min(4096));
+    for _ in 0..n {
+        let line = r.u64() as usize;
+        let rows = r.u64() as usize;
+        let above = r.u8() != 0;
+        let mut s = if above { Spacer::above(line, rows) } else { Spacer::below(line, rows) };
+        if r.u8() != 0 {
+            s = s.with_background(crate::genapi::color(r, &*dx.cx));
+        }
+        out.push(s);
+    }
+    Some(out)
+}
+
+/// Looks up the registered `SpacerProvider` for `src`, falling back to an empty
+/// provider if `src` was not registered.
+pub fn spacer_provider(src: u64) -> Rc<dyn SpacerProvider> {
+    match SPACER_PROVIDERS.with(|m| m.borrow().get(&src).cloned()) {
+        Some(p) => p,
+        None => {
+            eprintln!("gk: a spacer provider was given a handle {src:#x} gk.NewSpacerProvider did not make; it adds no spacers");
+            Rc::new(GkSpacerProvider { ask: crate::shim_text::Ask::take(0) })
+        }
+    }
+}
+
+impl SpacerProvider for GkSpacerProvider {
+    fn spacers(&self, lines: Range<usize>, _cx: &gpui_kit::App) -> Vec<Spacer> {
+        let key = crate::shim_text::key(&lines);
+        self.ask.get(key, read_spacers, |v| v, Vec::new)
+    }
+}
+
+/// Shared backing state for a host-registered `SpellChecker`.
+struct SpellInner {
+    src: u64,
+    misspelled: crate::shim_text::Ask,
+    guesses: Option<crate::shim_text::Ask>,
+    learn: Option<crate::genapi::HandlerRef>,
+}
+
+/// `Ask`-backed `SpellChecker` implementation passed to `InputState`, `TextareaState`,
+/// and `EditorState`.
+pub struct GkSpellChecker {
+    inner: Rc<SpellInner>,
+    #[allow(dead_code)]
+    token: Rc<()>,
+}
+
+/// Decodes byte ranges: `count: u32`, then `(start: u64, end: u64)` per range.
+fn read_ranges(r: &mut R, _dx: &mut crate::genapi::Dx) -> Option<Vec<Range<usize>>> {
+    let n = r.u32() as usize;
+    let mut out = Vec::with_capacity(n.min(4096));
+    for _ in 0..n {
+        let a = r.u64() as usize;
+        let b = r.u64() as usize;
+        if a <= b {
+            out.push(a..b);
+        }
+    }
+    Some(out)
+}
+
+/// Decodes suggestion words: `count: u32`, then `word: str` per guess.
+fn read_shared_strings(r: &mut R, _dx: &mut crate::genapi::Dx) -> Option<Vec<gpui_kit::SharedString>> {
+    let n = r.u32() as usize;
+    let mut out = Vec::with_capacity(n.min(4096));
+    for _ in 0..n {
+        out.push(r.str().to_string().into());
+    }
+    Some(out)
+}
+
+/// Constructs a concrete `GkSpellChecker` for builder methods taking `impl SpellChecker`.
+pub fn spell_checker_impl(src: u64) -> GkSpellChecker {
+    let token = Rc::new(());
+    match SPELL_CHECKERS.with(|m| m.borrow().get(&src).cloned()) {
+        Some(inner) => {
+            PENDING_SPELL.with(|p| p.borrow_mut().push((src, Rc::downgrade(&token))));
+            GkSpellChecker { inner, token }
+        }
+        None => {
+            eprintln!("gk: a spell checker was given a handle {src:#x} gk.NewSpellChecker did not make; it checks nothing");
+            GkSpellChecker {
+                inner: Rc::new(SpellInner { src: 0, misspelled: crate::shim_text::Ask::take(0), guesses: None, learn: None }),
+                token,
+            }
+        }
+    }
+}
+
+/// Constructs a trait-object `Rc<dyn SpellChecker>` for `set_spell_checker`.
+pub fn spell_checker(src: u64) -> Rc<dyn SpellChecker> {
+    Rc::new(spell_checker_impl(src))
+}
+
+/// Binds any live spell-checker tokens created during the current state creation or
+/// update call to `handle` so async answers can invalidate that input's revision cache.
+pub fn attach_pending_spell_checker(handle: u64) {
+    PENDING_SPELL.with(|pending| {
+        let mut pending = pending.borrow_mut();
+        if pending.is_empty() {
+            return;
+        }
+        SPELL_OWNERS.with(|owners| {
+            let mut owners = owners.borrow_mut();
+            owners.retain(|(_, _, w)| w.strong_count() > 0);
+            for (src, weak) in pending.drain(..) {
+                if weak.strong_count() > 0 {
+                    owners.push((handle, src, weak));
+                }
+            }
+        });
+    });
+}
+
+/// Re-applies `GkSpellChecker` on each live input holding `src` to clear upstream's
+/// per-revision `Spelling` cache while keeping the ownership token alive.
+fn refresh_spell_owners(src: u64, cx: &mut gpui_kit::App) {
+    let Some(inner) = SPELL_CHECKERS.with(|m| m.borrow().get(&src).cloned()) else {
+        return;
+    };
+    let targets: Vec<(u64, Rc<()>)> = SPELL_OWNERS.with(|owners| {
+        let mut owners = owners.borrow_mut();
+        owners.retain(|(_, _, w)| w.strong_count() > 0);
+        owners
+            .iter()
+            .filter(|(_, s, _)| *s == src)
+            .filter_map(|(h, _, w)| w.upgrade().map(|tok| (*h, tok)))
+            .collect()
+    });
+    for (handle, token) in targets {
+        let make = || {
+            Some(Rc::new(GkSpellChecker { inner: inner.clone(), token: token.clone() }) as Rc<dyn SpellChecker>)
+        };
+        if let Ok(e) = crate::genapi::state::<InputState>(handle) {
+            if crate::rt::probe(&e, cx, |_| ()).is_ok() {
+                e.update(cx, |s, cx| s.set_spell_checker(make(), cx));
+            }
+        } else if let Ok(e) = crate::genapi::state::<TextareaState>(handle) {
+            if crate::rt::probe(&e, cx, |_| ()).is_ok() {
+                e.update(cx, |s, cx| s.set_spell_checker(make(), cx));
+            }
+        } else if let Ok(e) = crate::genapi::state::<EditorState>(handle) {
+            if crate::rt::probe(&e, cx, |_| ()).is_ok() {
+                e.update(cx, |s, cx| s.set_spell_checker(make(), cx));
+            }
+        }
+    }
+}
+
+impl SpellChecker for GkSpellChecker {
+    fn misspelled_words(&self, text: &str, _cx: &gpui_kit::App) -> Vec<Range<usize>> {
+        let key = crate::shim_text::key(text);
+        let ranges = self.inner.misspelled.get(key, read_ranges, |v| v, Vec::new);
+        ranges
+            .into_iter()
+            .filter(|r| r.start <= r.end && r.end <= text.len() && text.is_char_boundary(r.start) && text.is_char_boundary(r.end))
+            .collect()
+    }
+
+    fn guesses(&self, word: &str, _cx: &gpui_kit::App) -> Vec<gpui_kit::SharedString> {
+        let Some(g) = &self.inner.guesses else { return Vec::new() };
+        let key = crate::shim_text::key(word);
+        g.get(key, read_shared_strings, |v| v, Vec::new)
+    }
+
+    fn learn(&self, word: &str, cx: &mut gpui_kit::App) {
+        self.inner.misspelled.clear();
+        if let Some(g) = &self.inner.guesses {
+            g.clear();
+        }
+        let Some(h) = self.inner.learn else { return };
+        let word = word.to_string();
+        let inner = self.inner.clone();
+        cx.defer(move |cx| {
+            let _ = crate::rt::guard("learning a spelling word", || {
+                crate::genapi::fire_app::<str, ()>(h, crate::ops::SHAPE_STR, &word, cx);
+                inner.misspelled.clear();
+                if let Some(g) = &inner.guesses {
+                    g.clear();
+                }
+                refresh_spell_owners(inner.src, cx);
+            });
+        });
     }
 }
 

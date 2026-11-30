@@ -59,6 +59,17 @@ func (e PopoverEl) Arrow(arrow bool) PopoverEl {
 	return e
 }
 
+// Keep the popover inside `boundary`, in window coordinates, instead of the whole window, such as
+// the pane of a split view its trigger sits in. It is clamped against the boundary's edges like it
+// is against the window's; the window's margin still applies where the two meet.
+//
+// Boundary calls <gpui_kit::component::popover::Popover>::boundary.
+func (e PopoverEl) Boundary(boundary gk.Bounds) PopoverEl {
+	o := rt.Op(rt.N(e.Core), 269)
+	putBounds(o, boundary)
+	return e
+}
+
 // Set the content builder for content of the Popover.
 //
 // This callback will called every time on render the popover. So, you should avoid creating new
@@ -1033,3 +1044,64 @@ func (e PopoverEl) Top(length gk.Length) PopoverEl { tStyledTop(rt.N(e.Core), le
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e PopoverEl) W(length gk.Length) PopoverEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e PopoverEl) ButtonTextSize(size gk.Size) PopoverEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e PopoverEl) InputH(size gk.Size) PopoverEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e PopoverEl) InputPl(size gk.Size) PopoverEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e PopoverEl) InputPr(size gk.Size) PopoverEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e PopoverEl) InputPx(size gk.Size) PopoverEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e PopoverEl) InputPy(size gk.Size) PopoverEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e PopoverEl) InputSize(size gk.Size) PopoverEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e PopoverEl) InputTextSize(size gk.Size) PopoverEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e PopoverEl) ListPx(size gk.Size) PopoverEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e PopoverEl) ListPy(size gk.Size) PopoverEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e PopoverEl) ListSize(size gk.Size) PopoverEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e PopoverEl) SizeWith(size gk.Size) PopoverEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e PopoverEl) TableCellSize(size gk.Size) PopoverEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

@@ -62,3 +62,39 @@ func (s ScrollHandle) StartDrag(cx *Cx) {
 	o.U64(H(s.HCore))
 	StateSet(cx, o)
 }
+
+// VirtualListScrollHandle is a handle to gpui_kit::base::VirtualListScrollHandle, a runtime-owned library object.
+type VirtualListScrollHandle struct{ HCore }
+
+// Get the base scroll handle.
+//
+// BaseHandle calls <gpui_kit::base::VirtualListScrollHandle>::base_handle.
+func (s VirtualListScrollHandle) BaseHandle(cx *Cx) ScrollHandle {
+	UseBaseVirtualList()
+	o := NewReq(1340)
+	o.U64(H(s.HCore))
+	r := ObjGet(H(s.HCore), cx, o)
+	return ScrollHandle{HCore: MkH(r.U64())}
+}
+
+// Scrolls to the bottom of the list.
+//
+// ScrollToBottom calls <gpui_kit::base::VirtualListScrollHandle>::scroll_to_bottom.
+func (s VirtualListScrollHandle) ScrollToBottom(cx *Cx) {
+	UseBaseVirtualList()
+	o := NewReq(846)
+	o.U64(H(s.HCore))
+	StateSet(cx, o)
+}
+
+// Scroll to the item at the given index.
+//
+// ScrollToItem calls <gpui_kit::base::VirtualListScrollHandle>::scroll_to_item.
+func (s VirtualListScrollHandle) ScrollToItem(cx *Cx, ix int, strategy ScrollStrategy) {
+	UseBaseVirtualList()
+	o := NewReq(847)
+	o.U64(H(s.HCore))
+	PutUsize(o, ix)
+	o.U16(uint16(strategy))
+	StateSet(cx, o)
+}

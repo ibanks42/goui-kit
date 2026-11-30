@@ -52,12 +52,14 @@ pub fn c_1257(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h =
 pub fn c_1258(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(genapi::decoded(rc_80_c(r))?); } v }; let bytes = genapi::obj_update::<gpui_kit::base::input::DisplayMap, _>(h, c, move |s, cx| { <gpui_kit::base::input::DisplayMap>::set_fold_candidates(s, a0); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1259(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u64() as usize; let a1 = r.u8() != 0; let bytes = genapi::obj_update::<gpui_kit::base::input::DisplayMap, _>(h, c, move |s, cx| { <gpui_kit::base::input::DisplayMap>::set_folded(s, a0, a1); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1260(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = crate::shim_editor::font(r); let a1 = gpui_kit::px(r.f32()); let bytes = genapi::obj_update::<gpui_kit::base::input::DisplayMap, _>(h, c, move |s, cx| { <gpui_kit::base::input::DisplayMap>::set_font(s, a0, a1, cx); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
-pub fn c_1261(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_76(r.u16()); let bytes = genapi::obj_update::<gpui_kit::base::input::DisplayMap, _>(h, c, move |s, cx| { <gpui_kit::base::input::DisplayMap>::set_wrapping_indent(s, a0, cx); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1261(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_77(r.u16()); let bytes = genapi::obj_update::<gpui_kit::base::input::DisplayMap, _>(h, c, move |s, cx| { <gpui_kit::base::input::DisplayMap>::set_wrapping_indent(s, a0, cx); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1262(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::DisplayMap, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::DisplayMap>::text(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1263(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u64() as usize; let bytes = genapi::obj_update::<gpui_kit::base::input::DisplayMap, _>(h, c, move |s, cx| { <gpui_kit::base::input::DisplayMap>::toggle_fold(s, a0); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1264(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u64() as usize; let bytes = genapi::obj_read::<gpui_kit::base::input::DisplayMap, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::DisplayMap>::visible_wrap_row_count_for_buffer_line(s, a0), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1265(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::DisplayMap, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::DisplayMap>::wrap_row_count(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1266(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u64() as usize; let bytes = genapi::obj_read::<gpui_kit::base::input::DisplayMap, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::DisplayMap>::wrap_row_to_display_row(s, a0), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1808(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u64() as usize; let bytes = genapi::obj_read::<gpui_kit::base::input::DisplayMap, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::DisplayMap>::is_spacer_row(s, a0), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1809(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::DisplayMap, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::DisplayMap>::version(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1600(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::EditorScrollbarContext, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorScrollbarContext>::axis(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1601(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::EditorScrollbarContext, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorScrollbarContext>::scroll_viewport_size(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1780(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::EditorScrollbarContext, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorScrollbarContext>::content_height_f64(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
@@ -78,8 +80,11 @@ pub fn sb_base_editor_state(s: gpui_kit::base::input::EditorState, op: u16, r: &
         11 => { let a0 = if r.u8() != 0 { Some(r.u64() as usize) } else { None }; <gpui_kit::base::input::EditorState>::scroll_beyond_last_line(s, a0) }
         12 => { let a0 = r.u8() != 0; <gpui_kit::base::input::EditorState>::scroll_bounce(s, a0) }
         13 => { let a0 = r.u8() != 0; <gpui_kit::base::input::EditorState>::searchable(s, a0) }
-        14 => { let Some((a0,)) = (|| Some((in_17_c(r)?,)))() else { return s }; <gpui_kit::base::input::EditorState>::mask_pattern(s, a0) }
+        14 => { let Some((a0,)) = (|| Some((in_18_c(r)?,)))() else { return s }; <gpui_kit::base::input::EditorState>::mask_pattern(s, a0) }
         15 => { let a0 = en_58(r.u16()); <gpui_kit::base::input::EditorState>::scrollbar_placement(s, a0) }
+        16 => { let a0 = { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(en_72(r.u16())); } v }; <gpui_kit::base::input::EditorState>::gutter_order(s, a0) }
+        17 => { let a0 = en_61(r.u16()); <gpui_kit::base::input::EditorState>::gutter_side(s, a0) }
+        18 => { let a0 = crate::shim_editor::spell_checker_impl(r.u64()); <gpui_kit::base::input::EditorState>::spell_checker(s, a0) }
         _ => s,
     }
 }
@@ -144,7 +149,7 @@ pub fn c_465(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = 
 pub fn c_466(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u8() != 0; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_soft_wrap(s, a0, window, cx); })?; Ok(()) }
 pub fn c_467(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u8() != 0; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_submit_on_enter(s, a0, cx); })?; Ok(()) }
 pub fn c_468(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_25(r.u16()); genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_text_align(s, a0, cx); })?; Ok(()) }
-pub fn c_469(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_76(r.u16()); genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_wrapping_indent(s, a0, window, cx); })?; Ok(()) }
+pub fn c_469(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_77(r.u16()); genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_wrapping_indent(s, a0, window, cx); })?; Ok(()) }
 pub fn c_470(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::show_completions(s, window, cx); })?; Ok(()) }
 pub fn c_472(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::text_bounds(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_473(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::text_input_configuration(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
@@ -161,11 +166,11 @@ pub fn c_605(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = 
 pub fn c_606(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.str().to_string(); let bytes = genapi::state_call::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::replace_current_search_match(s, &a0[..], window, cx), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_607(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::selected_range(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_608(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = if r.u8() != 0 { Some(genapi::color(r, &*c.cx)) } else { None }; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_fold_background(s, a0, cx); })?; Ok(()) }
-pub fn c_609(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_17_c(r))?; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_mask_pattern(s, a0, window, cx); })?; Ok(()) }
+pub fn c_609(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_18_c(r))?; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_mask_pattern(s, a0, window, cx); })?; Ok(()) }
 pub fn c_610(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_37_c(r))?; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_scroll_offset(s, a0, cx); })?; Ok(()) }
 pub fn c_611(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = if r.u8() != 0 { Some(genapi::focus(r.u64())?) } else { None }; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_selection_focus(s, a0, cx); })?; Ok(()) }
-pub fn c_612(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_88_c(r))?; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_tab_size(s, a0, cx); })?; Ok(()) }
-pub fn c_613(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_16_c(r))?; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_value(s, a0, window, cx); })?; Ok(()) }
+pub fn c_612(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_90_c(r))?; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_tab_size(s, a0, cx); })?; Ok(()) }
+pub fn c_613(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_17_c(r))?; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_value(s, a0, window, cx); })?; Ok(()) }
 pub fn c_614(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_37_c(r))?; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::update_edge_drag(s, a0, cx); })?; Ok(()) }
 pub fn c_615(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::visible_row_range(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_890(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(genapi::value_arg(c, r, build_base_gutter_decoration)?); } v }; let bytes = genapi::state_call::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { let mut out = Vec::new(); genapi::Wire::put(&genapi::Owned::new(<gpui_kit::base::input::EditorState>::create_gutter_decorations_collection(s, a0, cx)), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
@@ -214,7 +219,7 @@ pub fn c_1705(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h =
 pub fn c_1742(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::action(r)?; let bytes = genapi::state_call::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::route_overlay_action(s, a0, window, cx), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1747(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = crate::editor_text::LentEdit::read(r, apply_base_lsp)?; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { (|s: &mut gpui_kit::base::input::EditorState, e: crate::editor_text::LentEdit<gpui_kit::base::input::Lsp>, window: &mut gpui_kit::Window, cx: &mut gpui_kit::Context<gpui_kit::base::input::EditorState>| e.apply(s.lsp_mut(), window, cx))(s, a0, window, cx); })?; Ok(()) }
 pub fn c_1748(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = { let a = r.u64() as usize; a..(r.u64() as usize) }; let a1 = genapi::value_arg(c, r, build_base_diagnostic)?; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { (|s: &mut gpui_kit::base::input::EditorState, a0, a1, cx: &mut gpui_kit::Context<gpui_kit::base::input::EditorState>| s.present_diagnostic(gpui_kit::base::input::DiagnosticEntry { range: a0, diagnostic: a1 }, cx))(s, a0, a1, cx); })?; Ok(()) }
-pub fn c_1749(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push((en_72(r.u16()), r.str().to_string())); } v }; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { (|s: &mut gpui_kit::base::input::EditorState, keys: Vec<(gpui_kit::base::input::InputOverlayKind, String)>| s.set_overlay_action_handler(move |k, a, _, _| keys.iter().any(|(kk, n)| std::mem::discriminant(kk) == std::mem::discriminant(&k) && n.as_str() == a.name())))(s, a0); })?; Ok(()) }
+pub fn c_1749(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push((en_73(r.u16()), r.str().to_string())); } v }; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { (|s: &mut gpui_kit::base::input::EditorState, keys: Vec<(gpui_kit::base::input::InputOverlayKind, String)>| s.set_overlay_action_handler(move |k, a, _, _| keys.iter().any(|(kk, n)| std::mem::discriminant(kk) == std::mem::discriminant(&k) && n.as_str() == a.name())))(s, a0); })?; Ok(()) }
 pub fn c_1766(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::context_menu_offset(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1767(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::text_origin_offset(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1783(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::content_height_f64(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
@@ -228,6 +233,20 @@ pub fn c_1790(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h =
 pub fn c_1791(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.f64(); genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_scroll_y_f64(s, a0, cx); })?; Ok(()) }
 pub fn c_1792(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_58(r.u16()); genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_scrollbar_placement(s, a0, cx); })?; Ok(()) }
 pub fn c_1793(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::unfold_all(s, cx); })?; Ok(()) }
+pub fn c_1810(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::context_menu_hit(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1811(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::context_menu_misspelling(s, cx), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1812(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u64() as usize; let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&(|s: &gpui_kit::base::input::EditorState, a0| <gpui_kit::base::input::DisplayMap>::is_spacer_row(<gpui_kit::base::input::EditorState>::display_map(s), a0))(s, a0), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1813(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&(|s: &gpui_kit::base::input::EditorState| <gpui_kit::base::input::DisplayMap>::version(<gpui_kit::base::input::EditorState>::display_map(s)))(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1814(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_37_c(r))?; let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::hit_test(s, a0), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1815(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::is_composing(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1816(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::refresh_spacers(s, cx); })?; Ok(()) }
+pub fn c_1817(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u64() as usize; let bytes = genapi::state_read::<gpui_kit::base::input::EditorState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::EditorState>::row_bounds(s, a0), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1818(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(en_72(r.u16())); } v }; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_gutter_order(s, a0, cx); })?; Ok(()) }
+pub fn c_1819(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_61(r.u16()); genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_gutter_side(s, a0, cx); })?; Ok(()) }
+pub fn c_1820(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::show_hover(s, window, cx); })?; Ok(()) }
+pub fn c_1845(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = crate::shim_editor::line_decoration_provider(r.u64()); let bytes = genapi::state_call::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { let mut out = Vec::new(); genapi::Wire::put(&genapi::Owned::new(<gpui_kit::base::input::EditorState>::create_line_decorations_collection(s, a0, cx)), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1846(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = if r.u8() != 0 { Some(crate::shim_editor::spacer_provider(r.u64())) } else { None }; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_spacer_provider(s, a0, cx); })?; Ok(()) }
+pub fn c_1847(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = if r.u8() != 0 { Some(crate::shim_editor::spell_checker(r.u64())) } else { None }; genapi::state_update::<gpui_kit::base::input::EditorState>(h, c, move |s, window, cx| { <gpui_kit::base::input::EditorState>::set_spell_checker(s, a0, cx); })?; Ok(()) }
 pub fn sb_base_gutter_decoration_collection(s: gpui_kit::base::input::GutterDecorationCollection, op: u16, r: &mut R) -> gpui_kit::base::input::GutterDecorationCollection {
     match op {
         _ => s,
@@ -277,6 +296,7 @@ pub fn c_913(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = 
 pub fn c_914(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::InputPresentation, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputPresentation>::placeholder(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_915(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::InputPresentation, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputPresentation>::text_align(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1646(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::InputPresentation, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputPresentation>::focus_handle(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1821(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::InputPresentation, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputPresentation>::gutter_side(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn sb_base_input_state(s: gpui_kit::base::input::InputState, op: u16, r: &mut R) -> gpui_kit::base::input::InputState {
     match op {
         1 => { let a0 = en_3(r.u16()); <gpui_kit::base::input::InputState>::autocapitalize(s, a0) }
@@ -291,10 +311,11 @@ pub fn sb_base_input_state(s: gpui_kit::base::input::InputState, op: u16, r: &mu
         10 => { let a0 = r.f64(); <gpui_kit::base::input::InputState>::min(s, a0) }
         11 => { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::base::input::InputState>::placeholder(s, a0) }
         12 => { let a0 = if r.u8() != 0 { Some(r.u64() as usize) } else { None }; <gpui_kit::base::input::InputState>::scroll_beyond_last_line(s, a0) }
-        13 => { let Some((a0,)) = (|| Some((in_17_c(r)?,)))() else { return s }; <gpui_kit::base::input::InputState>::mask_pattern(s, a0) }
+        13 => { let Some((a0,)) = (|| Some((in_18_c(r)?,)))() else { return s }; <gpui_kit::base::input::InputState>::mask_pattern(s, a0) }
         14 => { let Some((a0,)) = (|| Some((in_8_c(r)?,)))() else { return s }; <gpui_kit::base::input::InputState>::step(s, a0) }
         15 => { let a0 = { let h = crate::shim_editor::kept(r); move |a0: &str, cx: &mut gpui_kit::App| { genapi::fire_app::<_, bool>(h, 98, &a0, cx) } }; <gpui_kit::base::input::InputState>::validate(s, a0) }
         16 => { let a0 = { let e = crate::shim_editor::Expr::new(r.str()); move |a0: f64, a1: gpui_kit::base::StepAction, _cx: &mut gpui_kit::App| { e.eval(&[(a0 as f64), (match a1 { gpui_kit::base::StepAction::Decrement => 0.0, gpui_kit::base::StepAction::Increment => 1.0, #[allow(unreachable_patterns)] _ => -1.0 })]) } }; <gpui_kit::base::input::InputState>::step_by(s, a0) }
+        17 => { let a0 = crate::shim_editor::spell_checker_impl(r.u64()); <gpui_kit::base::input::InputState>::spell_checker(s, a0) }
         _ => s,
     }
 }
@@ -360,11 +381,11 @@ pub fn c_620(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = 
 pub fn c_621(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.str().to_string(); let bytes = genapi::state_call::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputState>::replace_current_search_match(s, &a0[..], window, cx), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_622(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::InputState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputState>::selected_range(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_623(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = if r.u8() != 0 { Some(genapi::color(r, &*c.cx)) } else { None }; genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::set_fold_background(s, a0, cx); })?; Ok(()) }
-pub fn c_624(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_17_c(r))?; genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::set_mask_pattern(s, a0, window, cx); })?; Ok(()) }
+pub fn c_624(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_18_c(r))?; genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::set_mask_pattern(s, a0, window, cx); })?; Ok(()) }
 pub fn c_625(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_37_c(r))?; genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::set_scroll_offset(s, a0, cx); })?; Ok(()) }
 pub fn c_626(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = if r.u8() != 0 { Some(genapi::focus(r.u64())?) } else { None }; genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::set_selection_focus(s, a0, cx); })?; Ok(()) }
 pub fn c_627(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = if r.u8() != 0 { Some(genapi::decoded(de_18_c(r))?) } else { None }; genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::set_step(s, a0, window, cx); })?; Ok(()) }
-pub fn c_628(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_16_c(r))?; genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::set_value(s, a0, window, cx); })?; Ok(()) }
+pub fn c_628(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_17_c(r))?; genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::set_value(s, a0, window, cx); })?; Ok(()) }
 pub fn c_629(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_37_c(r))?; genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::update_edge_drag(s, a0, cx); })?; Ok(()) }
 pub fn c_630(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::InputState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputState>::visible_row_range(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_916(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::InputState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&genapi::Owned::new(<gpui_kit::base::input::InputState>::content(s)), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
@@ -414,6 +435,20 @@ pub fn c_1794(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h =
 pub fn c_1795(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.f64(); genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::scroll_by_y_f64(s, a0, cx); })?; Ok(()) }
 pub fn c_1796(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::InputState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputState>::scroll_y_f64(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1797(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.f64(); genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::set_scroll_y_f64(s, a0, cx); })?; Ok(()) }
+pub fn c_1822(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::InputState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputState>::context_menu_hit(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1823(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::InputState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputState>::context_menu_misspelling(s, cx), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1824(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::InputState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputState>::decorations(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1825(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u64() as usize; let bytes = genapi::state_read::<gpui_kit::base::input::InputState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&(|s: &gpui_kit::base::input::InputState, a0| <gpui_kit::base::input::DisplayMap>::is_spacer_row(<gpui_kit::base::input::InputState>::display_map(s), a0))(s, a0), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1826(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::InputState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&(|s: &gpui_kit::base::input::InputState| <gpui_kit::base::input::DisplayMap>::version(<gpui_kit::base::input::InputState>::display_map(s)))(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1827(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_37_c(r))?; let bytes = genapi::state_read::<gpui_kit::base::input::InputState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputState>::hit_test(s, a0), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1828(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::InputState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputState>::is_composing(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1829(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u64() as usize; let bytes = genapi::state_read::<gpui_kit::base::input::InputState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::InputState>::row_bounds(s, a0), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1830(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(gpui_kit::base::input::TextDecoration { range: { let a = r.u64() as usize; a..(r.u64() as usize) }, style: gpui_kit::HighlightStyle { color: if r.u8() != 0 { Some(genapi::color(r, &*c.cx)) } else { None }, font_weight: if r.u8() != 0 { Some(gpui_kit::FontWeight(r.f32())) } else { None }, font_style: if r.u8() != 0 { Some(en_11(r.u16())) } else { None }, background_color: if r.u8() != 0 { Some(genapi::color(r, &*c.cx)) } else { None }, underline: if r.u8() != 0 { Some(gpui_kit::UnderlineStyle { thickness: gpui_kit::px(r.f32()), color: if r.u8() != 0 { Some(genapi::color(r, &*c.cx)) } else { None }, wavy: r.u8() != 0 }) } else { None }, strikethrough: if r.u8() != 0 { Some(gpui_kit::StrikethroughStyle { thickness: gpui_kit::px(r.f32()), color: if r.u8() != 0 { Some(genapi::color(r, &*c.cx)) } else { None } }) } else { None }, fade_out: if r.u8() != 0 { Some(r.f32()) } else { None } } }); } v }; genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::set_decorations(s, a0, cx); })?; Ok(()) }
+pub fn c_1848(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = if r.u8() != 0 { Some(crate::shim_editor::spell_checker(r.u64())) } else { None }; genapi::state_update::<gpui_kit::base::input::InputState>(h, c, move |s, window, cx| { <gpui_kit::base::input::InputState>::set_spell_checker(s, a0, cx); })?; Ok(()) }
+pub fn c_1849(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_update::<gpui_kit::base::input::LineDecorationCollection, _>(h, c, move |s, cx| { <gpui_kit::base::input::LineDecorationCollection>::clear(s, cx); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1850(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_update::<gpui_kit::base::input::LineDecorationCollection, _>(h, c, move |s, cx| { <gpui_kit::base::input::LineDecorationCollection>::dispose(s, cx); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1851(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::LineDecorationCollection, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::LineDecorationCollection>::has_provider(s, cx), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1852(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = crate::shim_editor::line_decoration_provider(r.u64()); let bytes = genapi::obj_update::<gpui_kit::base::input::LineDecorationCollection, _>(h, c, move |s, cx| { <gpui_kit::base::input::LineDecorationCollection>::set_provider(s, a0, cx); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn sb_base_overview_ruler_decoration_collection(s: gpui_kit::base::input::OverviewRulerDecorationCollection, op: u16, r: &mut R) -> gpui_kit::base::input::OverviewRulerDecorationCollection {
     match op {
         _ => s,
@@ -469,8 +504,11 @@ pub fn sb_base_textarea_state(s: gpui_kit::base::input::TextareaState, op: u16, 
         10 => { let a0 = if r.u8() != 0 { Some(r.u64() as usize) } else { None }; <gpui_kit::base::input::TextareaState>::scroll_beyond_last_line(s, a0) }
         11 => { let a0 = r.u8() != 0; <gpui_kit::base::input::TextareaState>::scroll_bounce(s, a0) }
         12 => { let a0 = r.u8() != 0; <gpui_kit::base::input::TextareaState>::searchable(s, a0) }
-        13 => { let Some((a0,)) = (|| Some((in_17_c(r)?,)))() else { return s }; <gpui_kit::base::input::TextareaState>::mask_pattern(s, a0) }
+        13 => { let Some((a0,)) = (|| Some((in_18_c(r)?,)))() else { return s }; <gpui_kit::base::input::TextareaState>::mask_pattern(s, a0) }
         14 => { let a0 = en_58(r.u16()); <gpui_kit::base::input::TextareaState>::scrollbar_placement(s, a0) }
+        15 => { let a0 = { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(en_72(r.u16())); } v }; <gpui_kit::base::input::TextareaState>::gutter_order(s, a0) }
+        16 => { let a0 = en_61(r.u16()); <gpui_kit::base::input::TextareaState>::gutter_side(s, a0) }
+        17 => { let a0 = crate::shim_editor::spell_checker_impl(r.u64()); <gpui_kit::base::input::TextareaState>::spell_checker(s, a0) }
         _ => s,
     }
 }
@@ -523,7 +561,7 @@ pub fn c_578(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = 
 pub fn c_579(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u8() != 0; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_soft_wrap(s, a0, window, cx); })?; Ok(()) }
 pub fn c_580(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u8() != 0; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_submit_on_enter(s, a0, cx); })?; Ok(()) }
 pub fn c_581(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_25(r.u16()); genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_text_align(s, a0, cx); })?; Ok(()) }
-pub fn c_582(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_76(r.u16()); genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_wrapping_indent(s, a0, window, cx); })?; Ok(()) }
+pub fn c_582(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_77(r.u16()); genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_wrapping_indent(s, a0, window, cx); })?; Ok(()) }
 pub fn c_584(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::TextareaState>::text_bounds(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_585(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::TextareaState>::text_input_configuration(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_586(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::toggle_masked(s, window, cx); })?; Ok(()) }
@@ -538,11 +576,11 @@ pub fn c_635(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = 
 pub fn c_636(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.str().to_string(); let bytes = genapi::state_call::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::TextareaState>::replace_current_search_match(s, &a0[..], window, cx), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_637(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::TextareaState>::selected_range(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_638(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = if r.u8() != 0 { Some(genapi::color(r, &*c.cx)) } else { None }; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_fold_background(s, a0, cx); })?; Ok(()) }
-pub fn c_639(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_17_c(r))?; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_mask_pattern(s, a0, window, cx); })?; Ok(()) }
+pub fn c_639(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_18_c(r))?; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_mask_pattern(s, a0, window, cx); })?; Ok(()) }
 pub fn c_640(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_37_c(r))?; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_scroll_offset(s, a0, cx); })?; Ok(()) }
 pub fn c_641(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = if r.u8() != 0 { Some(genapi::focus(r.u64())?) } else { None }; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_selection_focus(s, a0, cx); })?; Ok(()) }
-pub fn c_642(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_88_c(r))?; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_tab_size(s, a0, cx); })?; Ok(()) }
-pub fn c_643(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_16_c(r))?; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_value(s, a0, window, cx); })?; Ok(()) }
+pub fn c_642(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_90_c(r))?; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_tab_size(s, a0, cx); })?; Ok(()) }
+pub fn c_643(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_17_c(r))?; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_value(s, a0, window, cx); })?; Ok(()) }
 pub fn c_644(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_37_c(r))?; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::update_edge_drag(s, a0, cx); })?; Ok(()) }
 pub fn c_645(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::TextareaState>::visible_row_range(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_941(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&genapi::Owned::new(<gpui_kit::base::input::TextareaState>::content(s)), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
@@ -594,6 +632,16 @@ pub fn c_1799(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h =
 pub fn c_1800(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::TextareaState>::scroll_y_f64(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1801(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.f64(); genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_scroll_y_f64(s, a0, cx); })?; Ok(()) }
 pub fn c_1802(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_58(r.u16()); genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_scrollbar_placement(s, a0, cx); })?; Ok(()) }
+pub fn c_1831(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::TextareaState>::context_menu_hit(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1832(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::TextareaState>::context_menu_misspelling(s, cx), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1833(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u64() as usize; let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&(|s: &gpui_kit::base::input::TextareaState, a0| <gpui_kit::base::input::DisplayMap>::is_spacer_row(<gpui_kit::base::input::TextareaState>::display_map(s), a0))(s, a0), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1834(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&(|s: &gpui_kit::base::input::TextareaState| <gpui_kit::base::input::DisplayMap>::version(<gpui_kit::base::input::TextareaState>::display_map(s)))(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1835(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(rc_37_c(r))?; let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::TextareaState>::hit_test(s, a0), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1836(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::TextareaState>::is_composing(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1837(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.u64() as usize; let bytes = genapi::state_read::<gpui_kit::base::input::TextareaState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::TextareaState>::row_bounds(s, a0), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1838(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(en_72(r.u16())); } v }; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_gutter_order(s, a0, cx); })?; Ok(()) }
+pub fn c_1839(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_61(r.u16()); genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_gutter_side(s, a0, cx); })?; Ok(()) }
+pub fn c_1853(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = if r.u8() != 0 { Some(crate::shim_editor::spell_checker(r.u64())) } else { None }; genapi::state_update::<gpui_kit::base::input::TextareaState>(h, c, move |s, window, cx| { <gpui_kit::base::input::TextareaState>::set_spell_checker(s, a0, cx); })?; Ok(()) }
 pub fn c_1372(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::CursorBlink, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::CursorBlink>::is_steady(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1444(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::CursorBlink, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::CursorBlink>::idle_timeout(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1445(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read::<gpui_kit::base::input::CursorBlink, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::input::CursorBlink>::interval(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
@@ -1124,6 +1172,47 @@ pub fn call__base_input(op: u16, r: &mut R, c: &mut genapi::Call) -> Option<gena
         1800 => c_1800(r, c),
         1801 => c_1801(r, c),
         1802 => c_1802(r, c),
+        1808 => c_1808(r, c),
+        1809 => c_1809(r, c),
+        1810 => c_1810(r, c),
+        1811 => c_1811(r, c),
+        1812 => c_1812(r, c),
+        1813 => c_1813(r, c),
+        1814 => c_1814(r, c),
+        1815 => c_1815(r, c),
+        1816 => c_1816(r, c),
+        1817 => c_1817(r, c),
+        1818 => c_1818(r, c),
+        1819 => c_1819(r, c),
+        1820 => c_1820(r, c),
+        1821 => c_1821(r, c),
+        1822 => c_1822(r, c),
+        1823 => c_1823(r, c),
+        1824 => c_1824(r, c),
+        1825 => c_1825(r, c),
+        1826 => c_1826(r, c),
+        1827 => c_1827(r, c),
+        1828 => c_1828(r, c),
+        1829 => c_1829(r, c),
+        1830 => c_1830(r, c),
+        1831 => c_1831(r, c),
+        1832 => c_1832(r, c),
+        1833 => c_1833(r, c),
+        1834 => c_1834(r, c),
+        1835 => c_1835(r, c),
+        1836 => c_1836(r, c),
+        1837 => c_1837(r, c),
+        1838 => c_1838(r, c),
+        1839 => c_1839(r, c),
+        1845 => c_1845(r, c),
+        1846 => c_1846(r, c),
+        1847 => c_1847(r, c),
+        1848 => c_1848(r, c),
+        1849 => c_1849(r, c),
+        1850 => c_1850(r, c),
+        1851 => c_1851(r, c),
+        1852 => c_1852(r, c),
+        1853 => c_1853(r, c),
         _ => return None,
     })
 }
@@ -1154,6 +1243,7 @@ pub fn value_action__base_input(dx: &mut Dx, n: u32) -> Option<Box<dyn gpui_kit:
         479 => Some(Box::new(build_base_go_to_definition(dx, n)?)),
         482 => Some(Box::new(build_base_indent(dx, n)?)),
         483 => Some(Box::new(build_base_indent_inline(dx, n)?)),
+        894 => Some(Box::new(build_base_learn_spelling(dx, n)?)),
         489 => Some(Box::new(build_base_move_down_input(dx, n)?)),
         490 => Some(Box::new(build_base_move_end(dx, n)?)),
         491 => Some(Box::new(build_base_move_home(dx, n)?)),
@@ -1183,6 +1273,7 @@ pub fn value_action__base_input(dx: &mut Dx, n: u32) -> Option<Box<dyn gpui_kit:
         520 => Some(Box::new(build_base_select_to_start_of_line(dx, n)?)),
         521 => Some(Box::new(build_base_show_character_palette(dx, n)?)),
         522 => Some(Box::new(build_base_show_completions(dx, n)?)),
+        896 => Some(Box::new(build_base_show_hover(dx, n)?)),
         523 => Some(Box::new(build_base_toggle_code_actions(dx, n)?)),
         524 => Some(Box::new(build_base_undo(dx, n)?)),
         _ => None,
@@ -1286,7 +1377,7 @@ pub fn apply_base_auto_closing_pair(dx: &mut Dx, mut el: gpui_kit::base::input::
     while let Some((op, mut r)) = dx.op(&mut at) {
         let r = &mut r;
         match op {
-            256 => { el = { let a0 = { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(en_75(r.u16())); } v }; <gpui_kit::base::input::AutoClosingPair>::not_in(el, a0) }; }
+            256 => { el = { let a0 = { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(en_76(r.u16())); } v }; <gpui_kit::base::input::AutoClosingPair>::not_in(el, a0) }; }
             _ => bad_op("AutoClosingPair", op),
         }
     }
@@ -1744,6 +1835,54 @@ pub fn apply_base_input_accessibility(dx: &mut Dx, mut el: gpui_kit::base::input
     }
     el
 }
+pub fn build_base_learn_spelling(dx: &mut Dx, n: u32) -> Option<gpui_kit::base::input::LearnSpelling> {
+    let (ty, args, first) = dx.node(n);
+    make_base_learn_spelling(dx, ty, args, first)
+}
+pub fn make_base_learn_spelling(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Option<gpui_kit::base::input::LearnSpelling> {
+    let r = &mut dx.args(args);
+    let el: gpui_kit::base::input::LearnSpelling = match ty {
+        894 => { <gpui_kit::base::input::LearnSpelling as Default>::default() }
+        _ => return bad_node("LearnSpelling", ty),
+    };
+    Some(apply_base_learn_spelling(dx, el, first))
+}
+#[inline]
+pub fn apply_base_learn_spelling(dx: &mut Dx, mut el: gpui_kit::base::input::LearnSpelling, first: u32) -> gpui_kit::base::input::LearnSpelling {
+    let mut at = first;
+    while let Some((op, mut r)) = dx.op(&mut at) {
+        let r = &mut r;
+        match op {
+            _ => bad_op("LearnSpelling", op),
+        }
+    }
+    el
+}
+pub fn build_base_line_decoration(dx: &mut Dx, n: u32) -> Option<gpui_kit::base::input::LineDecoration> {
+    let (ty, args, first) = dx.node(n);
+    make_base_line_decoration(dx, ty, args, first)
+}
+pub fn make_base_line_decoration(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Option<gpui_kit::base::input::LineDecoration> {
+    let r = &mut dx.args(args);
+    let el: gpui_kit::base::input::LineDecoration = match ty {
+        895 => { let a0 = r.u64() as usize; <gpui_kit::base::input::LineDecoration>::new(a0) }
+        _ => return bad_node("LineDecoration", ty),
+    };
+    Some(apply_base_line_decoration(dx, el, first))
+}
+#[inline]
+pub fn apply_base_line_decoration(dx: &mut Dx, mut el: gpui_kit::base::input::LineDecoration, first: u32) -> gpui_kit::base::input::LineDecoration {
+    let mut at = first;
+    while let Some((op, mut r)) = dx.op(&mut at) {
+        let r = &mut r;
+        match op {
+            256 => { el = { let a0 = genapi::color(r, &*dx.cx); <gpui_kit::base::input::LineDecoration>::with_background(el, a0) }; }
+            257 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); let a1 = genapi::color(r, &*dx.cx); <gpui_kit::base::input::LineDecoration>::with_gutter_icon(el, a0, a1) }; }
+            _ => bad_op("LineDecoration", op),
+        }
+    }
+    el
+}
 pub fn build_base_lsp(dx: &mut Dx, n: u32) -> Option<gpui_kit::base::input::Lsp> {
     let (ty, args, first) = dx.node(n);
     make_base_lsp(dx, ty, args, first)
@@ -2156,7 +2295,7 @@ pub fn apply_base_overview_ruler_decoration(dx: &mut Dx, mut el: gpui_kit::base:
         let r = &mut r;
         match op {
             256 => { el = { let a0 = genapi::color(r, &*dx.cx); <gpui_kit::base::input::OverviewRulerDecoration>::with_color(el, a0) }; }
-            257 => { el = { let a0 = en_73(r.u16()); <gpui_kit::base::input::OverviewRulerDecoration>::with_lane(el, a0) }; }
+            257 => { el = { let a0 = en_74(r.u16()); <gpui_kit::base::input::OverviewRulerDecoration>::with_lane(el, a0) }; }
             _ => bad_op("OverviewRulerDecoration", op),
         }
     }
@@ -2204,7 +2343,7 @@ pub fn apply_base_range_decoration(dx: &mut Dx, mut el: gpui_kit::base::input::R
         let r = &mut r;
         match op {
             256 => { el = { let a0 = genapi::color(r, &*dx.cx); <gpui_kit::base::input::RangeDecoration>::with_color(el, a0) }; }
-            257 => { el = { let a0 = en_74(r.u16()); <gpui_kit::base::input::RangeDecoration>::with_style(el, a0) }; }
+            257 => { el = { let a0 = en_75(r.u16()); <gpui_kit::base::input::RangeDecoration>::with_style(el, a0) }; }
             _ => bad_op("RangeDecoration", op),
         }
     }
@@ -2486,6 +2625,54 @@ pub fn apply_base_show_completions(dx: &mut Dx, mut el: gpui_kit::base::input::S
     }
     el
 }
+pub fn build_base_show_hover(dx: &mut Dx, n: u32) -> Option<gpui_kit::base::input::ShowHover> {
+    let (ty, args, first) = dx.node(n);
+    make_base_show_hover(dx, ty, args, first)
+}
+pub fn make_base_show_hover(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Option<gpui_kit::base::input::ShowHover> {
+    let r = &mut dx.args(args);
+    let el: gpui_kit::base::input::ShowHover = match ty {
+        896 => { <gpui_kit::base::input::ShowHover as Default>::default() }
+        _ => return bad_node("ShowHover", ty),
+    };
+    Some(apply_base_show_hover(dx, el, first))
+}
+#[inline]
+pub fn apply_base_show_hover(dx: &mut Dx, mut el: gpui_kit::base::input::ShowHover, first: u32) -> gpui_kit::base::input::ShowHover {
+    let mut at = first;
+    while let Some((op, mut r)) = dx.op(&mut at) {
+        let r = &mut r;
+        match op {
+            _ => bad_op("ShowHover", op),
+        }
+    }
+    el
+}
+pub fn build_base_spacer(dx: &mut Dx, n: u32) -> Option<gpui_kit::base::input::Spacer> {
+    let (ty, args, first) = dx.node(n);
+    make_base_spacer(dx, ty, args, first)
+}
+pub fn make_base_spacer(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Option<gpui_kit::base::input::Spacer> {
+    let r = &mut dx.args(args);
+    let el: gpui_kit::base::input::Spacer = match ty {
+        897 => { let a0 = r.u64() as usize; let a1 = r.u64() as usize; <gpui_kit::base::input::Spacer>::above(a0, a1) }
+        898 => { let a0 = r.u64() as usize; let a1 = r.u64() as usize; <gpui_kit::base::input::Spacer>::below(a0, a1) }
+        _ => return bad_node("Spacer", ty),
+    };
+    Some(apply_base_spacer(dx, el, first))
+}
+#[inline]
+pub fn apply_base_spacer(dx: &mut Dx, mut el: gpui_kit::base::input::Spacer, first: u32) -> gpui_kit::base::input::Spacer {
+    let mut at = first;
+    while let Some((op, mut r)) = dx.op(&mut at) {
+        let r = &mut r;
+        match op {
+            256 => { el = { let a0 = genapi::color(r, &*dx.cx); <gpui_kit::base::input::Spacer>::with_background(el, a0) }; }
+            _ => bad_op("Spacer", op),
+        }
+    }
+    el
+}
 pub fn build_base_textarea_extras(dx: &mut Dx, n: u32) -> Option<gpui_kit::base::input::TextareaExtras> {
     let (ty, args, first) = dx.node(n);
     make_base_textarea_extras(dx, ty, args, first)
@@ -2665,6 +2852,7 @@ pub fn apply_base_input_base(dx: &mut Dx, mut el: gpui_kit::base::InputBase, fir
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("InputBase", op),
         }
     }

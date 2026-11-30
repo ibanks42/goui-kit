@@ -22,10 +22,10 @@ pub fn motion_wrap__component_radio(dx: &mut Dx, n: u32, w: crate::motion::Wrap)
         _ => return None,
     })
 }
-pub static FAM_100: Fam = Fam { name: "component/radio", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_radio), node: Some(node__component_radio), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_101: Fam = Fam { name: "component/radio", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_radio), node: Some(node__component_radio), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/radio component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_radio() { fam_register(100, &FAM_100); }
+pub extern "C" fn gk_use_component_radio() { fam_register(101, &FAM_101); }
 pub fn build_component_radio(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::radio::Radio> {
     let (ty, args, first) = dx.node(n);
     make_component_radio(dx, ty, args, first)
@@ -47,19 +47,19 @@ pub fn apply_component_radio(dx: &mut Dx, mut el: gpui_kit::component::radio::Ra
             256 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::radio::Radio>::accessibility_label(el, a0) }; }
             257 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::radio::Radio>::checked(el, a0) }; }
             258 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::radio::Radio>::disabled(el, a0) }; }
-            259 => { el = { let Some((a0,)) = (|| Some((in_43(r, dx)?,)))() else { continue }; <gpui_kit::component::radio::Radio>::label(el, a0) }; }
+            259 => { el = { let Some((a0,)) = (|| Some((in_44(r, dx)?,)))() else { continue }; <gpui_kit::component::radio::Radio>::label(el, a0) }; }
             260 => { el = { let a0 = { let h = dx.handler(r); let k = dx.pin(); move |a0: &bool, window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire::<_, ()>(h, 4, a0, window, cx) } }; <gpui_kit::component::radio::Radio>::on_change(el, a0) }; }
             261 => { el = { let a0 = { let h = dx.handler(r); let k = dx.pin(); move |a0: &bool, window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire::<_, ()>(h, 4, a0, window, cx) } }; <gpui_kit::component::radio::Radio>::on_click(el, a0) }; }
             262 => { el = { let a0 = r.i64() as isize; <gpui_kit::component::radio::Radio>::tab_index(el, a0) }; }
             263 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::radio::Radio>::tab_stop(el, a0) }; }
             264 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::radio::Radio>::tooltip(el, a0) }; }
             265 => { el = { let a0 = std::time::Duration::from_millis(r.u32() as u64); <gpui_kit::component::radio::Radio>::tooltip_show_delay(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18432..=18559 => { el = tr_theme_styled_55(el, op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18432..=18559 => { el = tr_theme_styled_58(el, op, r, dx); }
             17152..=17279 => { el = tr_element_ext_6(el, op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             17280..=17407 => { el = tr_focusable_ext_8(el, op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
@@ -68,6 +68,7 @@ pub fn apply_component_radio(dx: &mut Dx, mut el: gpui_kit::component::radio::Ra
             1 => { let c = dx.child(r.u32()); el = gpui_kit::ParentElement::child(el, c); }
             2 => { if let Some(v) = dx.child_view(r.u64()) { el = gpui_kit::ParentElement::child(el, v); } }
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Radio", op),
         }
     }
@@ -93,18 +94,19 @@ pub fn apply_component_radio_group(dx: &mut Dx, mut el: gpui_kit::component::rad
     while let Some((op, mut r)) = dx.op(&mut at) {
         let r = &mut r;
         match op {
-            256 => { el = { let Some((a0,)) = (|| Some((in_37(r, dx)?,)))() else { continue }; <gpui_kit::component::radio::RadioGroup>::child(el, a0) }; }
-            257 => { el = { let Some((a0,)) = (|| Some(({ let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(in_37(r, dx)?); } v },)))() else { continue }; <gpui_kit::component::radio::RadioGroup>::children(el, a0) }; }
+            256 => { el = { let Some((a0,)) = (|| Some((in_38(r, dx)?,)))() else { continue }; <gpui_kit::component::radio::RadioGroup>::child(el, a0) }; }
+            257 => { el = { let Some((a0,)) = (|| Some(({ let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(in_38(r, dx)?); } v },)))() else { continue }; <gpui_kit::component::radio::RadioGroup>::children(el, a0) }; }
             258 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::radio::RadioGroup>::disabled(el, a0) }; }
             259 => { el = { let a0 = en_4(r.u16()); <gpui_kit::component::radio::RadioGroup>::layout(el, a0) }; }
             260 => { el = { let a0 = { let h = dx.handler(r); let k = dx.pin(); move |a0: &usize, window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire::<_, ()>(h, 5, a0, window, cx) } }; <gpui_kit::component::radio::RadioGroup>::on_change(el, a0) }; }
             261 => { el = { let a0 = { let h = dx.handler(r); let k = dx.pin(); move |a0: &usize, window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire::<_, ()>(h, 5, a0, window, cx) } }; <gpui_kit::component::radio::RadioGroup>::on_click(el, a0) }; }
             262 => { el = { let a0 = if r.u8() != 0 { Some(r.u64() as usize) } else { None }; <gpui_kit::component::radio::RadioGroup>::selected_index(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("RadioGroup", op),
         }
     }

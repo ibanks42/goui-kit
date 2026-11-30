@@ -1247,6 +1247,61 @@ func (e StateStyle) Top(length Length) StateStyle { tStyledTop(rt.N(e.Core), len
 // W calls <E as gpui_kit::Styled>::w.
 func (e StateStyle) W(length Length) StateStyle { tStyledW(rt.N(e.Core), length); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e StateStyle) ButtonTextSize(size Size) StateStyle {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e StateStyle) InputH(size Size) StateStyle { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e StateStyle) InputPl(size Size) StateStyle { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e StateStyle) InputPr(size Size) StateStyle { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e StateStyle) InputPx(size Size) StateStyle { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e StateStyle) InputPy(size Size) StateStyle { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e StateStyle) InputSize(size Size) StateStyle {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e StateStyle) InputTextSize(size Size) StateStyle {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e StateStyle) ListPx(size Size) StateStyle { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e StateStyle) ListPy(size Size) StateStyle { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e StateStyle) ListSize(size Size) StateStyle { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e StateStyle) SizeWith(size Size) StateStyle { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e StateStyle) TableCellSize(size Size) StateStyle {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // Transition is gpui_kit::base::Transition.
 type Transition struct{ rt.Val }
 

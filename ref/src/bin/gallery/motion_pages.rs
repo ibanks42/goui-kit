@@ -290,7 +290,7 @@ fn elem_scope(m: &MotionPages) -> AnyElement {
         .a11y_synthetic_children(|b| {
             for (key, label) in [("q1", "Q1: 12"), ("q2", "Q2: 30")] {
                 let id = b.synthetic_node_id(key);
-                let mut node = accesskit::Node::new(Role::ListItem);
+                let mut node = gpui_kit::accesskit::Node::new(Role::ListItem);
                 node.set_label(label);
                 b.push_child(id, node);
             }

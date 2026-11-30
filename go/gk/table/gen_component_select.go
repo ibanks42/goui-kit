@@ -70,7 +70,7 @@ func (e SelectEl) Empty(builder gk.View) SelectEl {
 
 // Highlight the part of each row that matches the search query, default is `false`.
 //
-// Rows render with `render_highlighted`; the default highlights the matched text of `title()` in
+// Rows render with `RenderHighlighted`; the default highlights the matched text of `title()` in
 // the theme's `list_highlight_foreground` color.
 //
 // HighlightMatches calls <gpui_kit::component::select::Select<crate::shim_select::GkSearchDelegate>>::highlight_matches.
@@ -934,3 +934,58 @@ func (e SelectEl) Top(length gk.Length) SelectEl { tStyledTop(rt.N(e.Core), leng
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e SelectEl) W(length gk.Length) SelectEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e SelectEl) ButtonTextSize(size gk.Size) SelectEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e SelectEl) InputH(size gk.Size) SelectEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e SelectEl) InputPl(size gk.Size) SelectEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e SelectEl) InputPr(size gk.Size) SelectEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e SelectEl) InputPx(size gk.Size) SelectEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e SelectEl) InputPy(size gk.Size) SelectEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e SelectEl) InputSize(size gk.Size) SelectEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e SelectEl) InputTextSize(size gk.Size) SelectEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e SelectEl) ListPx(size gk.Size) SelectEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e SelectEl) ListPy(size gk.Size) SelectEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e SelectEl) ListSize(size gk.Size) SelectEl { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e SelectEl) SizeWith(size gk.Size) SelectEl { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e SelectEl) TableCellSize(size gk.Size) SelectEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

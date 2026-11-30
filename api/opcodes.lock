@@ -1552,6 +1552,53 @@ call		gpui_kit::component::diff::DiffTextPosition::offset	1804
 call		gpui_kit::component::diff::DiffTextPosition::position	1805
 call		gpui_kit::component::diff::DiffTextPosition::text	1806
 call		gpui_kit::base::Root::read	1807
+call		gpui_kit::base::input::DisplayMap::is_spacer_row	1808
+call		gpui_kit::base::input::DisplayMap::version	1809
+call		gpui_kit::base::input::EditorState::context_menu_hit	1810
+call		gpui_kit::base::input::EditorState::context_menu_misspelling	1811
+call		gpui_kit::base::input::EditorState::display_map#is_spacer_row	1812
+call		gpui_kit::base::input::EditorState::display_map#version	1813
+call		gpui_kit::base::input::EditorState::hit_test	1814
+call		gpui_kit::base::input::EditorState::is_composing	1815
+call		gpui_kit::base::input::EditorState::refresh_spacers	1816
+call		gpui_kit::base::input::EditorState::row_bounds	1817
+call		gpui_kit::base::input::EditorState::set_gutter_order	1818
+call		gpui_kit::base::input::EditorState::set_gutter_side	1819
+call		gpui_kit::base::input::EditorState::show_hover	1820
+call		gpui_kit::base::input::InputPresentation::gutter_side	1821
+call		gpui_kit::base::input::InputState::context_menu_hit	1822
+call		gpui_kit::base::input::InputState::context_menu_misspelling	1823
+call		gpui_kit::base::input::InputState::decorations	1824
+call		gpui_kit::base::input::InputState::display_map#is_spacer_row	1825
+call		gpui_kit::base::input::InputState::display_map#version	1826
+call		gpui_kit::base::input::InputState::hit_test	1827
+call		gpui_kit::base::input::InputState::is_composing	1828
+call		gpui_kit::base::input::InputState::row_bounds	1829
+call		gpui_kit::base::input::InputState::set_decorations	1830
+call		gpui_kit::base::input::TextareaState::context_menu_hit	1831
+call		gpui_kit::base::input::TextareaState::context_menu_misspelling	1832
+call		gpui_kit::base::input::TextareaState::display_map#is_spacer_row	1833
+call		gpui_kit::base::input::TextareaState::display_map#version	1834
+call		gpui_kit::base::input::TextareaState::hit_test	1835
+call		gpui_kit::base::input::TextareaState::is_composing	1836
+call		gpui_kit::base::input::TextareaState::row_bounds	1837
+call		gpui_kit::base::input::TextareaState::set_gutter_order	1838
+call		gpui_kit::base::input::TextareaState::set_gutter_side	1839
+call		gpui_kit::component::ThemeRegistry::failed_files	1840
+call		gpui_kit::component::setting::SettingsState::new	1841
+call		gpui_kit::component::setting::SettingsState::selected_index	1842
+call		gpui_kit::component::setting::SettingsState::set_query	1843
+call		gpui_kit::component::setting::SettingsState::set_selected_index	1844
+call		gpui_kit::base::input::EditorState::create_line_decorations_collection	1845
+call		gpui_kit::base::input::EditorState::set_spacer_provider	1846
+call		gpui_kit::base::input::EditorState::set_spell_checker	1847
+call		gpui_kit::base::input::InputState::set_spell_checker	1848
+call		gpui_kit::base::input::LineDecorationCollection::clear	1849
+call		gpui_kit::base::input::LineDecorationCollection::dispose	1850
+call		gpui_kit::base::input::LineDecorationCollection::has_provider	1851
+call		gpui_kit::base::input::LineDecorationCollection::set_provider	1852
+call		gpui_kit::base::input::TextareaState::set_spell_checker	1853
+call		gpui_kit::component::ThemeRegistry::theme_path	1854
 node		gpui_kit::base::h_flex	256
 node		gpui_kit::base::v_flex	257
 node		gpui_kit::div	258
@@ -2190,6 +2237,19 @@ node		gpui_kit::component::diff::DiffFile::excerpts	890
 node		gpui_kit::component::diff::DiffSpanHighlight::new	891
 node		gpui_kit::component::input::GutterStyle::Default::default	892
 node		gpui_kit::component::input::Editor::new	893
+node		gpui_kit::base::input::LearnSpelling::Default::default	894
+node		gpui_kit::base::input::LineDecoration::new	895
+node		gpui_kit::base::input::ShowHover::Default::default	896
+node		gpui_kit::base::input::Spacer::above	897
+node		gpui_kit::base::input::Spacer::below	898
+node		gpui_kit::component::input::ReplaceAll::Default::default	899
+node		gpui_kit::component::input::ReplaceNext::Default::default	900
+node		gpui_kit::component::kbd::Kbd::label	901
+node		gpui_kit::component::live_region::LiveRegion::new	902
+node		gpui_kit::component::menu::ShowContextMenu::Default::default	903
+node		gpui_kit::component::input::default_context_menu	904
+node		gpui_kit::component::input::spelling_context_menu	905
+node		gpui_kit::component::setting::SettingSection::new	906
 op	gpui_kit::Div	on_children_prepainted	256
 op	gpui_kit::Div	image_cache	257
 op	gpui_kit::Div	with_dynamic_prepaint_order	258
@@ -2401,10 +2461,12 @@ op	gpui_kit::base::Popover	track_focus	263
 op	gpui_kit::base::Popover	trigger	264
 op	gpui_kit::base::Popover	on_position	265
 op	gpui_kit::base::Popover	content	266
+op	gpui_kit::base::Popover	boundary	267
 op	gpui_kit::base::Popup	anchor	256
 op	gpui_kit::base::Popup	content	257
 op	gpui_kit::base::Popup	offset	258
 op	gpui_kit::base::Popup	on_position	259
+op	gpui_kit::base::Popup	boundary	260
 op	gpui_kit::base::Positioner	align	256
 op	gpui_kit::base::Positioner	margin	257
 op	gpui_kit::base::Positioner	occlude	258
@@ -2412,6 +2474,7 @@ op	gpui_kit::base::Positioner	offset	259
 op	gpui_kit::base::Positioner	placement	260
 op	gpui_kit::base::Positioner	position	261
 op	gpui_kit::base::Positioner	on_position	262
+op	gpui_kit::base::Positioner	boundary	263
 op	gpui_kit::base::Presence	transition	256
 op	gpui_kit::base::Progress	accessibility_label	256
 op	gpui_kit::base::Progress	indeterminate	257
@@ -2579,6 +2642,7 @@ op	gpui_kit::base::TextView	table_actions	274
 op	gpui_kit::base::TextView	link_tooltip	275
 op	gpui_kit::base::TextView	plugin	276
 op	gpui_kit::base::TextView	markdown_raw_html	277
+op	gpui_kit::base::TextView	link	278
 op	gpui_kit::base::TextViewMotion	with_stream_fade	256
 op	gpui_kit::base::TextViewMotion	with_stream_fade_easing	257
 op	gpui_kit::base::TextViewMotion	with_stream_fade_stagger	258
@@ -2600,6 +2664,7 @@ op	gpui_kit::base::TextViewStyle	with_table_cell	270
 op	gpui_kit::base::TextViewStyle	with_table_head	271
 op	gpui_kit::base::TextViewStyle	with_table_row_hover	272
 op	gpui_kit::base::TextViewStyle	with_heading	273
+op	gpui_kit::base::TextViewStyle	with_link_hover	274
 op	gpui_kit::base::Textarea	on_token_click	256
 op	gpui_kit::base::Textarea	on_token_hover	257
 op	gpui_kit::base::Textarea	token	258
@@ -2684,6 +2749,8 @@ op	gpui_kit::base::input::InputContextMenuCapabilities	go_to_definition	259
 op	gpui_kit::base::input::InputContextMenuCapabilities	masked	260
 op	gpui_kit::base::input::InputContextMenuCapabilities	readonly	261
 op	gpui_kit::base::input::InputContextMenuCapabilities	selection	262
+op	gpui_kit::base::input::LineDecoration	with_background	256
+op	gpui_kit::base::input::LineDecoration	with_gutter_icon	257
 op	gpui_kit::base::input::Lsp	with_completion_highlighter	256
 op	gpui_kit::base::input::NativeMenu	menu	256
 op	gpui_kit::base::input::NativeMenu	menu_with_disabled	257
@@ -2692,6 +2759,7 @@ op	gpui_kit::base::input::OverviewRulerDecoration	with_color	256
 op	gpui_kit::base::input::OverviewRulerDecoration	with_lane	257
 op	gpui_kit::base::input::RangeDecoration	with_color	256
 op	gpui_kit::base::input::RangeDecoration	with_style	257
+op	gpui_kit::base::input::Spacer	with_background	256
 op	gpui_kit::base::input::language_config::LanguageConfig	auto_close_before	256
 op	gpui_kit::base::input::language_config::LanguageConfig	auto_closing_pairs	257
 op	gpui_kit::base::input::language_config::LanguageConfig	brackets	258
@@ -2894,6 +2962,7 @@ op	gpui_kit::component::button::ButtonCustomVariant	color	257
 op	gpui_kit::component::button::ButtonCustomVariant	foreground	258
 op	gpui_kit::component::button::ButtonCustomVariant	hover	259
 op	gpui_kit::component::button::ButtonCustomVariant	shadow	260
+op	gpui_kit::component::button::ButtonCustomVariant	hover_foreground	261
 op	gpui_kit::component::button::ButtonGroup	child	256
 op	gpui_kit::component::button::ButtonGroup	children	257
 op	gpui_kit::component::button::ButtonGroup	compact	258
@@ -2956,6 +3025,7 @@ op	gpui_kit::component::chart::AreaChart<crate::data::Datum, gpui_kit::SharedStr
 op	gpui_kit::component::chart::AreaChart<crate::data::Datum, gpui_kit::SharedString, f64>	y_padding	283
 op	gpui_kit::component::chart::AreaChart<crate::data::Datum, gpui_kit::SharedString, f64>	y_tick_count	284
 op	gpui_kit::component::chart::AreaChart<crate::data::Datum, gpui_kit::SharedString, f64>	y_tick_format	285
+op	gpui_kit::component::chart::AreaChart<crate::data::Datum, gpui_kit::SharedString, f64>	accessibility_label	286
 op	gpui_kit::component::chart::BarChart<crate::data::Datum, gpui_kit::SharedString, f64>	alignment	256
 op	gpui_kit::component::chart::BarChart<crate::data::Datum, gpui_kit::SharedString, f64>	appear	257
 op	gpui_kit::component::chart::BarChart<crate::data::Datum, gpui_kit::SharedString, f64>	appear_key	258
@@ -2987,6 +3057,7 @@ op	gpui_kit::component::chart::BarChart<crate::data::Datum, gpui_kit::SharedStri
 op	gpui_kit::component::chart::BarChart<crate::data::Datum, gpui_kit::SharedString, f64>	value_tick_count	284
 op	gpui_kit::component::chart::BarChart<crate::data::Datum, gpui_kit::SharedString, f64>	value_tick_format	285
 op	gpui_kit::component::chart::BarChart<crate::data::Datum, gpui_kit::SharedString, f64>	fill_gradient	286
+op	gpui_kit::component::chart::BarChart<crate::data::Datum, gpui_kit::SharedString, f64>	accessibility_label	287
 op	gpui_kit::component::chart::CandlestickChart<crate::data::Datum, gpui_kit::SharedString, f64>	appear	256
 op	gpui_kit::component::chart::CandlestickChart<crate::data::Datum, gpui_kit::SharedString, f64>	appear_key	257
 op	gpui_kit::component::chart::CandlestickChart<crate::data::Datum, gpui_kit::SharedString, f64>	bearish	258
@@ -3007,6 +3078,7 @@ op	gpui_kit::component::chart::CandlestickChart<crate::data::Datum, gpui_kit::Sh
 op	gpui_kit::component::chart::CandlestickChart<crate::data::Datum, gpui_kit::SharedString, f64>	tooltip_value_color	273
 op	gpui_kit::component::chart::CandlestickChart<crate::data::Datum, gpui_kit::SharedString, f64>	x	274
 op	gpui_kit::component::chart::CandlestickChart<crate::data::Datum, gpui_kit::SharedString, f64>	x_axis	275
+op	gpui_kit::component::chart::CandlestickChart<crate::data::Datum, gpui_kit::SharedString, f64>	accessibility_label	276
 op	gpui_kit::component::chart::LineChart<crate::data::Datum, gpui_kit::SharedString, f64>	appear	256
 op	gpui_kit::component::chart::LineChart<crate::data::Datum, gpui_kit::SharedString, f64>	appear_key	257
 op	gpui_kit::component::chart::LineChart<crate::data::Datum, gpui_kit::SharedString, f64>	dot	258
@@ -3037,6 +3109,7 @@ op	gpui_kit::component::chart::LineChart<crate::data::Datum, gpui_kit::SharedStr
 op	gpui_kit::component::chart::LineChart<crate::data::Datum, gpui_kit::SharedString, f64>	y_padding	283
 op	gpui_kit::component::chart::LineChart<crate::data::Datum, gpui_kit::SharedString, f64>	y_tick_count	284
 op	gpui_kit::component::chart::LineChart<crate::data::Datum, gpui_kit::SharedString, f64>	y_tick_format	285
+op	gpui_kit::component::chart::LineChart<crate::data::Datum, gpui_kit::SharedString, f64>	accessibility_label	286
 op	gpui_kit::component::chart::PieChart<crate::data::Datum>	appear	256
 op	gpui_kit::component::chart::PieChart<crate::data::Datum>	appear_key	257
 op	gpui_kit::component::chart::PieChart<crate::data::Datum>	color	258
@@ -3056,6 +3129,7 @@ op	gpui_kit::component::chart::PieChart<crate::data::Datum>	pad_angle	271
 op	gpui_kit::component::chart::PieChart<crate::data::Datum>	tooltip_name	272
 op	gpui_kit::component::chart::PieChart<crate::data::Datum>	tooltip_value	273
 op	gpui_kit::component::chart::PieChart<crate::data::Datum>	value	274
+op	gpui_kit::component::chart::PieChart<crate::data::Datum>	accessibility_label	275
 op	gpui_kit::component::chart::RadarChart<crate::data::Datum, f64>	appear	256
 op	gpui_kit::component::chart::RadarChart<crate::data::Datum, f64>	appear_key	257
 op	gpui_kit::component::chart::RadarChart<crate::data::Datum, f64>	dot	258
@@ -3076,6 +3150,7 @@ op	gpui_kit::component::chart::RadarChart<crate::data::Datum, f64>	tooltip_title
 op	gpui_kit::component::chart::RadarChart<crate::data::Datum, f64>	tooltip_value	273
 op	gpui_kit::component::chart::RadarChart<crate::data::Datum, f64>	tooltip_value_color	274
 op	gpui_kit::component::chart::RadarChart<crate::data::Datum, f64>	value	275
+op	gpui_kit::component::chart::RadarChart<crate::data::Datum, f64>	accessibility_label	276
 op	gpui_kit::component::chart::SankeyChart<crate::data::Datum>	appear	256
 op	gpui_kit::component::chart::SankeyChart<crate::data::Datum>	appear_key	257
 op	gpui_kit::component::chart::SankeyChart<crate::data::Datum>	id	258
@@ -3095,6 +3170,7 @@ op	gpui_kit::component::chart::SankeyChart<crate::data::Datum>	tooltip_value	271
 op	gpui_kit::component::chart::SankeyChart<crate::data::Datum>	value_label	272
 op	gpui_kit::component::chart::SankeyChart<crate::data::Datum>	value_scale	273
 op	gpui_kit::component::chart::SankeyChart<crate::data::Datum>	labels	274
+op	gpui_kit::component::chart::SankeyChart<crate::data::Datum>	accessibility_label	275
 op	gpui_kit::component::chart::SankeyLabel	color	256
 op	gpui_kit::component::chart::SankeyLabel	font_size	257
 op	gpui_kit::component::checkbox::Checkbox	accessibility_label	256
@@ -3258,6 +3334,7 @@ op	gpui_kit::component::diff::Diff	span_highlights	282
 op	gpui_kit::component::diff::Diff	text_cursor	283
 op	gpui_kit::component::diff::Diff	on_text_click	284
 op	gpui_kit::component::diff::Diff	on_text_hover	285
+op	gpui_kit::component::diff::Diff	sticky_header	286
 op	gpui_kit::component::diff::DiffDecoration	with_background	256
 op	gpui_kit::component::diff::DiffFile	with_language	256
 op	gpui_kit::component::diff::DiffGutterMarker	with_label	256
@@ -3407,6 +3484,7 @@ op	gpui_kit::component::list::ListItem	selected	262
 op	gpui_kit::component::list::ListItem	separator	263
 op	gpui_kit::component::list::ListItem	suffix	264
 op	gpui_kit::component::list::ListItem	check_icon	265
+op	gpui_kit::component::live_region::LiveRegion	assertive	256
 op	gpui_kit::component::marker::Marker	alignment	256
 op	gpui_kit::component::marker::Marker	content	257
 op	gpui_kit::component::marker::Marker	icon	258
@@ -3444,11 +3522,14 @@ op	gpui_kit::component::menu::PopupMenu	menu_element_with_icon	278
 op	gpui_kit::component::menu::PopupMenu	menu_with_icon	279
 op	gpui_kit::component::menu::PopupMenu	menu_with_icon_and_disabled	280
 op	gpui_kit::component::menu::PopupMenu	submenu_with_icon	281
+op	gpui_kit::component::menu::PopupMenu	accessibility_label	282
 op	gpui_kit::component::menu::PopupMenuItem	action	256
 op	gpui_kit::component::menu::PopupMenuItem	checked	257
 op	gpui_kit::component::menu::PopupMenuItem	disabled	258
 op	gpui_kit::component::menu::PopupMenuItem	icon	259
 op	gpui_kit::component::menu::PopupMenuItem	on_click	260
+op	gpui_kit::component::menu::PopupMenuItem	accessibility_label	261
+op	gpui_kit::component::menu::PopupMenuItem	danger	262
 op	gpui_kit::component::message::Message	alignment	256
 op	gpui_kit::component::message::Message	avatar	257
 op	gpui_kit::component::message::Message	avatar_slot	258
@@ -3518,6 +3599,7 @@ op	gpui_kit::component::popover::Popover	track_focus	265
 op	gpui_kit::component::popover::Popover	trigger_style	266
 op	gpui_kit::component::popover::Popover	trigger	267
 op	gpui_kit::component::popover::Popover	content	268
+op	gpui_kit::component::popover::Popover	boundary	269
 op	gpui_kit::component::progress::Progress	accessibility_label	256
 op	gpui_kit::component::progress::Progress	color	257
 op	gpui_kit::component::progress::Progress	loading	258
@@ -3608,6 +3690,8 @@ op	gpui_kit::component::setting::SettingPage	resettable	261
 op	gpui_kit::component::setting::SettingPage	title	262
 op	gpui_kit::component::setting::SettingPage	title_suffix	263
 op	gpui_kit::component::setting::SettingPage	icon	264
+op	gpui_kit::component::setting::SettingSection	page	256
+op	gpui_kit::component::setting::SettingSection	pages	257
 op	gpui_kit::component::setting::Settings	default_selected_index	256
 op	gpui_kit::component::setting::Settings	header_style	257
 op	gpui_kit::component::setting::Settings	page	258
@@ -3616,6 +3700,8 @@ op	gpui_kit::component::setting::Settings	sidebar_style	260
 op	gpui_kit::component::setting::Settings	sidebar_width	261
 op	gpui_kit::component::setting::Settings	with_group_variant	262
 op	gpui_kit::component::setting::Settings	sidebar_size_range	263
+op	gpui_kit::component::setting::Settings	section	264
+op	gpui_kit::component::setting::Settings	state	265
 op	gpui_kit::component::sheet::Sheet	footer	256
 op	gpui_kit::component::sheet::Sheet	on_close	257
 op	gpui_kit::component::sheet::Sheet	overlay	258
@@ -3706,6 +3792,7 @@ op	gpui_kit::component::switch::Switch	tab_index	262
 op	gpui_kit::component::switch::Switch	tab_stop	263
 op	gpui_kit::component::switch::Switch	tooltip	264
 op	gpui_kit::component::switch::Switch	tooltip_show_delay	265
+op	gpui_kit::component::switch::Switch	label_side	266
 op	gpui_kit::component::tab::Tab	aria_label	256
 op	gpui_kit::component::tab::Tab	disabled	257
 op	gpui_kit::component::tab::Tab	folder	258
@@ -3735,6 +3822,7 @@ op	gpui_kit::component::tab::TabBar	suffix	268
 op	gpui_kit::component::tab::TabBar	underline	269
 op	gpui_kit::component::tab::TabBar	with_variant	270
 op	gpui_kit::component::tab::TabBar	track_scroll	271
+op	gpui_kit::component::tab::TabBar	context_menu	272
 op	gpui_kit::component::table::Column	ascending	256
 op	gpui_kit::component::table::Column	descending	257
 op	gpui_kit::component::table::Column	fixed	258
@@ -3804,6 +3892,7 @@ op	gpui_kit::component::text::TextView	markdown_block_renderer	273
 op	gpui_kit::component::text::TextView	table_actions	274
 op	gpui_kit::component::text::TextView	link_tooltip	275
 op	gpui_kit::component::text::TextView	plugin	276
+op	gpui_kit::component::text::TextView	link	277
 op	gpui_kit::component::text::TextViewStyle	code_block	256
 op	gpui_kit::component::text::TextViewStyle	inline_code	257
 op	gpui_kit::component::text::TextViewStyle	paragraph_gap	258
@@ -4178,6 +4267,9 @@ state-op	gpui_kit::base::input::EditorState	scroll_bounce	12
 state-op	gpui_kit::base::input::EditorState	searchable	13
 state-op	gpui_kit::base::input::EditorState	mask_pattern	14
 state-op	gpui_kit::base::input::EditorState	scrollbar_placement	15
+state-op	gpui_kit::base::input::EditorState	gutter_order	16
+state-op	gpui_kit::base::input::EditorState	gutter_side	17
+state-op	gpui_kit::base::input::EditorState	spell_checker	18
 state-op	gpui_kit::base::input::InputState	autocapitalize	1
 state-op	gpui_kit::base::input::InputState	autocorrect	2
 state-op	gpui_kit::base::input::InputState	clean_on_escape	3
@@ -4194,6 +4286,7 @@ state-op	gpui_kit::base::input::InputState	mask_pattern	13
 state-op	gpui_kit::base::input::InputState	step	14
 state-op	gpui_kit::base::input::InputState	validate	15
 state-op	gpui_kit::base::input::InputState	step_by	16
+state-op	gpui_kit::base::input::InputState	spell_checker	17
 state-op	gpui_kit::base::input::TextareaState	auto_grow	1
 state-op	gpui_kit::base::input::TextareaState	autocapitalize	2
 state-op	gpui_kit::base::input::TextareaState	autocorrect	3
@@ -4208,6 +4301,9 @@ state-op	gpui_kit::base::input::TextareaState	scroll_bounce	11
 state-op	gpui_kit::base::input::TextareaState	searchable	12
 state-op	gpui_kit::base::input::TextareaState	mask_pattern	13
 state-op	gpui_kit::base::input::TextareaState	scrollbar_placement	14
+state-op	gpui_kit::base::input::TextareaState	gutter_order	15
+state-op	gpui_kit::base::input::TextareaState	gutter_side	16
+state-op	gpui_kit::base::input::TextareaState	spell_checker	17
 state-op	gpui_kit::base::plot::scale::ScaleBand<gpui_kit::SharedString>	band_count	1
 state-op	gpui_kit::base::plot::scale::ScaleBand<gpui_kit::SharedString>	max_band_width	2
 state-op	gpui_kit::base::plot::scale::ScaleBand<gpui_kit::SharedString>	padding_inner	3
@@ -4229,6 +4325,7 @@ state-op	gpui_kit::base::slider::SliderState	min	2
 state-op	gpui_kit::base::slider::SliderState	scale	3
 state-op	gpui_kit::base::slider::SliderState	step	4
 state-op	gpui_kit::base::slider::SliderState	default_value	5
+state-op	gpui_kit::base::slider::SliderState	mapping	6
 state-op	gpui_kit::component::Icon	data	1
 state-op	gpui_kit::component::Icon	path	2
 state-op	gpui_kit::component::Icon	rotate	3
@@ -4255,6 +4352,7 @@ state-op	gpui_kit::component::diff::DiffState	with_syntax_max_line_length	7
 state-op	gpui_kit::component::diff::DiffState	with_syntax_highlighter	8
 state-op	gpui_kit::component::list::ListState<crate::shim_rows::GkListDelegate>	searchable	1
 state-op	gpui_kit::component::list::ListState<crate::shim_rows::GkListDelegate>	selectable	2
+state-op	gpui_kit::component::message_scroller::MessageScrollerState	with_uniform_item_height	1
 state-op	gpui_kit::component::notification::Notification	autohide	1
 state-op	gpui_kit::component::notification::Notification	delivery	2
 state-op	gpui_kit::component::notification::Notification	id	3
@@ -8369,6 +8467,9 @@ variant	gpui_kit::base::TooltipTransition	Enter	0
 variant	gpui_kit::base::TooltipTransition	Switch	1
 variant	gpui_kit::base::TreeEvent	Expanded	0
 variant	gpui_kit::base::TreeEvent	Collapsed	1
+variant	gpui_kit::base::ValueMapping	Linear	0
+variant	gpui_kit::base::ValueMapping	Logarithmic	1
+variant	gpui_kit::base::ValueMapping	Custom	2
 variant	gpui_kit::base::dock::DockEvent	LayoutChanged	0
 variant	gpui_kit::base::dock::DockEvent	DragDrop	1
 variant	gpui_kit::base::dock::DockPlacement	Center	0
@@ -8394,10 +8495,16 @@ variant	gpui_kit::base::input::DiagnosticSeverity	Hint	0
 variant	gpui_kit::base::input::DiagnosticSeverity	Error	1
 variant	gpui_kit::base::input::DiagnosticSeverity	Warning	2
 variant	gpui_kit::base::input::DiagnosticSeverity	Info	3
+variant	gpui_kit::base::input::GutterColumn	FoldIcons	0
+variant	gpui_kit::base::input::GutterColumn	LineNumbers	1
+variant	gpui_kit::base::input::GutterColumn	Icons	2
+variant	gpui_kit::base::input::GutterColumn	Decorations	3
 variant	gpui_kit::base::input::InputEvent	Change	0
 variant	gpui_kit::base::input::InputEvent	PressEnter	1
 variant	gpui_kit::base::input::InputEvent	Focus	2
 variant	gpui_kit::base::input::InputEvent	Blur	3
+variant	gpui_kit::base::input::InputHitArea	Text	0
+variant	gpui_kit::base::input::InputHitArea	Gutter	1
 variant	gpui_kit::base::input::InputOverlayKind	Completion	0
 variant	gpui_kit::base::input::InputOverlayKind	CodeAction	1
 variant	gpui_kit::base::input::MaskPattern	None	0

@@ -11,7 +11,7 @@ crate-type = ["cdylib", "staticlib"]
 
 [dependencies]
 gpui-kit.workspace = true
-gpui-fps = { version = "=0.11.0", features = ["gpui-fast"], optional = true }
+gpui-fps = { version = "=0.12.0", features = ["gpui-fast"], optional = true }
 gk-meter.workspace = true
 futures = "0.3"
 
@@ -21,7 +21,6 @@ lsp-types = "=0.97.0"
 ropey = "=2.0.0-beta.1"
 jiff = { version = "=1.0.2", default-features = false }
 serde_json = "=1.0.154"
-accesskit = { version = "=0.24.1", default-features = false }
 image = { version = "=0.25.10", default-features = false, features = ["png"] }
 
 [features]

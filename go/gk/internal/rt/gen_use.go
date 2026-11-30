@@ -93,6 +93,7 @@ extern void gk_use_component_kbd(void);
 extern void gk_use_component_label(void);
 extern void gk_use_component_link(void);
 extern void gk_use_component_list(void);
+extern void gk_use_component_live_region(void);
 extern void gk_use_component_marker(void);
 extern void gk_use_component_menu(void);
 extern void gk_use_component_message(void);
@@ -230,6 +231,7 @@ var (
 	useComponentLabelDone           atomic.Bool
 	useComponentLinkDone            atomic.Bool
 	useComponentListDone            atomic.Bool
+	useComponentLiveRegionDone      atomic.Bool
 	useComponentMarkerDone          atomic.Bool
 	useComponentMenuDone            atomic.Bool
 	useComponentMessageDone         atomic.Bool
@@ -971,6 +973,14 @@ func UseComponentList() {
 	if !useComponentListDone.Load() {
 		useComponentListDone.Store(true)
 		C.gk_go_use(unsafe.Pointer(C.gk_use_component_list))
+	}
+}
+
+// UseComponentLiveRegion forces linking and registers the component/live_region component family once.
+func UseComponentLiveRegion() {
+	if !useComponentLiveRegionDone.Load() {
+		useComponentLiveRegionDone.Store(true)
+		C.gk_go_use(unsafe.Pointer(C.gk_use_component_live_region))
 	}
 }
 

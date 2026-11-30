@@ -391,6 +391,9 @@ InputGroupButton.tab_index |  | gpui_kit::component::input::InputGroupButton::ta
 InputGroupButton.dropdown_caret |  | gpui_kit::component::input::InputGroupButton::dropdown_caret
 InputGroupText.new |  | gpui_kit::component::input::InputGroupText::new
 InputGroupText.default |  | gpui_kit::component::input::InputGroupText::Default::default
+Kbd.label |  | gpui_kit::component::kbd::Kbd::label
+Kbd.appearance |  | gpui_kit::component::kbd::Kbd::appearance
+Kbd.outline |  | gpui_kit::component::kbd::Kbd::outline
 Label.new |  | gpui_kit::component::label::Label::new
 Label.id |  | gpui_kit::component::label::Label::id
 Label.secondary |  | gpui_kit::component::label::Label::secondary
@@ -404,6 +407,8 @@ ListItem.selected |  | gpui_kit::component::list::ListItem::selected
 ListItem.confirmed |  | gpui_kit::component::list::ListItem::confirmed
 ListItem.accessibility_label |  | gpui_kit::component::list::ListItem::accessibility_label
 ListItem.disabled |  | gpui_kit::component::list::ListItem::disabled
+LiveRegion.new |  | gpui_kit::component::live_region::LiveRegion::new
+LiveRegion.assertive |  | gpui_kit::component::live_region::LiveRegion::assertive
 Marker.new |  | gpui_kit::component::marker::Marker::new
 Marker.default |  | gpui_kit::component::marker::Marker::Default::default
 Marker.id |  | gpui_kit::component::marker::Marker::id
@@ -523,6 +528,7 @@ StepperItem.new |  | gpui_kit::component::stepper::StepperItem::new
 StepperItem.disabled |  | gpui_kit::component::stepper::StepperItem::disabled
 component::Switch.new |  | gpui_kit::component::switch::Switch::new
 component::Switch.checked |  | gpui_kit::component::switch::Switch::checked
+component::Switch.label_side |  | gpui_kit::component::switch::Switch::label_side
 component::Switch.accessibility_label |  | gpui_kit::component::switch::Switch::accessibility_label
 component::Switch.color |  | gpui_kit::component::switch::Switch::color
 component::Switch.tooltip |  | gpui_kit::component::switch::Switch::tooltip

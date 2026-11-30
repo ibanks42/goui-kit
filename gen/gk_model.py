@@ -849,9 +849,11 @@ class Model:
             p = hid or ""
             if name == "String":
                 return ["str", "String"]
+            if out and name in ("Path", "PathBuf"):
+                return ["str", name]
             if out and name == "Range" and len(args) == 1 and args[0].get("primitive") == "usize":
                 return ["leaf", "range", ""]
-            if out and name in ("Duration", "Range", "PathBuf"):
+            if out and name in ("Duration", "Range"):
                 raise Unsup("todo:event payload the binding cannot encode yet", name)
             if name == "Duration":
                 return ["leaf", "duration", ""]
@@ -1906,11 +1908,47 @@ class Model:
                     bounds += bp["bounds"]
             if arg_traits is not None and any(n not in arg_traits for n, _ in bound_parts(bounds)):
                 return None
+            if not self._assoc_bounds_match(arg_ref, bounds):
+                return None
             return {p: arg_ref[1]}
         if "resolved_path" in a and "resolved_path" in arg_ref[1]:
             if self.api.home(crate, a["resolved_path"]["id"]) == self.api.home(arg_ref[0], arg_ref[1]["resolved_path"]["id"]):
                 return {}
         return None
+
+    def _assoc_bounds_match(self, arg_ref, bounds):
+        """Return False if any trait bound on `bounds` constrains an associated type that `arg_ref` disagrees with."""
+        if "resolved_path" not in arg_ref[1]:
+            return True
+        acr, aid = arg_ref[0], str(arg_ref[1]["resolved_path"]["id"])
+        ac = self.api.crates.get(acr)
+        if ac is None:
+            return True
+        f = self.info(acr, aid)
+        for b in bounds:
+            tb = b.get("trait_bound")
+            if not tb:
+                continue
+            tr = tb["trait"]
+            constraints = ((tr.get("args") or {}).get("angle_bracketed") or {}).get("constraints") or []
+            if not constraints:
+                continue
+            tname = last(tr["path"])
+            assocs = {}
+            for tim in f["impls"]:
+                t = tim.get("trait")
+                if t and last(t["path"]) == tname:
+                    for mid in tim.get("items", []):
+                        mit = ac.item(mid)
+                        if mit and "assoc_type" in mit["inner"] and mit["inner"]["assoc_type"].get("type") is not None:
+                            assocs[mit["name"]] = last(rdj.ty(mit["inner"]["assoc_type"]["type"]).split("<")[0])
+            for c in constraints:
+                eq = (c.get("binding") or {}).get("equality")
+                if eq and "type" in eq:
+                    want = last(rdj.ty(eq["type"]).split("<")[0])
+                    if c["name"] in assocs and assocs[c["name"]] != want:
+                        return False
+        return True
 
     def alias_path(self, crate, base_name, arg, name):
         c = self.api.crates[crate]
@@ -2117,7 +2155,7 @@ class Model:
                     and f["inner"]["function"]["sig"]["inputs"][0][0] == "self"
                     and rdj.ty(f["inner"]["function"]["sig"]["inputs"][0][1]) == "Self"]
         table = {"key": tpath, "path": tpath, "name": tit["name"], "crate": crate, "ops": [], "converts": [],
-                 "extra": [], "extra_paths": [],
+                 "extra": [], "extra_paths": [], "selfgen": selfgen,
                  "via_style": tit["name"] in self.ov.get("traits", {}).get("via_style", [])}
         if selfgen:
             table["path"] = f"{tpath}<E>"
@@ -2310,6 +2348,11 @@ class Model:
                         tabs.append(sub["key"])
                 for cv in t["converts"]:
                     self.trait_convert(node, t, cv)
+            if node["styled"]:
+                for key, t in self.traits.items():
+                    if len(key) == 2 and t.get("selfgen") and t["extra_paths"] == ["gpui_kit::Styled"] and key not in seen and t["ops"]:
+                        seen.add(key)
+                        tabs.append(t["key"])
             node["tables"] = tabs
         for st in self.states.values():
             if not st["ctors"] and not st.get("obj") and not st.get("handed"):

@@ -75,7 +75,7 @@ pub fn call__component_root(op: u16, r: &mut R, c: &mut genapi::Call) -> Option<
         _ => return None,
     })
 }
-pub static FAM_102: Fam = Fam { name: "component/root", call: Some(call__component_root), motion_scope: None, motion_trap: None, motion_wrap: None, node: None, paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_103: Fam = Fam { name: "component/root", call: Some(call__component_root), motion_scope: None, motion_trap: None, motion_wrap: None, node: None, paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/root component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_root() { fam_register(102, &FAM_102); }
+pub extern "C" fn gk_use_component_root() { fam_register(103, &FAM_103); }

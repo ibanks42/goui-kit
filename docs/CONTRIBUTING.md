@@ -23,7 +23,7 @@ App developers who only consume a prebuilt release archive do not need Rust, Pyt
 ### Toolchain Requirements
 
 - **Go 1.27 or newer** (`go/go.mod`).
-- **Rust 1.99.1** (`rust-toolchain.toml`, 2024 edition). Nightly Rust is only needed when re-extracting upstream rustdoc JSON (`gen/extract.sh`).
+- **Rust 1.100.0** (`rust-toolchain.toml`, 2024 edition). Nightly Rust is only needed when re-extracting upstream rustdoc JSON (`gen/extract.sh`).
 - **Python 3** (standard library only; no `pip` dependencies).
 - **Linux x86-64** for the full gate suite (offscreen `diag` rendering, private headless compositor via `gates/display.sh`, and `bc`).
 - **Optional cross and release tools**:

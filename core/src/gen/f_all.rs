@@ -136,4 +136,5 @@ pub extern "C" fn gk_use_all() {
     fam_register(125, &FAM_125);
     fam_register(126, &FAM_126);
     fam_register(127, &FAM_127);
+    fam_register(128, &FAM_128);
 }

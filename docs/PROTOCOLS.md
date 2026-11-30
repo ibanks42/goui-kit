@@ -98,7 +98,7 @@ All structs follow the platform C ABI with natural alignment. On 64-bit platform
 | 16 | 8 | `api_hash` | `uint64_t` | FNV-1a hash of `ops.txt` + `opcodes.lock`. Must match exactly. |
 | 24 | 4 | `features` | `uint32_t` | Bitmask of `GK_FEAT_*` flags. |
 | 28 | 4 | *(padding)* | - | Alignment padding for pointer. |
-| 32 | 8 | `versions` | `const char *` | Static UTF-8 build string (not NUL-terminated), e.g., `"gk 0.11.0; gpui-kit 0.11.0; gpui-fast 0.1.19"`. |
+| 32 | 8 | `versions` | `const char *` | Static UTF-8 build string (not NUL-terminated), e.g., `"gk 0.12.0; gpui-kit 0.12.0; gpui-fast 0.1.20"`. |
 | 40 | 8 | `versions_len` | `size_t` | Byte length of `versions`. |
 
 Total size on 64-bit platforms is 48 bytes. Front ends must always compute `sizeof(gk_info)` and `sizeof(gk_app)` from the target C struct layout rather than assuming 64-bit offsets on 32-bit architectures.
@@ -768,7 +768,7 @@ GPUI calls row-rendering closures (`render_item`, `render_td`, `UniformList` ran
 | `N_UNIFORM_LIST` | `7` | `str id, u64 rows_handle` | Legacy uniform list over `HK_ROWS` string list; style ops follow. |
 | `N_TEXT` | `8` | `str text` | Standalone text leaf node. |
 | `N_SOURCE_LIST` | `9` | `str id, u64 source_handle, f32 row_height_px` | Core uniform list drawing each row's `GkView` (or empty `div().h(px(row_height))` on miss) with scroll tracked by `source.scroll`; style ops follow. |
-| `N_VIRTUAL_LIST` | `16` | `str id, u64 source, u8 axis` (`0` vertical, `1` horizontal), `u32 n, n * (f32 width, f32 height)` | GPUI-kit `v_virtual_list` / `h_virtual_list` with per-item sizes; style ops follow. |
+| `N_VIRTUAL_LIST` | `16` | `str id, u64 source, u8 axis` (`0` vertical, `1` horizontal), `u32 n, n * (f32 width, f32 height)` | GPUI-kit `v_virtual_list` / `h_virtual_list` with per-item sizes; style ops and virtual-list ops follow (`256`: `u64 VirtualListScrollHandle` -> `track_scroll`, `257`: `u16 ListSizingBehavior` -> `with_sizing_behavior`, `258`: `u64 index` -> `with_item_to_measure_index`). |
 | `N_TABLE_CELLS` | `15` | `u32 n_cols, n_cols * u32 child_node` | Root node of a table row view holding every column's cell element in column order. Pre-parsed by `Tape::parse` into `TableCell`. |
 | `N_ROW_MENU` | `38` | `u32 child_node, u32 menu_node` | Wraps a table, list, or tree row element (`child_node`) with a described `PopupMenu` (`menu_node`). During row draw, `menu_child` unwraps `child_node`; when `context_menu` opens, `row_menu` replays `menu_node`'s ops onto the upstream `PopupMenu`. |
 
@@ -924,6 +924,9 @@ Upstream's styled `gpui_kit::component::input::Editor` (which renders completion
   - When an editor requests highlights for a byte range, `GkHighlighter` queries `styles_ask` with key `(str lang, str full_text, Range<usize>)`; uncached ranges draw unstyled until the app answers via `C_SOURCE_ANSWER`, then every window redraws.
   - Fold queries use `folds_ask` with key `(str lang, str full_text)`.
 - **`C_LANGUAGES_NEW (185)` (immediate)**: `u64 handle` (syntax `Ask` or `HK_SOURCE`), `u8 has_syntax, list<(str alias, str canonical_name)>` -> registers a `LanguageProvider`. Aliases are normalized to lowercase; if `has_syntax != 0`, `syntax_context_provider` answers syntax-context queries (`(str lang, str full_text, u64 offset)`) through the `Ask` cache.
+- **`C_LINE_DECORATIONS_NEW (188)` (immediate)**: `u64 ask_src, u8 has_gutter_icons` -> registers a `LineDecorationProvider` whose `line_decorations(rows)` queries `ask_src` with `Range<usize>` and decodes `list<(u64 row, opt<Color> background, opt<(str icon, Color color)> gutter_icon)>`.
+- **`C_SPACER_PROVIDER_NEW (189)` (immediate)**: `u64 ask_src` -> registers a `SpacerProvider` whose `spacers(lines)` queries `ask_src` with `Range<usize>`, decodes `list<(u64 line, u64 rows, bool above, opt<Color> background)>`, and calls `EditorState::refresh_spacers` on live editors when an answer arrives.
+- **`C_SPELL_CHECKER_NEW (190)` (immediate)**: `u64 misspelled_ask, u64 guesses_ask` (`0` = none), `opt<(u32 learn_handler, u32 learn_gen)>` -> registers a `SpellChecker`. `misspelled_words(text)` queries `misspelled_ask` with `str` and decodes `list<Range<usize>>`, pre-warms `guesses_ask` for each returned misspelled word slice, and refreshes owning inputs' revision caches when answers arrive. `learn(word)` clears caches and defers a `SHAPE_STR` call to the kept `learn` handler before refreshing.
 
 ### 10.4 Markdown Plugins, Typed Fragments, Lazy Rows, and `EntityId` (`core/src/editor_text.rs`)
 
@@ -1197,7 +1200,7 @@ n_rows * [value for each col 0..n_cols in order]
 
 | Node | Op | Args Layout | Description |
 |---|---:|---|---|
-| `N_PLOT` | `28` | `u32 n_parts, n_parts * u32 value_node` | Composes an arbitrary list of paintable plot parts (generated chart shapes, grids, axes, or `N_PLOT_PATH` / `N_PLOT_QUAD`), painted directly in Rust without callbacks during paint. |
+| `N_PLOT` | `28` | `u32 n_parts, n_parts * u32 value_node, opt<ElementId> id, bool interactive, u64 appear, opt<str> accessibility_label` | Composes an arbitrary list of paintable plot parts (generated chart shapes, grids, axes, or `N_PLOT_PATH` / `N_PLOT_QUAD`), painted directly in Rust without callbacks during paint. |
 | `N_PLOT_PATH` | `29` | `u8 kind` (`0` stroked polyline, `1` filled closed polygon), `f32 stroke_width, u32 n_pts, n_pts * (f32 x_px, f32 y_px), Fill` | Paints a path in pixel coordinates relative to the plot's top-left corner (`COLOR_HSLA`, `COLOR_THEME`, or `COLOR_GRADIENT`). |
 | `N_PLOT_QUAD` | `30` | `f32 x, f32 y, f32 w, f32 h, f32 corner_radius, Fill, f32 border_width, Color border` | Paints a rounded rectangle quad in plot-local pixel coordinates. |
 

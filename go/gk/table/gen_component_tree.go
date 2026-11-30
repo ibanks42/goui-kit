@@ -34,7 +34,10 @@ func Tree(state TreeState, renderItem gk.RowSource, st ...gk.Style) TreeEl {
 	return TreeEl{ElAnimatableElement: rt.MkElAnimatableElement(n)}
 }
 
-// Add a context menu to the tree.
+// Add a context menu to the tree's rows, built for the row right-clicked.
+//
+// The builder gets the menu's own context, as `ContextMenu`'s does, so the menu can hold submenus
+// (`Submenu`).
 //
 // ContextMenu calls <gpui_kit::component::tree::Tree>::context_menu.
 func (e TreeEl) ContextMenu(f gk.RowSource) TreeEl {
@@ -758,3 +761,55 @@ func (e TreeEl) Top(length gk.Length) TreeEl { tStyledTop(rt.N(e.Core), length);
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e TreeEl) W(length gk.Length) TreeEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e TreeEl) ButtonTextSize(size gk.Size) TreeEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e TreeEl) InputH(size gk.Size) TreeEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e TreeEl) InputPl(size gk.Size) TreeEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e TreeEl) InputPr(size gk.Size) TreeEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e TreeEl) InputPx(size gk.Size) TreeEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e TreeEl) InputPy(size gk.Size) TreeEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e TreeEl) InputSize(size gk.Size) TreeEl { tStyleSizedInputSize(rt.N(e.Core), size); return e }
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e TreeEl) InputTextSize(size gk.Size) TreeEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e TreeEl) ListPx(size gk.Size) TreeEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e TreeEl) ListPy(size gk.Size) TreeEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e TreeEl) ListSize(size gk.Size) TreeEl { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e TreeEl) SizeWith(size gk.Size) TreeEl { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e TreeEl) TableCellSize(size gk.Size) TreeEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

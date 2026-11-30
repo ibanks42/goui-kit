@@ -99,7 +99,7 @@ func (e ComboboxEl) Footer(f gk.Element) ComboboxEl {
 
 // Highlight the part of each row that matches the search query, default is `false`.
 //
-// Rows render with `render_highlighted`; the default highlights the matched text of `title()` in
+// Rows render with `RenderHighlighted`; the default highlights the matched text of `title()` in
 // the theme's `list_highlight_foreground` color.
 //
 // HighlightMatches calls <gpui_kit::component::combobox::Combobox<crate::shim_select::GkSearchDelegate>>::highlight_matches.
@@ -1005,3 +1005,76 @@ func (e ComboboxEl) Top(length gk.Length) ComboboxEl { tStyledTop(rt.N(e.Core), 
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e ComboboxEl) W(length gk.Length) ComboboxEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e ComboboxEl) ButtonTextSize(size gk.Size) ComboboxEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e ComboboxEl) InputH(size gk.Size) ComboboxEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e ComboboxEl) InputPl(size gk.Size) ComboboxEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e ComboboxEl) InputPr(size gk.Size) ComboboxEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e ComboboxEl) InputPx(size gk.Size) ComboboxEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e ComboboxEl) InputPy(size gk.Size) ComboboxEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e ComboboxEl) InputSize(size gk.Size) ComboboxEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e ComboboxEl) InputTextSize(size gk.Size) ComboboxEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e ComboboxEl) ListPx(size gk.Size) ComboboxEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e ComboboxEl) ListPy(size gk.Size) ComboboxEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e ComboboxEl) ListSize(size gk.Size) ComboboxEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e ComboboxEl) SizeWith(size gk.Size) ComboboxEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e ComboboxEl) TableCellSize(size gk.Size) ComboboxEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

@@ -13,6 +13,7 @@ pub fn make_component_native_menu(dx: &mut Dx, ty: u16, args: u32, first: u32) -
     let el: gpui_kit::component::native_menu::NativeMenu = match ty {
         708 => { <gpui_kit::component::native_menu::NativeMenu as Default>::default() }
         709 => { <gpui_kit::component::native_menu::NativeMenu>::new() }
+        905 => { let a0 = build_component_native_menu(dx, r.u32())?; let a1 = if r.u8() != 0 { Some(rc_87(r, dx)?) } else { None }; gpui_kit::component::input::spelling_context_menu(a0, a1.as_ref()) }
         _ => return bad_node("NativeMenu", ty),
     };
     Some(apply_component_native_menu(dx, el, first))
@@ -28,9 +29,9 @@ pub fn apply_component_native_menu(dx: &mut Dx, mut el: gpui_kit::component::nat
             258 => { el = { let Some((a0, a1, a2)) = (|| Some((gpui_kit::SharedString::new(r.str()), r.u8() != 0, genapi::action(r).ok()?)))() else { continue }; <gpui_kit::component::native_menu::NativeMenu>::menu_with_disabled(el, a0, a1, a2) }; }
             259 => { el = { <gpui_kit::component::native_menu::NativeMenu>::separator(el) }; }
             260 => { el = { let Some((a0, a1)) = (|| Some((gpui_kit::SharedString::new(r.str()), build_component_native_menu(dx, r.u32())?)))() else { continue }; <gpui_kit::component::native_menu::NativeMenu>::submenu(el, a0, a1) }; }
-            261 => { el = { let Some((a0, a1, a2)) = (|| Some((gpui_kit::SharedString::new(r.str()), <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())), genapi::action(r).ok()?)))() else { continue }; <gpui_kit::component::native_menu::NativeMenu>::menu_with_icon(el, a0, a1, a2) }; }
-            262 => { el = { let Some((a0, a1, a2, a3)) = (|| Some((gpui_kit::SharedString::new(r.str()), <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())), genapi::action(r).ok()?, r.u8() != 0)))() else { continue }; <gpui_kit::component::native_menu::NativeMenu>::menu_with_icon_and_disabled(el, a0, a1, a2, a3) }; }
-            263 => { el = { let Some((a0, a1, a2, a3)) = (|| Some((gpui_kit::SharedString::new(r.str()), <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())), r.u8() != 0, genapi::action(r).ok()?)))() else { continue }; <gpui_kit::component::native_menu::NativeMenu>::menu_with_icon_disabled(el, a0, a1, a2, a3) }; }
+            261 => { el = { let Some((a0, a1, a2)) = (|| Some((gpui_kit::SharedString::new(r.str()), <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())), genapi::action(r).ok()?)))() else { continue }; <gpui_kit::component::native_menu::NativeMenu>::menu_with_icon(el, a0, a1, a2) }; }
+            262 => { el = { let Some((a0, a1, a2, a3)) = (|| Some((gpui_kit::SharedString::new(r.str()), <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())), genapi::action(r).ok()?, r.u8() != 0)))() else { continue }; <gpui_kit::component::native_menu::NativeMenu>::menu_with_icon_and_disabled(el, a0, a1, a2, a3) }; }
+            263 => { el = { let Some((a0, a1, a2, a3)) = (|| Some((gpui_kit::SharedString::new(r.str()), <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())), r.u8() != 0, genapi::action(r).ok()?)))() else { continue }; <gpui_kit::component::native_menu::NativeMenu>::menu_with_icon_disabled(el, a0, a1, a2, a3) }; }
             _ => bad_op("NativeMenu", op),
         }
     }

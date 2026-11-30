@@ -370,6 +370,12 @@ node EDITOR_HOST 40
 shape LEAF_GEOMETRY 46
 # the tests': -> u64 editor hosts decoded, u64 leaves collected, u64 leaf events delivered, u64 decorators run, u64 lent values edited
 call EDITOR_HOST_TEST 187
+# a line decoration provider (gpui-kit 0.12.0): u64 ask, u8 has_gutter_icons (immediate)
+call LINE_DECORATIONS_NEW 188
+# a spacer provider (gpui-kit 0.12.0): u64 ask (immediate)
+call SPACER_PROVIDER_NEW 189
+# a spell checker (gpui-kit 0.12.0): u64 misspelled ask, u64 guesses ask (0: none), u8 has_learn, u32 learn_slot, u32 learn_gen (immediate)
+call SPELL_CHECKER_NEW 190
 # (end of the lists and editor track's block)
 # --- values track, round 4 (docs/PROTOCOLS.md 13.19 onward): value cells, settings fields.
 # core/src/values.rs, go/gk (reserved block: call 208-239, shape 52-59, node 48-55).

@@ -1,6 +1,6 @@
 # goui-kit
 
-Go bindings for the Rust desktop UI stack [GPUI-kit](https://gpui-kit.com) (0.11.0), running on `gpui-fast` (0.1.19) by default and also buildable on upstream GPUI (`gpui-pre` 0.3.14).
+Go bindings for the Rust desktop UI stack [GPUI-kit](https://gpui-kit.com) (0.12.0), running on `gpui-fast` (0.1.20) by default and also buildable on upstream GPUI (`gpui-pre` 0.3.15).
 
 The Rust side compiles into a single prebuilt library (`libgouikit`) behind seven C functions and one callback. Go applications build against the `github.com/ibanks42/goui-kit` module without installing Rust or a C compiler.
 
@@ -71,7 +71,7 @@ Go code never calls into GPUI on every rendered pixel or inside the middle of a 
 
 App developers using a release archive only need Go 1.27 or newer. To build and test directly from a git checkout on Linux:
 
-1. **Build the Rust library and reference apps** (needs Rust 1.99.1, defined in `rust-toolchain.toml`):
+1. **Build the Rust library and reference apps** (needs Rust 1.100.0, defined in `rust-toolchain.toml`):
 
    ```sh
    make lib

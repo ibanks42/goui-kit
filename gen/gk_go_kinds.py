@@ -31,7 +31,7 @@ from gk_model import ada
 # Types with writable=False can only appear in outbound replies or callbacks; trying to
 # encode them in `put()` raises Unsup so callers cannot accidentally construct one.
 LIBVALS = {"Lsp_Position": ("LspPosition", True, True), "Completion_Item": ("CompletionItem", True, True),
-           "Code_Block": ("CodeBlock", True, True), "Search_Item": ("SearchItem", True, True),
+           "Code_Block": ("CodeBlock", True, True), "Text_Link": ("TextLink", True, True), "Search_Item": ("SearchItem", True, True),
            "Arc_Data": ("ArcData", False, True), "Stack_Series": ("StackSeries", False, True),
            "Questionnaire_Validator": ("QuestionnaireValidator", False, True),
            "Background_Value": ("BackgroundValue", False, True),

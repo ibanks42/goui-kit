@@ -270,6 +270,9 @@ func UseComponentLink() {}
 // UseComponentList is a no-op in dynamic builds because the shared library includes component/list.
 func UseComponentList() {}
 
+// UseComponentLiveRegion is a no-op in dynamic builds because the shared library includes component/live_region.
+func UseComponentLiveRegion() {}
+
 // UseComponentMarker is a no-op in dynamic builds because the shared library includes component/marker.
 func UseComponentMarker() {}
 

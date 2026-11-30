@@ -20,10 +20,10 @@ pub fn motion_wrap__component_slider(dx: &mut Dx, n: u32, w: crate::motion::Wrap
         _ => return None,
     })
 }
-pub static FAM_112: Fam = Fam { name: "component/slider", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_slider), node: Some(node__component_slider), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_113: Fam = Fam { name: "component/slider", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_slider), node: Some(node__component_slider), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/slider component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_slider() { fam_register(112, &FAM_112); }
+pub extern "C" fn gk_use_component_slider() { fam_register(113, &FAM_113); }
 pub fn build_component_slider(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::slider::Slider> {
     let (ty, args, first) = dx.node(n);
     make_component_slider(dx, ty, args, first)
@@ -49,11 +49,12 @@ pub fn apply_component_slider(dx: &mut Dx, mut el: gpui_kit::component::slider::
             260 => { el = { <gpui_kit::component::slider::Slider>::vertical(el) }; }
             261 => { el = { let a0 = r.i64() as isize; <gpui_kit::component::slider::Slider>::tab_index(el, a0) }; }
             262 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::slider::Slider>::tab_stop(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Slider", op),
         }
     }

@@ -20,41 +20,41 @@ Every row satisfies `total = bound + bridged + skipped + failed + not yet`, with
 ## API Coverage
 
 <!-- coverage:begin (written by tools/status.py; do not edit) -->
-Pin: gpui-kit 0.11.0, gpui-fast 0.1.19, features gpui-fast, syntect.
+Pin: gpui-kit 0.12.0, gpui-fast 0.1.20, features gpui-fast, syntect.
 
-**Real functions (style tokens left out): 4635. Usable (bound or bridged): 3950 (85.2 %). Not attempted yet: 3. Skipped on purpose: 682. Failed: 0. Verified by a byte-identical gallery page: 1221.**
+**Real functions (style tokens left out): 4725. Usable (bound or bridged): 4023 (85.1 %). Not attempted yet: 0. Skipped on purpose: 702. Failed: 0. Verified by a byte-identical gallery page: 1221.**
 
-- **builder: 512 of 777 functions bound or bridged (65.9 %)**: 389 bound, 123 bridged, 265 skipped, 0 failed, 0 not attempted yet; 136 verified by a run.
-- **component: 1471 of 1484 functions bound or bridged (99.1 %)**: 1127 bound, 344 bridged, 11 skipped, 0 failed, 2 not attempted yet; 779 verified by a run.
-- **data: 0 of 187 functions bound or bridged (0.0 %)**: 0 bound, 0 bridged, 187 skipped, 0 failed, 0 not attempted yet; 0 verified by a run.
-- **function: 328 of 340 functions bound or bridged (96.5 %)**: 316 bound, 12 bridged, 12 skipped, 0 failed, 0 not attempted yet; 20 verified by a run.
+- **builder: 526 of 800 functions bound or bridged (65.8 %)**: 403 bound, 123 bridged, 274 skipped, 0 failed, 0 not attempted yet; 136 verified by a run.
+- **component: 1492 of 1503 functions bound or bridged (99.3 %)**: 1144 bound, 348 bridged, 11 skipped, 0 failed, 0 not attempted yet; 779 verified by a run.
+- **data: 0 of 190 functions bound or bridged (0.0 %)**: 0 bound, 0 bridged, 190 skipped, 0 failed, 0 not attempted yet; 0 verified by a run.
+- **function: 329 of 342 functions bound or bridged (96.2 %)**: 317 bound, 12 bridged, 13 skipped, 0 failed, 0 not attempted yet; 20 verified by a run.
 - **generic: 4 of 18 functions bound or bridged (22.2 %)**: 0 bound, 4 bridged, 14 skipped, 0 failed, 0 not attempted yet; 0 verified by a run.
 - **gpui: 180 of 193 functions bound or bridged (93.3 %)**: 133 bound, 47 bridged, 13 skipped, 0 failed, 0 not attempted yet; 130 verified by a run.
-- **state: 1179 of 1256 functions bound or bridged (93.9 %)**: 1 bound, 1178 bridged, 77 skipped, 0 failed, 0 not attempted yet; 52 verified by a run.
+- **state: 1208 of 1286 functions bound or bridged (93.9 %)**: 1 bound, 1207 bridged, 78 skipped, 0 failed, 0 not attempted yet; 52 verified by a run.
 - **style: 3130 of 3130 functions bound or bridged (100.0 %)**: 3130 bound, 0 bridged, 0 skipped, 0 failed, 0 not attempted yet; 11 verified by a run.
-- **trait: 276 of 380 functions bound or bridged (72.6 %)**: 103 bound, 173 bridged, 103 skipped, 0 failed, 1 not attempted yet; 104 verified by a run.
+- **trait: 284 of 393 functions bound or bridged (72.3 %)**: 103 bound, 181 bridged, 109 skipped, 0 failed, 0 not attempted yet; 104 verified by a run.
 
-The table covers 682 of 586 catalogued types and 7765 of 9425 public functions in the pin (this table: every public function of the kit crates (4442; a trait's methods are counted once, in the trait's row, not per implementor), the gpui traits and types the kit's elements are made of, and the style table; an inventory of the pinned crates counts 4,350 functions in the kit crates and 5,075 in gpui-fast).
+The table covers 692 of 586 catalogued types and 7855 of 9425 public functions in the pin (this table: every public function of the kit crates (4532; a trait's methods are counted once, in the trait's row, not per implementor), the gpui traits and types the kit's elements are made of, and the style table; an inventory of the pinned crates counts 4,350 functions in the kit crates and 5,075 in gpui-fast).
 
 What remains, by family (style tokens left out; a row is an upstream type, trait or module):
 
 | family | rows | functions | bound or bridged | verified | skipped | remaining | what the remaining ones need (functions) |
 |---|---|---|---|---|---|---|---|
-| editor and text input | 125 | 1007 | 785 | 109 | 220 | 2 | data (a closure that returns a value) 2 |
-| tables and lists with delegates | 67 | 451 | 370 | 100 | 80 | 1 | delegates (a trait the app implements: one bridge per trait) 1 |
-| other components and values | 307 | 1706 | 1466 | 630 | 240 | 0 |  |
-| ambient context, theme and window | 14 | 394 | 373 | 19 | 21 | 0 |  |
-| menus, actions and commands | 22 | 153 | 124 | 33 | 29 | 0 |  |
-| charts and plots | 41 | 358 | 313 | 220 | 45 | 0 |  |
-| dialogs, popovers and overlays | 53 | 260 | 245 | 58 | 15 | 0 |  |
+| other components and values | 311 | 1727 | 1483 | 630 | 244 | 0 |  |
+| ambient context, theme and window | 14 | 396 | 375 | 19 | 21 | 0 |  |
+| menus, actions and commands | 22 | 157 | 128 | 33 | 29 | 0 |  |
+| charts and plots | 41 | 366 | 321 | 220 | 45 | 0 |  |
+| tables and lists with delegates | 67 | 451 | 371 | 100 | 80 | 0 |  |
+| dialogs, popovers and overlays | 53 | 262 | 247 | 58 | 15 | 0 |  |
+| editor and text input | 131 | 1060 | 824 | 109 | 236 | 0 |  |
 | dock, panels and layout | 52 | 306 | 274 | 52 | 32 | 0 |  |
 
 Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's fixed list):
 
 | family | skipped | reasons (functions) |
 |---|---|---|
-| other components and values | 240 | value-helper 133; builder-getter 49; rust-only-extension 33; feature-off 19; third-party-type 3; test-only 1; builder-mutator 1; deprecated 1 |
-| editor and text input | 220 | builder-getter 91; rust-only-extension 44; third-party-type 42; value-helper 35; feature-off 7; builder-mutator 1 |
+| other components and values | 244 | value-helper 136; builder-getter 49; rust-only-extension 33; feature-off 19; third-party-type 3; deprecated 2; test-only 1; builder-mutator 1 |
+| editor and text input | 236 | builder-getter 100; rust-only-extension 50; third-party-type 42; value-helper 36; feature-off 7; builder-mutator 1 |
 | tables and lists with delegates | 80 | rust-only-extension 36; value-helper 25; builder-getter 18; deprecated 1 |
 | charts and plots | 45 | rust-only-extension 26; builder-getter 11; deprecated 5; value-helper 3 |
 | dock, panels and layout | 32 | value-helper 15; rust-only-extension 12; builder-getter 5 |
@@ -96,6 +96,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::InputStyles | builder | 2 | 0 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::LanguageConfig | builder | 4 | 4 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::Line | builder | 15 | 8 | 4 | 3 (deprecated 2, builder-getter 1) | 0 | 0 | 80.0 % | 12 |
+| base::LineDecoration | builder | 6 | 3 | 0 | 3 (builder-getter 3) | 0 | 0 | 50.0 % | 0 |
 | base::Link | builder | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::LinkStyles | builder | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::Lsp | builder | 3 | 0 | 1 | 2 (builder-getter 1, builder-mutator 1) | 0 | 0 | 33.3 % | 1 |
@@ -130,6 +131,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::ScrollbarThumbStyle | builder | 5 | 5 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::ScrollbarTrackStyle | builder | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::ShadowTokens | builder | 1 | 0 | 0 | 1 (rust-only-extension 1) | 0 | 0 | 0.0 % | 0 |
+| base::Spacer | builder | 7 | 3 | 0 | 4 (builder-getter 4) | 0 | 0 | 42.9 % | 0 |
 | base::Spring | builder | 7 | 4 | 0 | 3 (rust-only-extension 3) | 0 | 0 | 57.1 % | 2 |
 | base::SwitchStyles | builder | 2 | 0 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::SwitchThumbStyles | builder | 2 | 0 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
@@ -143,7 +145,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::TextSelectionRun | builder | 6 | 0 | 0 | 6 (builder-getter 4, rust-only-extension 2) | 0 | 0 | 0.0 % | 0 |
 | base::TextSelectionScopeId | builder | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 1 |
 | base::TextViewMotion | builder | 6 | 3 | 0 | 3 (builder-getter 3) | 0 | 0 | 50.0 % | 0 |
-| base::TextViewStyle | builder | 37 | 18 | 1 | 18 (builder-getter 18) | 0 | 0 | 51.4 % | 1 |
+| base::TextViewStyle | builder | 39 | 19 | 1 | 19 (builder-getter 19) | 0 | 0 | 51.3 % | 1 |
 | base::Timing | builder | 6 | 6 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
 | base::ToggleStyles | builder | 2 | 0 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::TooltipRequest | builder | 5 | 4 | 0 | 1 (deprecated 1) | 0 | 0 | 80.0 % | 0 |
@@ -152,14 +154,14 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::TreeEntryState | builder | 2 | 0 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::TreeItem | builder | 9 | 5 | 0 | 4 (builder-getter 4) | 0 | 0 | 55.6 % | 3 |
 | component::AnyChildElement | builder | 2 | 0 | 0 | 2 (rust-only-extension 2) | 0 | 0 | 0.0 % | 0 |
-| component::ButtonCustomVariant | builder | 6 | 6 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
+| component::ButtonCustomVariant | builder | 7 | 7 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::Column | builder | 18 | 18 | 0 | 0 | 0 | 0 | 100.0 % | 2 |
 | component::CommandGroup | builder | 5 | 4 | 0 | 1 (builder-getter 1) | 0 | 0 | 80.0 % | 0 |
 | component::CommandItem | builder | 7 | 5 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::DateRangePreset | builder | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::DialogButtonProps | builder | 7 | 5 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::DiffDecoration | builder | 4 | 2 | 0 | 2 (builder-getter 2) | 0 | 0 | 50.0 % | 0 |
-| component::DiffFile | builder | 18 | 6 | 0 | 12 (builder-getter 12) | 0 | 0 | 33.3 % | 1 |
+| component::DiffFile | builder | 19 | 6 | 0 | 13 (builder-getter 13) | 0 | 0 | 31.6 % | 1 |
 | component::DiffGutterMarker | builder | 5 | 1 | 1 | 3 (builder-getter 3) | 0 | 0 | 40.0 % | 0 |
 | component::DiffLineRange | builder | 7 | 2 | 0 | 5 (builder-getter 5) | 0 | 0 | 28.6 % | 0 |
 | component::DiffParseOptions | builder | 3 | 2 | 0 | 1 (builder-getter 1) | 0 | 0 | 66.7 % | 0 |
@@ -168,14 +170,15 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::GutterStyle | builder | 10 | 5 | 0 | 5 (builder-getter 5) | 0 | 0 | 50.0 % | 0 |
 | component::ListSeparatorItem | builder | 1 | 0 | 0 | 1 (rust-only-extension 1) | 0 | 0 | 0.0 % | 0 |
 | component::NativeMenu | builder | 11 | 3 | 6 | 2 (builder-getter 1, rust-only-extension 1) | 0 | 0 | 81.8 % | 0 |
-| component::PopupMenu | builder | 29 | 12 | 14 | 3 (rust-only-extension 1, builder-mutator 1, builder-getter 1) | 0 | 0 | 89.7 % | 8 |
-| component::PopupMenuItem | builder | 11 | 7 | 3 | 1 (rust-only-extension 1) | 0 | 0 | 90.9 % | 10 |
+| component::PopupMenu | builder | 30 | 13 | 14 | 3 (rust-only-extension 1, builder-mutator 1, builder-getter 1) | 0 | 0 | 90.0 % | 8 |
+| component::PopupMenuItem | builder | 13 | 9 | 3 | 1 (rust-only-extension 1) | 0 | 0 | 92.3 % | 10 |
 | component::RenderOptions | builder | 15 | 0 | 0 | 15 (rust-only-extension 8, builder-getter 7) | 0 | 0 | 0.0 % | 0 |
 | component::SankeyLabel | builder | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 3 |
 | component::SettingField | builder | 10 | 1 | 9 | 0 | 0 | 0 | 100.0 % | 6 |
 | component::SettingGroup | builder | 7 | 6 | 1 | 0 | 0 | 0 | 100.0 % | 3 |
 | component::SettingItem | builder | 7 | 4 | 3 | 0 | 0 | 0 | 100.0 % | 2 |
 | component::SettingPage | builder | 10 | 9 | 1 | 0 | 0 | 0 | 100.0 % | 2 |
+| component::SettingSection | builder | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::ShimmerStyle | builder | 6 | 6 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::SidebarGroup | builder | 4 | 3 | 1 | 0 | 0 | 0 | 100.0 % | 3 |
 | component::SidebarMenu | builder | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 2 |
@@ -232,9 +235,9 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::OtpInput | component | 2 | 1 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::Pagination | component | 3 | 2 | 0 | 1 (builder-getter 1) | 0 | 0 | 66.7 % | 0 |
 | base::PlotAppearScope | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
-| base::Popover | component | 12 | 8 | 4 | 0 | 0 | 0 | 100.0 % | 6 |
-| base::Popup | component | 6 | 5 | 1 | 0 | 0 | 0 | 100.0 % | 4 |
-| base::Positioner | component | 9 | 8 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
+| base::Popover | component | 13 | 9 | 4 | 0 | 0 | 0 | 100.0 % | 6 |
+| base::Popup | component | 7 | 6 | 1 | 0 | 0 | 0 | 100.0 % | 4 |
+| base::Positioner | component | 10 | 9 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::Progress | component | 4 | 4 | 0 | 0 | 0 | 0 | 100.0 % | 4 |
 | base::ProgressIndicator | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
 | base::ProgressTrack | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
@@ -266,7 +269,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::TableHeader | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
 | base::TableRow | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
 | base::Tabs | component | 2 | 2 | 0 | 0 | 0 | 0 | 100.0 % | 2 |
-| base::TextView | component | 27 | 16 | 9 | 1 (third-party-type 1) | 0 | 1 | 92.6 % | 11 |
+| base::TextView | component | 27 | 16 | 10 | 1 (third-party-type 1) | 0 | 0 | 96.3 % | 11 |
 | base::Textarea | component | 4 | 0 | 4 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::TimeField | component | 4 | 2 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::TimeFieldSegment | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
@@ -284,7 +287,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::AccordionItem | component | 8 | 7 | 1 | 0 | 0 | 0 | 100.0 % | 4 |
 | component::Alert | component | 11 | 10 | 1 | 0 | 0 | 0 | 100.0 % | 8 |
 | component::AlertDialog | component | 24 | 19 | 4 | 1 (deprecated 1) | 0 | 0 | 95.8 % | 4 |
-| component::AreaChart | component | 31 | 23 | 8 | 0 | 0 | 0 | 100.0 % | 27 |
+| component::AreaChart | component | 32 | 24 | 8 | 0 | 0 | 0 | 100.0 % | 27 |
 | component::Attachment | component | 12 | 9 | 3 | 0 | 0 | 0 | 100.0 % | 6 |
 | component::AttachmentActions | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
 | component::AttachmentContent | component | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
@@ -295,7 +298,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::Avatar | component | 4 | 4 | 0 | 0 | 0 | 0 | 100.0 % | 3 |
 | component::AvatarGroup | component | 5 | 5 | 0 | 0 | 0 | 0 | 100.0 % | 4 |
 | component::Badge | component | 6 | 6 | 0 | 0 | 0 | 0 | 100.0 % | 5 |
-| component::BarChart | component | 32 | 21 | 11 | 0 | 0 | 0 | 100.0 % | 29 |
+| component::BarChart | component | 33 | 22 | 11 | 0 | 0 | 0 | 100.0 % | 29 |
 | component::Breadcrumb | component | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 2 |
 | component::BreadcrumbItem | component | 3 | 2 | 1 | 0 | 0 | 0 | 100.0 % | 2 |
 | component::Bubble | component | 5 | 5 | 0 | 0 | 0 | 0 | 100.0 % | 3 |
@@ -305,7 +308,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::Button | component | 23 | 19 | 4 | 0 | 0 | 0 | 100.0 % | 16 |
 | component::ButtonGroup | component | 8 | 7 | 1 | 0 | 0 | 0 | 100.0 % | 5 |
 | component::Calendar | component | 3 | 2 | 1 | 0 | 0 | 0 | 100.0 % | 1 |
-| component::CandlestickChart | component | 21 | 11 | 10 | 0 | 0 | 0 | 100.0 % | 17 |
+| component::CandlestickChart | component | 22 | 12 | 10 | 0 | 0 | 0 | 100.0 % | 17 |
 | component::Caret | component | 2 | 2 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::Carousel | component | 2 | 1 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::CarouselContent | component | 2 | 1 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
@@ -333,7 +336,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::DialogFooter | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
 | component::DialogHeader | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
 | component::DialogTitle | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
-| component::Diff | component | 31 | 13 | 18 | 0 | 0 | 0 | 100.0 % | 2 |
+| component::Diff | component | 32 | 14 | 18 | 0 | 0 | 0 | 100.0 % | 2 |
 | component::Dot | component | 5 | 5 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::DropdownButton | component | 6 | 4 | 2 | 0 | 0 | 0 | 100.0 % | 3 |
 | component::Editor | component | 12 | 9 | 3 | 0 | 0 | 0 | 100.0 % | 1 |
@@ -354,12 +357,13 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::InputGroupButton | component | 12 | 11 | 1 | 0 | 0 | 0 | 100.0 % | 9 |
 | component::InputGroupText | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
 | component::InputToken | component | 2 | 1 | 1 | 0 | 0 | 0 | 100.0 % | 1 |
-| component::Kbd | component | 7 | 4 | 3 | 0 | 0 | 0 | 100.0 % | 4 |
+| component::Kbd | component | 8 | 5 | 3 | 0 | 0 | 0 | 100.0 % | 4 |
 | component::Label | component | 5 | 5 | 0 | 0 | 0 | 0 | 100.0 % | 5 |
-| component::LineChart | component | 31 | 23 | 8 | 0 | 0 | 0 | 100.0 % | 30 |
+| component::LineChart | component | 32 | 24 | 8 | 0 | 0 | 0 | 100.0 % | 30 |
 | component::Link | component | 4 | 3 | 1 | 0 | 0 | 0 | 100.0 % | 3 |
 | component::List | component | 4 | 3 | 1 | 0 | 0 | 0 | 100.0 % | 2 |
 | component::ListItem | component | 11 | 7 | 4 | 0 | 0 | 0 | 100.0 % | 6 |
+| component::LiveRegion | component | 2 | 2 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::Marker | component | 11 | 11 | 0 | 0 | 0 | 0 | 100.0 % | 6 |
 | component::MarkerContent | component | 2 | 2 | 0 | 0 | 0 | 0 | 100.0 % | 2 |
 | component::MarkerIcon | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
@@ -373,8 +377,8 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::NumberInput | component | 7 | 6 | 1 | 0 | 0 | 0 | 100.0 % | 1 |
 | component::OtpInput | component | 2 | 1 | 1 | 0 | 0 | 0 | 100.0 % | 1 |
 | component::Pagination | component | 6 | 5 | 1 | 0 | 0 | 0 | 100.0 % | 5 |
-| component::PieChart | component | 20 | 11 | 9 | 0 | 0 | 0 | 100.0 % | 20 |
-| component::Popover | component | 14 | 11 | 3 | 0 | 0 | 0 | 100.0 % | 9 |
+| component::PieChart | component | 21 | 12 | 9 | 0 | 0 | 0 | 100.0 % | 20 |
+| component::Popover | component | 15 | 12 | 3 | 0 | 0 | 0 | 100.0 % | 9 |
 | component::Progress | component | 5 | 5 | 0 | 0 | 0 | 0 | 100.0 % | 5 |
 | component::ProgressCircle | component | 5 | 5 | 0 | 0 | 0 | 0 | 100.0 % | 5 |
 | component::Questionnaire | component | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
@@ -392,16 +396,16 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::QuestionnaireSkip | component | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::QuestionnaireSubmit | component | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::QuestionnaireTitle | component | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
-| component::RadarChart | component | 21 | 14 | 7 | 0 | 0 | 0 | 100.0 % | 17 |
+| component::RadarChart | component | 22 | 15 | 7 | 0 | 0 | 0 | 100.0 % | 17 |
 | component::Radio | component | 11 | 9 | 2 | 0 | 0 | 0 | 100.0 % | 9 |
 | component::RadioGroup | component | 10 | 8 | 2 | 0 | 0 | 0 | 100.0 % | 7 |
 | component::Rating | component | 7 | 6 | 1 | 0 | 0 | 0 | 100.0 % | 5 |
-| component::SankeyChart | component | 20 | 14 | 6 | 0 | 0 | 0 | 100.0 % | 18 |
+| component::SankeyChart | component | 21 | 15 | 6 | 0 | 0 | 0 | 100.0 % | 18 |
 | component::Scrollable | component | 2 | 2 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::SearchableListItemElement | component | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 2 |
 | component::Select | component | 15 | 13 | 2 | 0 | 0 | 0 | 100.0 % | 3 |
 | component::Separator | component | 7 | 7 | 0 | 0 | 0 | 0 | 100.0 % | 7 |
-| component::Settings | component | 9 | 9 | 0 | 0 | 0 | 0 | 100.0 % | 5 |
+| component::Settings | component | 11 | 10 | 1 | 0 | 0 | 0 | 100.0 % | 5 |
 | component::Sheet | component | 8 | 7 | 1 | 0 | 0 | 0 | 100.0 % | 2 |
 | component::ShimmerText | component | 8 | 8 | 0 | 0 | 0 | 0 | 100.0 % | 6 |
 | component::Sidebar | component | 8 | 8 | 0 | 0 | 0 | 0 | 100.0 % | 8 |
@@ -417,9 +421,9 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::StatusBar | component | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 3 |
 | component::Stepper | component | 9 | 8 | 1 | 0 | 0 | 0 | 100.0 % | 6 |
 | component::StepperItem | component | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 2 |
-| component::Switch | component | 11 | 9 | 2 | 0 | 0 | 0 | 100.0 % | 10 |
+| component::Switch | component | 12 | 10 | 2 | 0 | 0 | 0 | 100.0 % | 10 |
 | component::Tab | component | 14 | 13 | 1 | 0 | 0 | 0 | 100.0 % | 12 |
-| component::TabBar | component | 17 | 15 | 2 | 0 | 0 | 0 | 100.0 % | 13 |
+| component::TabBar | component | 18 | 15 | 3 | 0 | 0 | 0 | 100.0 % | 13 |
 | component::Table | component | 4 | 4 | 0 | 0 | 0 | 0 | 100.0 % | 3 |
 | component::TableBody | component | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 2 |
 | component::TableCaption | component | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 1 |
@@ -429,7 +433,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::TableHeader | component | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 2 |
 | component::TableRow | component | 5 | 4 | 1 | 0 | 0 | 0 | 100.0 % | 3 |
 | component::Tag | component | 13 | 13 | 0 | 0 | 0 | 0 | 100.0 % | 12 |
-| component::TextView | component | 26 | 16 | 8 | 1 (third-party-type 1) | 0 | 1 | 92.3 % | 8 |
+| component::TextView | component | 26 | 16 | 9 | 1 (third-party-type 1) | 0 | 0 | 96.2 % | 8 |
 | component::Textarea | component | 15 | 9 | 6 | 0 | 0 | 0 | 100.0 % | 1 |
 | component::TimeField | component | 2 | 1 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::TitleBar | component | 4 | 2 | 2 | 0 | 0 | 0 | 100.0 % | 1 |
@@ -484,6 +488,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::TimePrecision | data | 2 | 0 | 0 | 2 (value-helper 2) | 0 | 0 | 0.0 % | 0 |
 | base::ToastMotion | data | 1 | 0 | 0 | 1 (value-helper 1) | 0 | 0 | 0.0 % | 0 |
 | base::TouchHandle | data | 2 | 0 | 0 | 2 (value-helper 2) | 0 | 0 | 0.0 % | 0 |
+| base::ValueMapping | data | 3 | 0 | 0 | 3 (value-helper 3) | 0 | 0 | 0.0 % | 0 |
 | component::AnyInputState | data | 6 | 0 | 0 | 6 (value-helper 6) | 0 | 0 | 0.0 % | 0 |
 | component::AttachmentStatus | data | 6 | 0 | 0 | 6 (value-helper 6) | 0 | 0 | 0.0 % | 0 |
 | component::ButtonVariant | data | 3 | 0 | 0 | 3 (value-helper 3) | 0 | 0 | 0.0 % | 0 |
@@ -517,7 +522,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::dock functions | function | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::form functions | function | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 3 |
 | component::grid_layout functions | function | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
-| component::input functions | function | 1 | 1 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
+| component::input functions | function | 3 | 2 | 0 | 1 (value-helper 1) | 0 | 0 | 66.7 % | 0 |
 | component::text functions | function | 2 | 2 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::tree functions | function | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 1 |
 | base::ArcData | generic | 1 | 0 | 0 | 1 (rust-only-extension 1) | 0 | 0 | 0.0 % | 0 |
@@ -544,7 +549,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::DiagnosticSet | state | 10 | 0 | 8 | 2 (third-party-type 2) | 0 | 0 | 80.0 % | 1 |
 | base::DialogHandle | state | 4 | 0 | 4 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::Discrete | state | 3 | 0 | 3 | 0 | 0 | 0 | 100.0 % | 0 |
-| base::DisplayMap | state | 30 | 0 | 25 | 5 (third-party-type 5) | 0 | 0 | 83.3 % | 0 |
+| base::DisplayMap | state | 32 | 0 | 27 | 5 (third-party-type 5) | 0 | 0 | 84.4 % | 0 |
 | base::Dock | state | 9 | 0 | 9 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::DockArea | state | 34 | 0 | 34 | 0 | 0 | 0 | 100.0 % | 6 |
 | base::DockContext | state | 7 | 0 | 7 | 0 | 0 | 0 | 100.0 % | 2 |
@@ -568,12 +573,13 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::InlineTokenContext | state | 7 | 0 | 7 | 0 | 0 | 0 | 100.0 % | 4 |
 | base::InlineTokenHoverEvent | state | 5 | 0 | 5 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::InlineTokenSpan | state | 2 | 0 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
-| base::InputBaseState | state | 172 | 0 | 166 | 6 (third-party-type 6) | 0 | 0 | 96.5 % | 21 |
+| base::InputBaseState | state | 187 | 0 | 181 | 6 (third-party-type 6) | 0 | 0 | 96.8 % | 21 |
 | base::InputContent | state | 4 | 0 | 4 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::InputEditsEvent | state | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
-| base::InputPresentation | state | 11 | 0 | 11 | 0 | 0 | 0 | 100.0 % | 0 |
+| base::InputPresentation | state | 12 | 0 | 12 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::Keyframes | state | 4 | 0 | 4 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::LeafGeometry | state | 10 | 0 | 10 | 0 | 0 | 0 | 100.0 % | 0 |
+| base::LineDecorationCollection | state | 4 | 0 | 4 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::MarkdownParseContext | state | 3 | 0 | 0 | 3 (rust-only-extension 3) | 0 | 0 | 0.0 % | 0 |
 | base::NavStackState | state | 12 | 0 | 12 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::OtpState | state | 11 | 0 | 11 | 0 | 0 | 0 | 100.0 % | 1 |
@@ -616,7 +622,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::SequenceSample | state | 5 | 0 | 5 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::SequenceStep | state | 3 | 0 | 2 | 1 (builder-getter 1) | 0 | 0 | 66.7 % | 0 |
 | base::ShapeKey | state | 4 | 0 | 2 | 2 (rust-only-extension 2) | 0 | 0 | 50.0 % | 0 |
-| base::SliderState | state | 12 | 0 | 12 | 0 | 0 | 0 | 100.0 % | 0 |
+| base::SliderState | state | 13 | 0 | 12 | 1 (deprecated 1) | 0 | 0 | 92.3 % | 0 |
 | base::Stack | state | 5 | 0 | 5 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::Stagger | state | 2 | 0 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::TabGroup | state | 12 | 0 | 12 | 0 | 0 | 0 | 100.0 % | 0 |
@@ -662,11 +668,12 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::DockToggleEvent | state | 2 | 0 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::LanguageRegistry | state | 4 | 0 | 0 | 4 (feature-off 4) | 0 | 0 | 0.0 % | 0 |
 | component::ListState | state | 17 | 0 | 17 | 0 | 0 | 0 | 100.0 % | 0 |
-| component::MessageScrollerState | state | 14 | 0 | 14 | 0 | 0 | 0 | 100.0 % | 1 |
+| component::MessageScrollerState | state | 15 | 0 | 15 | 0 | 0 | 0 | 100.0 % | 1 |
 | component::Notification | state | 21 | 0 | 19 | 2 (rust-only-extension 2) | 0 | 0 | 90.5 % | 0 |
 | component::NotificationList | state | 4 | 0 | 4 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::PanelHandle | state | 4 | 0 | 4 | 0 | 0 | 0 | 100.0 % | 1 |
 | component::SelectState | state | 8 | 0 | 8 | 0 | 0 | 0 | 100.0 % | 0 |
+| component::SettingsState | state | 4 | 0 | 4 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::SpeechSink | state | 5 | 0 | 0 | 5 (feature-off 5) | 0 | 0 | 0.0 % | 0 |
 | component::SpeechState | state | 14 | 0 | 12 | 2 (feature-off 2) | 0 | 0 | 85.7 % | 0 |
 | component::StatusColors | state | 18 | 0 | 18 | 0 | 0 | 0 | 100.0 % | 0 |
@@ -675,7 +682,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::TableState | state | 34 | 0 | 34 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::TableVisibleRange | state | 2 | 0 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::Theme | state | 27 | 0 | 26 | 1 (rust-only-extension 1) | 0 | 0 | 96.3 % | 2 |
-| component::ThemeRegistry | state | 9 | 0 | 9 | 0 | 0 | 0 | 100.0 % | 0 |
+| component::ThemeRegistry | state | 11 | 0 | 11 | 0 | 0 | 0 | 100.0 % | 0 |
 | Styled (nullary methods, as style tokens) | style | 3130 | 3130 | 0 | 0 | 0 | 0 | 100.0 % | 11 |
 | base::AxisExt | trait | 2 | 0 | 0 | 2 (value-helper 2) | 0 | 0 | 0.0 % | 0 |
 | base::CodeActionProvider | trait | 3 | 0 | 3 | 0 | 0 | 0 | 100.0 % | 0 |
@@ -691,7 +698,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::FocusableExt | trait | 2 | 1 | 0 | 1 (builder-getter 1) | 0 | 0 | 50.0 % | 1 |
 | base::HighlightStyleResolver | trait | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::HoverProvider | trait | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
-| base::InputExtras | trait | 11 | 0 | 0 | 11 (rust-only-extension 11) | 0 | 0 | 0.0 % | 0 |
+| base::InputExtras | trait | 16 | 0 | 0 | 16 (rust-only-extension 16) | 0 | 0 | 0.0 % | 0 |
 | base::InputHighlighter | trait | 6 | 0 | 6 | 0 | 0 | 0 | 100.0 % | 3 |
 | base::InputModeKind | trait | 21 | 0 | 0 | 21 (rust-only-extension 21) | 0 | 0 | 0.0 % | 0 |
 | base::InteractiveElementExt | trait | 2 | 1 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
@@ -699,6 +706,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::LanguageProvider | trait | 3 | 0 | 3 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::LengthExt | trait | 1 | 0 | 0 | 1 (value-helper 1) | 0 | 0 | 0.0 % | 0 |
 | base::Lerp | trait | 1 | 0 | 0 | 1 (value-helper 1) | 0 | 0 | 0.0 % | 0 |
+| base::LineDecorationProvider | trait | 2 | 0 | 2 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::LogicalStyledExt | trait | 15 | 15 | 0 | 0 | 0 | 0 | 100.0 % | 2 |
 | base::MarkdownPlugin | trait | 5 | 0 | 5 | 0 | 0 | 0 | 100.0 % | 5 |
 | base::OngoingScrollExt | trait | 1 | 0 | 0 | 1 (value-helper 1) | 0 | 0 | 0.0 % | 0 |
@@ -706,12 +714,14 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | base::PanelBuilder | trait | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 1 |
 | base::PanelSource | trait | 3 | 0 | 3 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::PanelView | trait | 13 | 0 | 13 | 0 | 0 | 0 | 100.0 % | 0 |
-| base::Plot | trait | 9 | 0 | 4 | 5 (rust-only-extension 5) | 0 | 0 | 44.4 % | 1 |
-| base::RootPlugin | trait | 3 | 0 | 0 | 3 (rust-only-extension 3) | 0 | 0 | 0.0 % | 0 |
+| base::Plot | trait | 10 | 0 | 5 | 5 (rust-only-extension 5) | 0 | 0 | 50.0 % | 1 |
+| base::RootPlugin | trait | 4 | 0 | 0 | 4 (rust-only-extension 4) | 0 | 0 | 0.0 % | 0 |
 | base::RopeExt | trait | 20 | 0 | 0 | 20 (third-party-type 20) | 0 | 0 | 0.0 % | 0 |
 | base::Scale | trait | 2 | 0 | 2 | 0 | 0 | 0 | 100.0 % | 1 |
 | base::ScrollbarHandle | trait | 6 | 0 | 6 | 0 | 0 | 0 | 100.0 % | 1 |
 | base::Selectable | trait | 5 | 3 | 0 | 2 (builder-getter 2) | 0 | 0 | 60.0 % | 3 |
+| base::SpacerProvider | trait | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
+| base::SpellChecker | trait | 3 | 0 | 3 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::StyledExt | trait | 21 | 20 | 1 | 0 | 0 | 0 | 100.0 % | 16 |
 | base::SyntaxContextProvider | trait | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
 | base::TabGroupRenderer | trait | 6 | 0 | 6 | 0 | 0 | 0 | 100.0 % | 1 |
@@ -735,7 +745,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::RecognitionSession | trait | 2 | 0 | 0 | 2 (feature-off 2) | 0 | 0 | 0.0 % | 0 |
 | component::ScrollableElement | trait | 6 | 3 | 3 | 0 | 0 | 0 | 100.0 % | 1 |
 | component::SearchableListDelegate | trait | 12 | 0 | 11 | 1 (deprecated 1) | 0 | 0 | 91.7 % | 9 |
-| component::SearchableListItem | trait | 7 | 0 | 6 | 0 | 0 | 1 | 85.7 % | 6 |
+| component::SearchableListItem | trait | 7 | 0 | 7 | 0 | 0 | 0 | 100.0 % | 6 |
 | component::SettingFieldElement | trait | 1 | 0 | 1 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::SidebarItem | trait | 1 | 0 | 0 | 1 (rust-only-extension 1) | 0 | 0 | 0.0 % | 0 |
 | component::Sizable | trait | 4 | 4 | 0 | 0 | 0 | 0 | 100.0 % | 3 |
@@ -746,14 +756,7 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 | component::ThemeStyled | trait | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 0 |
 | component::ToggleVariants | trait | 3 | 3 | 0 | 0 | 0 | 0 | 100.0 % | 3 |
 | component::WindowExt | trait | 16 | 14 | 0 | 2 (rust-only-extension 2) | 0 | 0 | 87.5 % | 4 |
-| **all** | | **7765** | **5199** | **1881** | **682** | **0** | **3** | **91.2 %** | **1232** |
-
-Not attempted yet, by what is missing:
-
-| missing rule | functions |
-|---|---|
-| protocol: data (a closure that returns a value) | 2 |
-| protocol: delegates (a trait the app implements: one bridge per trait) | 1 |
+| **all** | | **7855** | **5231** | **1922** | **702** | **0** | **0** | **91.1 %** | **1232** |
 <!-- coverage:end -->
 
 ## Gate Results
@@ -761,14 +764,14 @@ Not attempted yet, by what is missing:
 The block below is written by `python3 gates/status.py` from `gates/out/` after a `make gates` run. It includes the gate summary table, paired-round frame-cost ratios against the Rust reference apps, and the page-by-page gallery report.
 
 <!-- gates:begin -->
-Last run of `gates/all.sh`: 23 November 2026, 18:00 (go1.27.4-X:nodwarf5). XFAIL is a gate known to fail today (`gates/expected.txt`).
+Last run of `gates/all.sh`: 30 November 2026, 12:12 (go1.27.4-X:nodwarf5). XFAIL is a gate known to fail today (`gates/expected.txt`).
 
-Tier quick: 57 passed, 2 failed, 0 failing as expected, 0 passing unexpectedly, 0 pending a Go binding; 272 s in all. Judged: library lib/ship/libgouikit.so of 23 Nov 17:51 (sha256 67601e022a23), copied at 17:56; Go package and examples at commit df15ea2.
+Tier quick: 59 passed, 0 failed, 0 failing as expected, 0 passing unexpectedly, 0 pending a Go binding; 253 s in all. Judged: library lib/ship/libgouikit.so of 30 Nov 12:06 (sha256 e228c77d8e4a), copied at 12:08; Go package and examples at commit eb2738e with uncommitted changes.
 
 | gate | subject | result | detail |
 |---|---|---|---|
-| build | go | PASS | 21 programs in 11.7 s (go build, GOCACHE kept) |
-| misuse | go | PASS | 91 of 91 cases |
+| build | go | PASS | 21 programs in 3.8 s (go build, GOCACHE kept) |
+| misuse | go | PASS | 92 of 92 cases |
 | pixels | counter-go | PASS | 3 of 3 images byte-identical to Rust |
 | pixels | panels-go | PASS | 3 of 3 images byte-identical to Rust |
 | pixels | paint-go | PASS | 1 of 1 images byte-identical to Rust |
@@ -776,21 +779,21 @@ Tier quick: 57 passed, 2 failed, 0 failing as expected, 0 passing unexpectedly, 
 | pixels | files-go | PASS | 11 of 11 images byte-identical to Rust |
 | todo | session-go | PASS | 16 images, two starts, the saved state as the session left it |
 | reader | session-go | PASS | 15 images |
-| docs | guides-go | PASS | 14 Go blocks in 3 guides found in their programs, 12 programs build and 12 run offscreen, the last step's session (8 images), the API-GO.md index current |
-| conformance | generated | PASS | 753 pages, 753 of them in Go; current |
-| gallery-go | pixels | PASS | 884 of 884 pages byte-identical to Rust (1023 images), 0 differ, 0 pending (wait for a Go binding, gallery-go-pending.txt), 0 not bound in Go yet, 0 unstable in Rust; of the 753 generated one-function pages 753 identical; 1433 of 1433 upstream functions shown are verified |
+| docs | guides-go | PASS | 15 Go blocks in 3 guides found in their programs, 12 programs build and 12 run offscreen, the last step's session (8 images), the API-GO.md index current |
+| conformance | generated | PASS | 759 pages, 759 of them in Go; current |
+| gallery-go | pixels | PASS | 890 of 890 pages byte-identical to Rust (1029 images), 0 differ, 0 pending (wait for a Go binding, gallery-go-pending.txt), 0 not bound in Go yet, 0 unstable in Rust; of the 759 generated one-function pages 759 identical; 1439 of 1439 upstream functions shown are verified |
 | counter | click-go | PASS | 7 clicks, shown [1] frame(s) after the click, Rust [1] |
-| readme | example-go | PASS | 37 lines, all in examples/go/hello/main.go; builds and draws 30 frames |
-| fps | panels-60-64-0-go-ship-1000hz | PASS | go: 1 of 5 rounds left out as disturbed, p50 0.981 (limit 1.044), p95 0.995 (limit 1.044), missed 0 against Rust's 0, crossings per frame 0 |
-| fps | panels-60-64-2-go-ship-1000hz | PASS | go: p50 1.019 (limit 1.033), p95 1.018 (limit 1.031), missed 300 against Rust's 300 |
-| fps | table-scroll-go-ship-1000hz | FAIL | go: p50 1.018 (limit 1.033), p95 1.029 (limit 1.034), missed 111 against Rust's 105; more missed frames than Rust |
+| readme | example-go | PASS | 47 lines, all in examples/go/hello/main.go; builds and draws 30 frames |
+| fps | panels-60-64-0-go-ship-1000hz | PASS | go: p50 0.995 (limit 1.061), p95 0.966 (limit 1.089), missed 0 against Rust's 0, crossings per frame 0 |
+| fps | panels-60-64-2-go-ship-1000hz | PASS | go: p50 1.019 (limit 1.033), p95 1.017 (limit 1.033), missed 300 against Rust's 300 |
+| fps | table-scroll-go-ship-1000hz | PASS | go: p50 1.014 (limit 1.039), p95 1.017 (limit 1.053), missed 300 against Rust's 300 |
 | readme | go | PASS | README.md's Go block is examples/go/hello/main.go's |
 | hello | go | PASS | 30 frames offscreen, exit 0 |
 | proto | go | PASS | 51 of 51 protocol tests |
-| rebuild | go | PASS | after a one-line edit: median 254 ms of 256 254 253 (go build , no flags); cold 7279 ms |
-| proto-families | go | FAIL | 183 of 184 protocol tests |
-| gensample | go | PASS | 32659 calls in 434 node types, run 1; built in 1.96 s |
-| go-apps | build | PASS | 4 apps and 9 tutorial steps in Go in 2.2 s |
+| rebuild | go | PASS | after a one-line edit: median 162 ms of 162 163 162 (go build , no flags); cold 7563 ms |
+| proto-families | go | PASS | 196 of 196 protocol tests |
+| gensample | go | PASS | 35769 calls in 443 node types, run 1; built in 2.64 s |
+| go-apps | build | PASS | 4 apps and 9 tutorial steps in Go in 1.4 s |
 | pixels | notes-go | PASS | 25 of 25 images byte-identical to Rust |
 | go-apps | todo | PASS | 16 of 16 images byte-identical, go and rust |
 | go-apps | todo-state | PASS | the Go app's saved state is what the session leaves |
@@ -821,21 +824,21 @@ Tier quick: 57 passed, 2 failed, 0 failing as expected, 0 passing unexpectedly, 
 | go-apps | tutorial-08 | PASS | 1 of 1 images byte-identical, go and go2 |
 | go-apps | tutorial-09 | PASS | 1 of 1 images byte-identical, go and go2 |
 | go-apps | tutorial-session | PASS | 8 of 8 images byte-identical, go and rust |
-| memory | gallery-go | PASS | 31536 frames: rust 127.9 -> 128.2 MB (+360 kB, peak 128.3 MB, 3.8 s), go 152.3 -> 153.3 MB (+1076 kB, peak 153.5 MB, 4.5 s), Go over Rust +716 kB (+46 bytes a frame; limit 2048 kB) |
-| memory | panels-60-64-2-go | PASS | 2000 frames: rust 135.3 -> 135.2 MB (-130 kB, peak 135.7 MB, 4.2 s), go 153.5 -> 154.1 MB (+632 kB, peak 154.2 MB, 4.2 s), Go over Rust +762 kB (+780 bytes a frame; limit 2048 kB) |
-| memory | counter-clicks-go | PASS | 2000 frames: rust 101.2 -> 101.4 MB (+206 kB, peak 101.5 MB, 2.1 s), go 116.5 -> 116.7 MB (+202 kB, peak 116.7 MB, 2.1 s), Go over Rust -4 kB (-4 bytes a frame; limit 2048 kB) |
-| coverage | all | PASS | 5199 bound, 1881 bridged, 682 skipped, 0 failed, 3 not yet of 7765; 1232 verified |
-| coverage | ratchet | PASS | 682 components against 674 recorded: bound + bridged 6934 -> 7080, verified 1209 -> 1232, failed 0 -> 0 |
+| memory | gallery-go | PASS | 31734 frames: rust 130.2 -> 130.7 MB (+458 kB, peak 130.8 MB, 3.9 s), go 153.3 -> 154.3 MB (+986 kB, peak 154.5 MB, 4.1 s), Go over Rust +528 kB (+34 bytes a frame; limit 2048 kB) |
+| memory | panels-60-64-2-go | PASS | 2000 frames: rust 135.3 -> 135.7 MB (+428 kB, peak 135.8 MB, 4.2 s), go 156.3 -> 157.2 MB (+950 kB, peak 157.4 MB, 4.2 s), Go over Rust +522 kB (+535 bytes a frame; limit 2048 kB) |
+| memory | counter-clicks-go | PASS | 2000 frames: rust 103.0 -> 103.2 MB (+216 kB, peak 103.2 MB, 2.1 s), go 120.5 -> 120.7 MB (+214 kB, peak 120.7 MB, 2.1 s), Go over Rust -2 kB (-2 bytes a frame; limit 2048 kB) |
+| coverage | all | PASS | 5231 bound, 1922 bridged, 702 skipped, 0 failed, 0 not yet of 7855; 1232 verified |
+| coverage | ratchet | PASS | 692 components against 692 recorded: bound + bridged 7153 -> 7153, verified 1232 -> 1232, failed 0 -> 0 |
 
-Seconds per step: build-go 11.7, misuse-go 10.7, pixels-go 0.9, todo-go 4.8, reader-go 0.9, docs-go 18.6, conformance 0.2, gallery-go 8.6, counter-go 10.4, readme-go 1.1, fps-go-1000 19.6, fps-table-go 9.1, go 19.4, go-proto-families 26.1, go-gensample 2.0, go-apps 34.5, go-apps-static 72.2, memory-go 21.5, coverage 0.0.
+Seconds per step: build-go 3.8, misuse-go 5.2, pixels-go 1.0, todo-go 4.9, reader-go 1.0, docs-go 12.4, conformance 0.3, gallery-go 9.4, counter-go 10.6, readme-go 1.1, fps-go-1000 35.8, fps-table-go 12.1, go 13.5, go-proto-families 21.2, go-gensample 2.7, go-apps 31.9, go-apps-static 65.0, memory-go 21.2, coverage 0.0.
 
 Frame cost in full (ship library, 300 measured frames a round; medians over all rounds, `rust2` is the Rust reference run a second time in each round; the verdict is paired by round and leaves out rounds another job disturbed, so it can differ from these columns):
 
 | scene | output | rounds | Rust CPU p50 | rust2 / Rust | Go / Rust (p50, p95) | frames per second shown (Rust, Go) | verdict |
 |---|---|---|---|---|---|---|---|
-| panels-60-64-0-go | 1000 Hz | 5 | 494.8 µs | 1.001 | 0.994, 1.003 | 1000, 1000 | PASS |
-| panels-60-64-2-go | 1000 Hz | 5 | 1383.5 µs | 0.997 | 1.019, 1.018 | 500, 500 | PASS |
-| table-scroll-go | 1000 Hz | 5 | 737.9 µs | 0.998 | 1.018, 1.017 | 1000, 1000 | PASS |
+| panels-60-64-0-go | 1000 Hz | 5 | 490.5 µs | 0.987 | 0.995, 0.966 | 1000, 1000 | PASS |
+| panels-60-64-2-go | 1000 Hz | 5 | 1405.3 µs | 1.000 | 1.022, 1.022 | 500, 500 | PASS |
+| table-scroll-go | 1000 Hz | 5 | 1054.4 µs | 1.011 | 1.012, 1.017 | 500, 500 | PASS |
 
 The Go gallery, page by page (hand-written pages, then the pages `gates/conformance.py` generates, one per bound function):
 
@@ -1040,8 +1043,10 @@ The Go gallery, page by page (hand-written pages, then the pages `gates/conforma
 | InputGroupButton | 9 | 9 | 0 | 0 |
 | InputGroupText | 2 | 2 | 0 | 0 |
 | InteractiveElement | 7 | 7 | 0 | 0 |
+| Kbd | 3 | 3 | 0 | 0 |
 | Label | 4 | 4 | 0 | 0 |
 | ListItem | 6 | 6 | 0 | 0 |
+| LiveRegion | 2 | 2 | 0 | 0 |
 | LogicalStyledExt | 2 | 2 | 0 | 0 |
 | Marker | 7 | 7 | 0 | 0 |
 | MarkerContent | 3 | 3 | 0 | 0 |
@@ -1143,7 +1148,7 @@ The Go gallery, page by page (hand-written pages, then the pages `gates/conforma
 | component::Radio | 8 | 8 | 0 | 0 |
 | component::RadioGroup | 5 | 5 | 0 | 0 |
 | component::Sidebar | 5 | 5 | 0 | 0 |
-| component::Switch | 8 | 8 | 0 | 0 |
+| component::Switch | 9 | 9 | 0 | 0 |
 | component::Tab | 13 | 13 | 0 | 0 |
 | component::Table | 2 | 2 | 0 | 0 |
 | component::TableBody | 1 | 1 | 0 | 0 |
@@ -1158,5 +1163,5 @@ The Go gallery, page by page (hand-written pages, then the pages `gates/conforma
 | component::Toolbar | 3 | 3 | 0 | 0 |
 | component::ToolbarGroup | 3 | 3 | 0 | 0 |
 | 0 other types and trait tables | 0 | 0 | 0 | 0 |
-| **all** | **753** | **753** | **0** | **0** |
+| **all** | **759** | **759** | **0** | **0** |
 <!-- gates:end -->

@@ -46,14 +46,15 @@ pub fn apply_component_avatar(dx: &mut Dx, mut el: gpui_kit::component::avatar::
         match op {
             256 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::avatar::Avatar>::name(el, a0) }; }
             257 => { el = { let Some((a0,)) = (|| Some((in_4(r, dx)?,)))() else { continue }; <gpui_kit::component::avatar::Avatar>::src(el, a0) }; }
-            258 => { el = { let a0 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())); <gpui_kit::component::avatar::Avatar>::placeholder(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            258 => { el = { let a0 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())); <gpui_kit::component::avatar::Avatar>::placeholder(el, a0) }; }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Avatar", op),
         }
     }
@@ -81,13 +82,14 @@ pub fn apply_component_avatar_group(dx: &mut Dx, mut el: gpui_kit::component::av
             257 => { el = { let Some((a0,)) = (|| Some(({ let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(build_component_avatar(dx, r.u32())?); } v },)))() else { continue }; <gpui_kit::component::avatar::AvatarGroup>::children(el, a0) }; }
             258 => { el = { <gpui_kit::component::avatar::AvatarGroup>::ellipsis(el) }; }
             259 => { el = { let a0 = r.u64() as usize; <gpui_kit::component::avatar::AvatarGroup>::limit(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("AvatarGroup", op),
         }
     }

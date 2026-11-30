@@ -20,10 +20,10 @@ pub fn motion_wrap__component_scroll(dx: &mut Dx, n: u32, w: crate::motion::Wrap
         _ => return None,
     })
 }
-pub static FAM_103: Fam = Fam { name: "component/scroll", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_scroll), node: Some(node__component_scroll), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_104: Fam = Fam { name: "component/scroll", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_scroll), node: Some(node__component_scroll), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/scroll component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_scroll() { fam_register(103, &FAM_103); }
+pub extern "C" fn gk_use_component_scroll() { fam_register(104, &FAM_104); }
 pub fn build_component_scrollable_div(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::scroll::Scrollable<gpui_kit::Div>> {
     let (ty, args, first) = dx.node(n);
     make_component_scrollable_div(dx, ty, args, first)
@@ -46,8 +46,8 @@ pub fn apply_component_scrollable_div(dx: &mut Dx, mut el: gpui_kit::component::
         match op {
             256 => { el = { let a0 = element_id(r); <gpui_kit::component::scroll::Scrollable<gpui_kit::Div>>::id(el, a0) }; }
             257 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::scroll::Scrollable<gpui_kit::Div>>::scroll_bounce(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18432..=18559 => { el = tr_theme_styled_55(el, op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18432..=18559 => { el = tr_theme_styled_58(el, op, r, dx); }
             17152..=17279 => { el = tr_element_ext_6(el, op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
@@ -57,6 +57,7 @@ pub fn apply_component_scrollable_div(dx: &mut Dx, mut el: gpui_kit::component::
             2 => { if let Some(v) = dx.child_view(r.u64()) { el = gpui_kit::ParentElement::child(el, v); } }
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("ScrollableDiv", op),
         }
     }

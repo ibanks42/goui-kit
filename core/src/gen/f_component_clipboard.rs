@@ -42,7 +42,7 @@ pub fn apply_component_clipboard(dx: &mut Dx, mut el: gpui_kit::component::clipb
             260 => { el = { let a0 = { let h = dx.handler(r); let k = dx.pin(); move |a0: gpui_kit::SharedString, window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire::<_, ()>(h, 6, &a0, window, cx) } }; <gpui_kit::component::clipboard::Clipboard>::on_copied(el, a0) }; }
             261 => { el = { let a0 = { let h = dx.handler(r); let k = dx.pin(); move |window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire::<_, gpui_kit::SharedString>(h, 104, &(), window, cx) } }; <gpui_kit::component::clipboard::Clipboard>::value_fn(el, a0) }; }
             262 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::clipboard::Clipboard>::label(el, a0) }; }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             _ => bad_op("Clipboard", op),
         }
     }

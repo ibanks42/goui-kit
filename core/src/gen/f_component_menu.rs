@@ -25,6 +25,12 @@ pub fn node__component_menu(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Opti
     };
     Some(el.unwrap_or_else(|| gpui_kit::div().into_any_element()))
 }
+pub fn value_action__component_menu(dx: &mut Dx, n: u32) -> Option<Box<dyn gpui_kit::Action>> {
+    match dx.node(n).0 {
+        903 => Some(Box::new(build_component_show_context_menu(dx, n)?)),
+        _ => None,
+    }
+}
 pub fn motion_wrap__component_menu(dx: &mut Dx, n: u32, w: crate::motion::Wrap) -> Option<gpui_kit::AnyElement> {
     let (ty, args, first) = dx.node(n);
     Some(match ty {
@@ -32,10 +38,10 @@ pub fn motion_wrap__component_menu(dx: &mut Dx, n: u32, w: crate::motion::Wrap) 
         _ => return None,
     })
 }
-pub static FAM_91: Fam = Fam { name: "component/menu", call: Some(call__component_menu), motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_menu), node: Some(node__component_menu), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_92: Fam = Fam { name: "component/menu", call: Some(call__component_menu), motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_menu), node: Some(node__component_menu), paint_part: None, traitval_any_setting_field: None, value_action: Some(value_action__component_menu), };
 /// Register the component/menu component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_menu() { fam_register(91, &FAM_91); }
+pub extern "C" fn gk_use_component_menu() { fam_register(92, &FAM_92); }
 pub fn build_component_context_menu_div(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::menu::ContextMenu<gpui_kit::Div>> {
     let (ty, args, first) = dx.node(n);
     make_component_context_menu_div(dx, ty, args, first)
@@ -59,6 +65,7 @@ pub fn apply_component_context_menu_div(dx: &mut Dx, mut el: gpui_kit::component
             1 => { let c = dx.child(r.u32()); el = gpui_kit::ParentElement::child(el, c); }
             2 => { if let Some(v) = dx.child_view(r.u64()) { el = gpui_kit::ParentElement::child(el, v); } }
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("ContextMenuDiv", op),
         }
     }
@@ -103,11 +110,12 @@ pub fn apply_component_popup_menu(dx: &mut Dx, mut el: gpui_kit::component::menu
             274 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::menu::PopupMenu>::scrollable(el, a0) }; }
             275 => { el = { <gpui_kit::component::menu::PopupMenu>::separator(el) }; }
             276 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); let a3 = { let f = dx.frag(r.u32()); move |v: gpui_kit::component::menu::PopupMenu, window: &mut gpui_kit::Window, cx: &mut gpui_kit::Context<gpui_kit::component::menu::PopupMenu>| f.with(window, cx, |dx, n| apply_component_popup_menu(dx, v, dx.node(n).2)) }; crate::overlay::submenu(el, a0, &mut *dx.window, &mut *dx.cx, a3) }; }
-            277 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); let a1 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())); let a2 = r.str().to_string(); <gpui_kit::component::menu::PopupMenu>::link_with_icon(el, a0, a1, a2) }; }
-            278 => { el = { let Some((a0, a1, a2)) = (|| Some((<gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())), genapi::action(r).ok()?, { let f = dx.frag(r.u32()); move |window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| f.with(window, cx, |dx, n| dx.child(n)) })))() else { continue }; <gpui_kit::component::menu::PopupMenu>::menu_element_with_icon(el, a0, a1, a2) }; }
-            279 => { el = { let Some((a0, a1, a2)) = (|| Some((gpui_kit::SharedString::new(r.str()), <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())), genapi::action(r).ok()?)))() else { continue }; <gpui_kit::component::menu::PopupMenu>::menu_with_icon(el, a0, a1, a2) }; }
-            280 => { el = { let Some((a0, a1, a2, a3)) = (|| Some((gpui_kit::SharedString::new(r.str()), <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())), genapi::action(r).ok()?, r.u8() != 0)))() else { continue }; <gpui_kit::component::menu::PopupMenu>::menu_with_icon_and_disabled(el, a0, a1, a2, a3) }; }
+            277 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); let a1 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())); let a2 = r.str().to_string(); <gpui_kit::component::menu::PopupMenu>::link_with_icon(el, a0, a1, a2) }; }
+            278 => { el = { let Some((a0, a1, a2)) = (|| Some((<gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())), genapi::action(r).ok()?, { let f = dx.frag(r.u32()); move |window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| f.with(window, cx, |dx, n| dx.child(n)) })))() else { continue }; <gpui_kit::component::menu::PopupMenu>::menu_element_with_icon(el, a0, a1, a2) }; }
+            279 => { el = { let Some((a0, a1, a2)) = (|| Some((gpui_kit::SharedString::new(r.str()), <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())), genapi::action(r).ok()?)))() else { continue }; <gpui_kit::component::menu::PopupMenu>::menu_with_icon(el, a0, a1, a2) }; }
+            280 => { el = { let Some((a0, a1, a2, a3)) = (|| Some((gpui_kit::SharedString::new(r.str()), <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())), genapi::action(r).ok()?, r.u8() != 0)))() else { continue }; <gpui_kit::component::menu::PopupMenu>::menu_with_icon_and_disabled(el, a0, a1, a2, a3) }; }
             281 => { el = { let Some((a0, a1, a4)) = (|| Some((if r.u8() != 0 { Some(build_component_icon(dx, r.u32())?) } else { None }, gpui_kit::SharedString::new(r.str()), { let f = dx.frag(r.u32()); move |v: gpui_kit::component::menu::PopupMenu, window: &mut gpui_kit::Window, cx: &mut gpui_kit::Context<gpui_kit::component::menu::PopupMenu>| f.with(window, cx, |dx, n| apply_component_popup_menu(dx, v, dx.node(n).2)) })))() else { continue }; crate::views_menu::submenu_with_icon(el, a0, a1, &mut *dx.window, &mut *dx.cx, a4) }; }
+            282 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::menu::PopupMenu>::accessibility_label(el, a0) }; }
             _ => bad_op("PopupMenu", op),
         }
     }
@@ -138,9 +146,34 @@ pub fn apply_component_popup_menu_item(dx: &mut Dx, mut el: gpui_kit::component:
             256 => { el = { let Some((a0,)) = (|| Some((genapi::action(r).ok()?,)))() else { continue }; <gpui_kit::component::menu::PopupMenuItem>::action(el, a0) }; }
             257 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::menu::PopupMenuItem>::checked(el, a0) }; }
             258 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::menu::PopupMenuItem>::disabled(el, a0) }; }
-            259 => { el = { let a0 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())); <gpui_kit::component::menu::PopupMenuItem>::icon(el, a0) }; }
+            259 => { el = { let a0 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())); <gpui_kit::component::menu::PopupMenuItem>::icon(el, a0) }; }
             260 => { el = { let a0 = { let h = dx.handler(r); let k = dx.pin(); move |a0: &gpui_kit::ClickEvent, window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| { let _ = &k; genapi::fire::<_, ()>(h, 1, a0, window, cx) } }; <gpui_kit::component::menu::PopupMenuItem>::on_click(el, a0) }; }
+            261 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::menu::PopupMenuItem>::accessibility_label(el, a0) }; }
+            262 => { el = { <gpui_kit::component::menu::PopupMenuItem>::danger(el) }; }
             _ => bad_op("PopupMenuItem", op),
+        }
+    }
+    el
+}
+pub fn build_component_show_context_menu(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::menu::ShowContextMenu> {
+    let (ty, args, first) = dx.node(n);
+    make_component_show_context_menu(dx, ty, args, first)
+}
+pub fn make_component_show_context_menu(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Option<gpui_kit::component::menu::ShowContextMenu> {
+    let r = &mut dx.args(args);
+    let el: gpui_kit::component::menu::ShowContextMenu = match ty {
+        903 => { <gpui_kit::component::menu::ShowContextMenu as Default>::default() }
+        _ => return bad_node("ShowContextMenu", ty),
+    };
+    Some(apply_component_show_context_menu(dx, el, first))
+}
+#[inline]
+pub fn apply_component_show_context_menu(dx: &mut Dx, mut el: gpui_kit::component::menu::ShowContextMenu, first: u32) -> gpui_kit::component::menu::ShowContextMenu {
+    let mut at = first;
+    while let Some((op, mut r)) = dx.op(&mut at) {
+        let r = &mut r;
+        match op {
+            _ => bad_op("ShowContextMenu", op),
         }
     }
     el

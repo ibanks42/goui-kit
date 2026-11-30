@@ -965,3 +965,76 @@ func (e GroupBoxEl) WithVariant(variant GroupBoxVariant) GroupBoxEl {
 	tGroupBoxVariantsWithVariant(rt.N(e.Core), variant)
 	return e
 }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e GroupBoxEl) ButtonTextSize(size gk.Size) GroupBoxEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e GroupBoxEl) InputH(size gk.Size) GroupBoxEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e GroupBoxEl) InputPl(size gk.Size) GroupBoxEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e GroupBoxEl) InputPr(size gk.Size) GroupBoxEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e GroupBoxEl) InputPx(size gk.Size) GroupBoxEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e GroupBoxEl) InputPy(size gk.Size) GroupBoxEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e GroupBoxEl) InputSize(size gk.Size) GroupBoxEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e GroupBoxEl) InputTextSize(size gk.Size) GroupBoxEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e GroupBoxEl) ListPx(size gk.Size) GroupBoxEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e GroupBoxEl) ListPy(size gk.Size) GroupBoxEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e GroupBoxEl) ListSize(size gk.Size) GroupBoxEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e GroupBoxEl) SizeWith(size gk.Size) GroupBoxEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e GroupBoxEl) TableCellSize(size gk.Size) GroupBoxEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

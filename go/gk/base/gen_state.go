@@ -168,6 +168,9 @@ func (s CalendarState) OffsetYearMonth(cx *gk.Cx, offset int) gk.TupleInt32Uint3
 	return gk.TupleInt32Uint32{V0: int32(r.U32()), V1: uint32(r.U32())}
 }
 
+// Today's date on the system clock, read on each call so that a state kept open across midnight
+// marks the new day.
+//
 // Today calls <gpui_kit::base::CalendarState>::today.
 func (s CalendarState) Today(cx *gk.Cx) gk.CivilDate {
 	rt.UseBaseCalendar()
@@ -2465,6 +2468,19 @@ func (b SliderStateBuilder) DefaultValue(value SliderValueInto) SliderStateBuild
 	return b
 }
 
+// Set how the slider maps its position to a value, default: `Linear`.
+//
+// A logarithmic mapping asserts that `min` is greater than zero and below `max`.
+//
+// A frequency slider over 20 Hz to 20 kHz, even across three decades:
+//
+// Mapping calls <gpui_kit::base::slider::SliderState>::mapping.
+func (b SliderStateBuilder) Mapping(mapping ValueMappingInto) SliderStateBuilder {
+	o := b.sb.Op(6)
+	putValueMappingInto(o, mapping)
+	return b
+}
+
 // Set the maximum value of the slider, default: 100.0
 //
 // Max calls <gpui_kit::base::slider::SliderState>::max.
@@ -2480,15 +2496,6 @@ func (b SliderStateBuilder) Max(max_ float32) SliderStateBuilder {
 func (b SliderStateBuilder) Min(min_ float32) SliderStateBuilder {
 	o := b.sb.Op(2)
 	o.F32(min_)
-	return b
-}
-
-// Set the scale of the slider, default: `Linear`.
-//
-// Scale calls <gpui_kit::base::slider::SliderState>::scale.
-func (b SliderStateBuilder) Scale(scale SliderScale) SliderStateBuilder {
-	o := b.sb.Op(3)
-	o.U16(uint16(scale))
 	return b
 }
 

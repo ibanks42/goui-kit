@@ -39,7 +39,7 @@ pub fn call__component_window_ext(op: u16, r: &mut R, c: &mut genapi::Call) -> O
         _ => return None,
     })
 }
-pub static FAM_127: Fam = Fam { name: "component/window_ext", call: Some(call__component_window_ext), motion_scope: None, motion_trap: None, motion_wrap: None, node: None, paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_128: Fam = Fam { name: "component/window_ext", call: Some(call__component_window_ext), motion_scope: None, motion_trap: None, motion_wrap: None, node: None, paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/window_ext component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_window_ext() { fam_register(127, &FAM_127); }
+pub extern "C" fn gk_use_component_window_ext() { fam_register(128, &FAM_128); }

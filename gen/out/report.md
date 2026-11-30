@@ -2,9 +2,9 @@
 
 Written by `gen/gkgen.py gen`. Counts are functions.
 
-- 7765 functions in 682 rows: 5199 bound, 1881 bridged, 682 skipped, 0 failed, 3 not attempted yet.
-- 489 node types (263 elements), 22 builder traits, 122 enums, 60 enums with data, 103 records, 27 Into sets, 68 handler shapes, 3146 style tokens, 244 palette colors, 140 theme colors.
-- Names that collided: 5.
+- 7855 functions in 692 rows: 5231 bound, 1922 bridged, 702 skipped, 0 failed, 0 not attempted yet.
+- 498 node types (264 elements), 22 builder traits, 123 enums, 62 enums with data, 105 records, 28 Into sets, 68 handler shapes, 3146 style tokens, 244 palette colors, 140 theme colors.
+- Names that collided: 4.
 
 ## Compiler rounds
 
@@ -18,19 +18,17 @@ Written by `gen/gkgen.py gen`. Counts are functions.
 
 | reason | functions |
 |---|---|
-| protocol: data (a closure that returns a value) | 2 |
-| protocol: delegates (a trait the app implements: one bridge per trait) | 1 |
 
 ## Skipped, by reason
 
 | reason | functions |
 |---|---|
-| value-helper | 230 |
-| builder-getter | 190 |
-| rust-only-extension | 177 |
+| value-helper | 234 |
+| builder-getter | 199 |
+| rust-only-extension | 183 |
 | third-party-type | 45 |
 | feature-off | 26 |
-| deprecated | 10 |
+| deprecated | 11 |
 | builder-mutator | 3 |
 | test-only | 1 |
 

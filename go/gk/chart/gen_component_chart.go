@@ -19,6 +19,20 @@ func AreaChart(data Data) AreaChartEl {
 	return AreaChartEl{El: rt.MkEl(n)}
 }
 
+// Name this chart for assistive technology, such as screen readers.
+//
+// A chart paints its data directly, so without a label it has no accessibility node and a screen
+// reader passes over it. With one, it is an image named by `label`: say what it shows, such as
+// `"CPU usage, last 60 seconds"`. Leave it unset for a chart that only decorates, or one whose
+// value is already in text next to it.
+//
+// AccessibilityLabel calls <gpui_kit::component::chart::AreaChart<crate::data::Datum, gpui_kit::SharedString, f64>>::accessibility_label.
+func (e AreaChartEl) AccessibilityLabel(label string) AreaChartEl {
+	o := rt.Op(rt.N(e.Core), 286)
+	o.Str(label)
+	return e
+}
+
 // Draw the data in the first time this chart is painted. On by default.
 //
 // The theme sets how long it takes, and the system's reduced-motion setting skips it. Turn it off
@@ -342,6 +356,20 @@ func BarChart(data Data) BarChartEl {
 	o := rt.NodeArgs(n)
 	putData(o, data)
 	return BarChartEl{El: rt.MkEl(n)}
+}
+
+// Name this chart for assistive technology, such as screen readers.
+//
+// A chart paints its data directly, so without a label it has no accessibility node and a screen
+// reader passes over it. With one, it is an image named by `label`: say what it shows, such as
+// `"CPU usage, last 60 seconds"`. Leave it unset for a chart that only decorates, or one whose
+// value is already in text next to it.
+//
+// AccessibilityLabel calls <gpui_kit::component::chart::BarChart<crate::data::Datum, gpui_kit::SharedString, f64>>::accessibility_label.
+func (e BarChartEl) AccessibilityLabel(label string) BarChartEl {
+	o := rt.Op(rt.N(e.Core), 287)
+	o.Str(label)
+	return e
 }
 
 // Set the bar alignment.
@@ -735,6 +763,20 @@ func CandlestickChart(data Data) CandlestickChartEl {
 	return CandlestickChartEl{El: rt.MkEl(n)}
 }
 
+// Name this chart for assistive technology, such as screen readers.
+//
+// A chart paints its data directly, so without a label it has no accessibility node and a screen
+// reader passes over it. With one, it is an image named by `label`: say what it shows, such as
+// `"CPU usage, last 60 seconds"`. Leave it unset for a chart that only decorates, or one whose
+// value is already in text next to it.
+//
+// AccessibilityLabel calls <gpui_kit::component::chart::CandlestickChart<crate::data::Datum, gpui_kit::SharedString, f64>>::accessibility_label.
+func (e CandlestickChartEl) AccessibilityLabel(label string) CandlestickChartEl {
+	o := rt.Op(rt.N(e.Core), 276)
+	o.Str(label)
+	return e
+}
+
 // Draw the data in the first time this chart is painted. On by default.
 //
 // The theme sets how long it takes, and the system's reduced-motion setting skips it. Turn it off
@@ -943,6 +985,20 @@ func LineChart(data Data) LineChartEl {
 	o := rt.NodeArgs(n)
 	putData(o, data)
 	return LineChartEl{El: rt.MkEl(n)}
+}
+
+// Name this chart for assistive technology, such as screen readers.
+//
+// A chart paints its data directly, so without a label it has no accessibility node and a screen
+// reader passes over it. With one, it is an image named by `label`: say what it shows, such as
+// `"CPU usage, last 60 seconds"`. Leave it unset for a chart that only decorates, or one whose
+// value is already in text next to it.
+//
+// AccessibilityLabel calls <gpui_kit::component::chart::LineChart<crate::data::Datum, gpui_kit::SharedString, f64>>::accessibility_label.
+func (e LineChartEl) AccessibilityLabel(label string) LineChartEl {
+	o := rt.Op(rt.N(e.Core), 286)
+	o.Str(label)
+	return e
 }
 
 // Draw the data in the first time this chart is painted. On by default.
@@ -1266,6 +1322,20 @@ func PieChart(data Data) PieChartEl {
 	return PieChartEl{El: rt.MkEl(n)}
 }
 
+// Name this chart for assistive technology, such as screen readers.
+//
+// A chart paints its data directly, so without a label it has no accessibility node and a screen
+// reader passes over it. With one, it is an image named by `label`: say what it shows, such as
+// `"CPU usage, last 60 seconds"`. Leave it unset for a chart that only decorates, or one whose
+// value is already in text next to it.
+//
+// AccessibilityLabel calls <gpui_kit::component::chart::PieChart<crate::data::Datum>>::accessibility_label.
+func (e PieChartEl) AccessibilityLabel(label string) PieChartEl {
+	o := rt.Op(rt.N(e.Core), 275)
+	o.Str(label)
+	return e
+}
+
 // Draw the data in the first time this chart is painted. On by default.
 //
 // The theme sets how long it takes, and the system's reduced-motion setting skips it. Turn it off
@@ -1481,6 +1551,20 @@ func RadarChart(data Data) RadarChartEl {
 	o := rt.NodeArgs(n)
 	putData(o, data)
 	return RadarChartEl{El: rt.MkEl(n)}
+}
+
+// Name this chart for assistive technology, such as screen readers.
+//
+// A chart paints its data directly, so without a label it has no accessibility node and a screen
+// reader passes over it. With one, it is an image named by `label`: say what it shows, such as
+// `"CPU usage, last 60 seconds"`. Leave it unset for a chart that only decorates, or one whose
+// value is already in text next to it.
+//
+// AccessibilityLabel calls <gpui_kit::component::chart::RadarChart<crate::data::Datum, f64>>::accessibility_label.
+func (e RadarChartEl) AccessibilityLabel(label string) RadarChartEl {
+	o := rt.Op(rt.N(e.Core), 276)
+	o.Str(label)
+	return e
 }
 
 // Draw the data in the first time this chart is painted. On by default.
@@ -1724,6 +1808,20 @@ func SankeyChart(nodes Data, links []SankeyLink) SankeyChartEl {
 		o.U32(rt.TakeValue(rt.N(x0.Core)))
 	}
 	return SankeyChartEl{El: rt.MkEl(n)}
+}
+
+// Name this chart for assistive technology, such as screen readers.
+//
+// A chart paints its data directly, so without a label it has no accessibility node and a screen
+// reader passes over it. With one, it is an image named by `label`: say what it shows, such as
+// `"CPU usage, last 60 seconds"`. Leave it unset for a chart that only decorates, or one whose
+// value is already in text next to it.
+//
+// AccessibilityLabel calls <gpui_kit::component::chart::SankeyChart<crate::data::Datum>>::accessibility_label.
+func (e SankeyChartEl) AccessibilityLabel(label string) SankeyChartEl {
+	o := rt.Op(rt.N(e.Core), 275)
+	o.Str(label)
+	return e
 }
 
 // Draw the data in the first time this chart is painted. On by default.

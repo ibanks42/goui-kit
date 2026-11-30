@@ -991,3 +991,85 @@ func (e HoverCardEl) Children(children ...gk.Element) HoverCardEl {
 	tParentElementChildren(rt.N(e.Core), children...)
 	return e
 }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e HoverCardEl) ButtonTextSize(size gk.Size) HoverCardEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e HoverCardEl) InputH(size gk.Size) HoverCardEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e HoverCardEl) InputPl(size gk.Size) HoverCardEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e HoverCardEl) InputPr(size gk.Size) HoverCardEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e HoverCardEl) InputPx(size gk.Size) HoverCardEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e HoverCardEl) InputPy(size gk.Size) HoverCardEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e HoverCardEl) InputSize(size gk.Size) HoverCardEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e HoverCardEl) InputTextSize(size gk.Size) HoverCardEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e HoverCardEl) ListPx(size gk.Size) HoverCardEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e HoverCardEl) ListPy(size gk.Size) HoverCardEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e HoverCardEl) ListSize(size gk.Size) HoverCardEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e HoverCardEl) SizeWith(size gk.Size) HoverCardEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e HoverCardEl) TableCellSize(size gk.Size) HoverCardEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

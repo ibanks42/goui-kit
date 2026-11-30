@@ -22,6 +22,19 @@ func Kbd(stroke gk.Keystroke, st ...gk.Style) KbdEl {
 	return KbdEl{ElAnimatableElement: rt.MkElAnimatableElement(n)}
 }
 
+// Create a new Kbd element that shows `label` as it is, for a hint that is not one keystroke:
+// `Esc`, `⌘1–9`, `↑↓`, `Enter / Tab`.
+//
+// KbdLabel calls <gpui_kit::component::kbd::Kbd>::label.
+func KbdLabel(label string, st ...gk.Style) KbdEl {
+	rt.UseComponentKbd()
+	n := rt.NewNode(901)
+	o := rt.NodeArgs(n)
+	o.Str(label)
+	rt.Tokens(n, st)
+	return KbdEl{ElAnimatableElement: rt.MkElAnimatableElement(n)}
+}
+
 // Set the appearance of the keybinding, default is `true`.
 //
 // Appearance calls <gpui_kit::component::kbd::Kbd>::appearance.
@@ -744,3 +757,55 @@ func (e KbdEl) Top(length gk.Length) KbdEl { tStyledTop(rt.N(e.Core), length); r
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e KbdEl) W(length gk.Length) KbdEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e KbdEl) ButtonTextSize(size gk.Size) KbdEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e KbdEl) InputH(size gk.Size) KbdEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e KbdEl) InputPl(size gk.Size) KbdEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e KbdEl) InputPr(size gk.Size) KbdEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e KbdEl) InputPx(size gk.Size) KbdEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e KbdEl) InputPy(size gk.Size) KbdEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e KbdEl) InputSize(size gk.Size) KbdEl { tStyleSizedInputSize(rt.N(e.Core), size); return e }
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e KbdEl) InputTextSize(size gk.Size) KbdEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e KbdEl) ListPx(size gk.Size) KbdEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e KbdEl) ListPy(size gk.Size) KbdEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e KbdEl) ListSize(size gk.Size) KbdEl { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e KbdEl) SizeWith(size gk.Size) KbdEl { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e KbdEl) TableCellSize(size gk.Size) KbdEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

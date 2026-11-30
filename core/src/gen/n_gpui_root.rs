@@ -33,7 +33,8 @@ pub fn apply_gpui_div(dx: &mut Dx, mut el: gpui_kit::Div, first: u32) -> gpui_ki
             1 => { let c = dx.child(r.u32()); el = gpui_kit::ParentElement::child(el, c); }
             2 => { if let Some(v) = dx.child_view(r.u64()) { el = gpui_kit::ParentElement::child(el, v); } }
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
-            19072..=19199 => { el = tr_scrollable_element_66(el, op, r, dx); }
+            19072..=19199 => { el = tr_scrollable_element_69(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Div", op),
         }
     }
@@ -62,6 +63,7 @@ pub fn apply_gpui_img(dx: &mut Dx, mut el: gpui_kit::Img, first: u32) -> gpui_ki
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Img", op),
         }
     }
@@ -93,6 +95,7 @@ pub fn apply_gpui_stateful_div(dx: &mut Dx, mut el: gpui_kit::Stateful<gpui_kit:
             1 => { let c = dx.child(r.u32()); el = gpui_kit::ParentElement::child(el, c); }
             2 => { if let Some(v) = dx.child_view(r.u64()) { el = gpui_kit::ParentElement::child(el, v); } }
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("StatefulDiv", op),
         }
     }
@@ -118,6 +121,7 @@ pub fn apply_gpui_style_refinement(dx: &mut Dx, mut el: gpui_kit::StyleRefinemen
         match op {
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("StyleRefinement", op),
         }
     }
@@ -149,6 +153,7 @@ pub fn apply_gpui_svg(dx: &mut Dx, mut el: gpui_kit::Svg, first: u32) -> gpui_ki
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Svg", op),
         }
     }

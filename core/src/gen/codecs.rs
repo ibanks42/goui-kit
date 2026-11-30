@@ -554,6 +554,7 @@ pub fn en_61(v: u16) -> gpui_kit::base::Side {
         _ => gpui_kit::base::Side::Left,
     }
 }
+impl genapi::Wire for gpui_kit::base::Side { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::base::Side::Left => 0, gpui_kit::base::Side::Right => 1, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
 pub fn en_62(v: u16) -> gpui_kit::base::StepAction {
     match v {
         1 => gpui_kit::base::StepAction::Increment,
@@ -618,13 +619,22 @@ pub fn en_71(v: u16) -> gpui_kit::base::input::DiagnosticSeverity {
     }
 }
 impl genapi::Wire for gpui_kit::base::input::DiagnosticSeverity { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::base::input::DiagnosticSeverity::Hint => 0, gpui_kit::base::input::DiagnosticSeverity::Error => 1, gpui_kit::base::input::DiagnosticSeverity::Warning => 2, gpui_kit::base::input::DiagnosticSeverity::Info => 3, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_72(v: u16) -> gpui_kit::base::input::InputOverlayKind {
+pub fn en_72(v: u16) -> gpui_kit::base::input::GutterColumn {
+    match v {
+        1 => gpui_kit::base::input::GutterColumn::LineNumbers,
+        2 => gpui_kit::base::input::GutterColumn::Icons,
+        3 => gpui_kit::base::input::GutterColumn::Decorations,
+        _ => gpui_kit::base::input::GutterColumn::FoldIcons,
+    }
+}
+impl genapi::Wire for gpui_kit::base::input::GutterColumn { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::base::input::GutterColumn::FoldIcons => 0, gpui_kit::base::input::GutterColumn::LineNumbers => 1, gpui_kit::base::input::GutterColumn::Icons => 2, gpui_kit::base::input::GutterColumn::Decorations => 3, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
+pub fn en_73(v: u16) -> gpui_kit::base::input::InputOverlayKind {
     match v {
         1 => gpui_kit::base::input::InputOverlayKind::CodeAction,
         _ => gpui_kit::base::input::InputOverlayKind::Completion,
     }
 }
-pub fn en_73(v: u16) -> gpui_kit::base::input::OverviewRulerLane {
+pub fn en_74(v: u16) -> gpui_kit::base::input::OverviewRulerLane {
     match v {
         1 => gpui_kit::base::input::OverviewRulerLane::Center,
         2 => gpui_kit::base::input::OverviewRulerLane::Right,
@@ -632,45 +642,45 @@ pub fn en_73(v: u16) -> gpui_kit::base::input::OverviewRulerLane {
         _ => gpui_kit::base::input::OverviewRulerLane::Left,
     }
 }
-pub fn en_74(v: u16) -> gpui_kit::base::input::RangeDecorationStyle {
+pub fn en_75(v: u16) -> gpui_kit::base::input::RangeDecorationStyle {
     match v {
         1 => gpui_kit::base::input::RangeDecorationStyle::Frame,
         _ => gpui_kit::base::input::RangeDecorationStyle::Fill,
     }
 }
-pub fn en_75(v: u16) -> gpui_kit::base::input::SyntaxContext {
+pub fn en_76(v: u16) -> gpui_kit::base::input::SyntaxContext {
     match v {
         1 => gpui_kit::base::input::SyntaxContext::String,
         2 => gpui_kit::base::input::SyntaxContext::Comment,
         _ => gpui_kit::base::input::SyntaxContext::Code,
     }
 }
-pub fn en_76(v: u16) -> gpui_kit::base::input::WrappingIndent {
+pub fn en_77(v: u16) -> gpui_kit::base::input::WrappingIndent {
     match v {
         1 => gpui_kit::base::input::WrappingIndent::Same,
         _ => gpui_kit::base::input::WrappingIndent::None,
     }
 }
-pub fn en_77(v: u16) -> gpui_kit::base::plot::AxisLabelPlacement {
+pub fn en_78(v: u16) -> gpui_kit::base::plot::AxisLabelPlacement {
     match v {
         1 => gpui_kit::base::plot::AxisLabelPlacement::Inside,
         _ => gpui_kit::base::plot::AxisLabelPlacement::Outside,
     }
 }
-pub fn en_78(v: u16) -> gpui_kit::base::plot::AxisLabelSide {
+pub fn en_79(v: u16) -> gpui_kit::base::plot::AxisLabelSide {
     match v {
         1 => gpui_kit::base::plot::AxisLabelSide::Start,
         _ => gpui_kit::base::plot::AxisLabelSide::End,
     }
 }
-pub fn en_79(v: u16) -> gpui_kit::base::plot::Curve {
+pub fn en_80(v: u16) -> gpui_kit::base::plot::Curve {
     match v {
         1 => gpui_kit::base::plot::Curve::Linear,
         2 => gpui_kit::base::plot::Curve::StepAfter,
         _ => gpui_kit::base::plot::Curve::Natural,
     }
 }
-pub fn en_80(v: u16) -> gpui_kit::base::plot::shape::BarAlignment {
+pub fn en_81(v: u16) -> gpui_kit::base::plot::shape::BarAlignment {
     match v {
         1 => gpui_kit::base::plot::shape::BarAlignment::Top,
         2 => gpui_kit::base::plot::shape::BarAlignment::Left,
@@ -678,7 +688,7 @@ pub fn en_80(v: u16) -> gpui_kit::base::plot::shape::BarAlignment {
         _ => gpui_kit::base::plot::shape::BarAlignment::Bottom,
     }
 }
-pub fn en_81(v: u16) -> gpui_kit::base::plot::shape::SankeyAlign {
+pub fn en_82(v: u16) -> gpui_kit::base::plot::shape::SankeyAlign {
     match v {
         1 => gpui_kit::base::plot::shape::SankeyAlign::Right,
         2 => gpui_kit::base::plot::shape::SankeyAlign::Center,
@@ -686,34 +696,34 @@ pub fn en_81(v: u16) -> gpui_kit::base::plot::shape::SankeyAlign {
         _ => gpui_kit::base::plot::shape::SankeyAlign::Left,
     }
 }
-pub fn en_82(v: u16) -> gpui_kit::base::plot::shape::SankeyValueScale {
+pub fn en_83(v: u16) -> gpui_kit::base::plot::shape::SankeyValueScale {
     match v {
         1 => gpui_kit::base::plot::shape::SankeyValueScale::Sqrt,
         _ => gpui_kit::base::plot::shape::SankeyValueScale::Linear,
     }
 }
 impl genapi::Wire for gpui_kit::base::questionnaire::QuestionnaireItemStatus { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::base::questionnaire::QuestionnaireItemStatus::Unanswered => 0, gpui_kit::base::questionnaire::QuestionnaireItemStatus::Answered => 1, gpui_kit::base::questionnaire::QuestionnaireItemStatus::Skipped => 2, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_84(v: u16) -> gpui_kit::base::questionnaire::QuestionnaireShortcutMode {
+pub fn en_85(v: u16) -> gpui_kit::base::questionnaire::QuestionnaireShortcutMode {
     match v {
         1 => gpui_kit::base::questionnaire::QuestionnaireShortcutMode::Numbers,
         _ => gpui_kit::base::questionnaire::QuestionnaireShortcutMode::Letters,
     }
 }
 impl genapi::Wire for gpui_kit::base::questionnaire::QuestionnaireShortcutMode { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::base::questionnaire::QuestionnaireShortcutMode::Letters => 0, gpui_kit::base::questionnaire::QuestionnaireShortcutMode::Numbers => 1, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_85(v: u16) -> gpui_kit::base::slider::SliderScale {
+pub fn en_86(v: u16) -> gpui_kit::base::slider::SliderScale {
     match v {
         1 => gpui_kit::base::slider::SliderScale::Logarithmic,
         _ => gpui_kit::base::slider::SliderScale::Linear,
     }
 }
-pub fn en_86(v: u16) -> gpui_kit::base::text::editor_host::CaretAffinity {
+pub fn en_87(v: u16) -> gpui_kit::base::text::editor_host::CaretAffinity {
     match v {
         1 => gpui_kit::base::text::editor_host::CaretAffinity::Downstream,
         _ => gpui_kit::base::text::editor_host::CaretAffinity::Upstream,
     }
 }
 impl genapi::Wire for gpui_kit::base::text::editor_host::CaretAffinity { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::base::text::editor_host::CaretAffinity::Upstream => 0, gpui_kit::base::text::editor_host::CaretAffinity::Downstream => 1, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_87(v: u16) -> gpui_kit::base::text::editor_host::ColumnAlign {
+pub fn en_88(v: u16) -> gpui_kit::base::text::editor_host::ColumnAlign {
     match v {
         1 => gpui_kit::base::text::editor_host::ColumnAlign::Left,
         2 => gpui_kit::base::text::editor_host::ColumnAlign::Center,
@@ -722,7 +732,7 @@ pub fn en_87(v: u16) -> gpui_kit::base::text::editor_host::ColumnAlign {
     }
 }
 impl genapi::Wire for gpui_kit::base::text::editor_host::ColumnAlign { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::base::text::editor_host::ColumnAlign::None => 0, gpui_kit::base::text::editor_host::ColumnAlign::Left => 1, gpui_kit::base::text::editor_host::ColumnAlign::Center => 2, gpui_kit::base::text::editor_host::ColumnAlign::Right => 3, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_88(v: u16) -> gpui_kit::component::ColorName {
+pub fn en_89(v: u16) -> gpui_kit::component::ColorName {
     match v {
         1 => gpui_kit::component::ColorName::Black,
         2 => gpui_kit::component::ColorName::Neutral,
@@ -747,7 +757,7 @@ pub fn en_88(v: u16) -> gpui_kit::component::ColorName {
         _ => gpui_kit::component::ColorName::White,
     }
 }
-pub fn en_89(v: u16) -> gpui_kit::component::IconName {
+pub fn en_90(v: u16) -> gpui_kit::component::IconName {
     match v {
         1 => gpui_kit::component::IconName::ArrowDown,
         2 => gpui_kit::component::IconName::ArrowLeft,
@@ -857,14 +867,14 @@ pub fn en_89(v: u16) -> gpui_kit::component::IconName {
         _ => gpui_kit::component::IconName::ALargeSmall,
     }
 }
-pub fn en_90(v: u16) -> gpui_kit::component::ThemeMode {
+pub fn en_91(v: u16) -> gpui_kit::component::ThemeMode {
     match v {
         1 => gpui_kit::component::ThemeMode::Dark,
         _ => gpui_kit::component::ThemeMode::Light,
     }
 }
 impl genapi::Wire for gpui_kit::component::ThemeMode { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::component::ThemeMode::Light => 0, gpui_kit::component::ThemeMode::Dark => 1, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_91(v: u16) -> gpui_kit::component::alert::AlertVariant {
+pub fn en_92(v: u16) -> gpui_kit::component::alert::AlertVariant {
     match v {
         1 => gpui_kit::component::alert::AlertVariant::Info,
         2 => gpui_kit::component::alert::AlertVariant::Success,
@@ -873,7 +883,7 @@ pub fn en_91(v: u16) -> gpui_kit::component::alert::AlertVariant {
         _ => gpui_kit::component::alert::AlertVariant::Default,
     }
 }
-pub fn en_92(v: u16) -> gpui_kit::component::attachment::AttachmentStatus {
+pub fn en_93(v: u16) -> gpui_kit::component::attachment::AttachmentStatus {
     match v {
         1 => gpui_kit::component::attachment::AttachmentStatus::Uploading,
         2 => gpui_kit::component::attachment::AttachmentStatus::Processing,
@@ -882,13 +892,13 @@ pub fn en_92(v: u16) -> gpui_kit::component::attachment::AttachmentStatus {
         _ => gpui_kit::component::attachment::AttachmentStatus::Pending,
     }
 }
-pub fn en_93(v: u16) -> gpui_kit::component::bubble::BubbleReactionSide {
+pub fn en_94(v: u16) -> gpui_kit::component::bubble::BubbleReactionSide {
     match v {
         1 => gpui_kit::component::bubble::BubbleReactionSide::Bottom,
         _ => gpui_kit::component::bubble::BubbleReactionSide::Top,
     }
 }
-pub fn en_94(v: u16) -> gpui_kit::component::bubble::BubbleVariant {
+pub fn en_95(v: u16) -> gpui_kit::component::bubble::BubbleVariant {
     match v {
         1 => gpui_kit::component::bubble::BubbleVariant::Secondary,
         2 => gpui_kit::component::bubble::BubbleVariant::Muted,
@@ -899,13 +909,13 @@ pub fn en_94(v: u16) -> gpui_kit::component::bubble::BubbleVariant {
         _ => gpui_kit::component::bubble::BubbleVariant::Filled,
     }
 }
-pub fn en_95(v: u16) -> gpui_kit::component::button::ToggleVariant {
+pub fn en_96(v: u16) -> gpui_kit::component::button::ToggleVariant {
     match v {
         1 => gpui_kit::component::button::ToggleVariant::Outline,
         _ => gpui_kit::component::button::ToggleVariant::Ghost,
     }
 }
-pub fn en_96(v: u16) -> gpui_kit::component::dialog::DialogEntrance {
+pub fn en_97(v: u16) -> gpui_kit::component::dialog::DialogEntrance {
     match v {
         1 => gpui_kit::component::dialog::DialogEntrance::Fade,
         2 => gpui_kit::component::dialog::DialogEntrance::FadeSlide,
@@ -913,14 +923,14 @@ pub fn en_96(v: u16) -> gpui_kit::component::dialog::DialogEntrance {
         _ => gpui_kit::component::dialog::DialogEntrance::SlideDown,
     }
 }
-pub fn en_97(v: u16) -> gpui_kit::component::diff::DiffChangeIndicator {
+pub fn en_98(v: u16) -> gpui_kit::component::diff::DiffChangeIndicator {
     match v {
         1 => gpui_kit::component::diff::DiffChangeIndicator::Bars,
         2 => gpui_kit::component::diff::DiffChangeIndicator::None,
         _ => gpui_kit::component::diff::DiffChangeIndicator::Signs,
     }
 }
-pub fn en_98(v: u16) -> gpui_kit::component::diff::DiffConflictResolution {
+pub fn en_99(v: u16) -> gpui_kit::component::diff::DiffConflictResolution {
     match v {
         1 => gpui_kit::component::diff::DiffConflictResolution::Incoming,
         2 => gpui_kit::component::diff::DiffConflictResolution::Both,
@@ -928,7 +938,7 @@ pub fn en_98(v: u16) -> gpui_kit::component::diff::DiffConflictResolution {
     }
 }
 impl genapi::Wire for gpui_kit::component::diff::DiffConflictResolution { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::component::diff::DiffConflictResolution::Current => 0, gpui_kit::component::diff::DiffConflictResolution::Incoming => 1, gpui_kit::component::diff::DiffConflictResolution::Both => 2, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_99(v: u16) -> gpui_kit::component::diff::DiffFileStatus {
+pub fn en_100(v: u16) -> gpui_kit::component::diff::DiffFileStatus {
     match v {
         1 => gpui_kit::component::diff::DiffFileStatus::Deleted,
         2 => gpui_kit::component::diff::DiffFileStatus::Modified,
@@ -940,7 +950,7 @@ pub fn en_99(v: u16) -> gpui_kit::component::diff::DiffFileStatus {
     }
 }
 impl genapi::Wire for gpui_kit::component::diff::DiffFileStatus { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::component::diff::DiffFileStatus::Added => 0, gpui_kit::component::diff::DiffFileStatus::Deleted => 1, gpui_kit::component::diff::DiffFileStatus::Modified => 2, gpui_kit::component::diff::DiffFileStatus::Renamed => 3, gpui_kit::component::diff::DiffFileStatus::Copied => 4, gpui_kit::component::diff::DiffFileStatus::Unchanged => 5, gpui_kit::component::diff::DiffFileStatus::Conflicted => 6, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_100(v: u16) -> gpui_kit::component::diff::DiffHoverHighlight {
+pub fn en_101(v: u16) -> gpui_kit::component::diff::DiffHoverHighlight {
     match v {
         1 => gpui_kit::component::diff::DiffHoverHighlight::Line,
         2 => gpui_kit::component::diff::DiffHoverHighlight::LineNumber,
@@ -948,55 +958,55 @@ pub fn en_100(v: u16) -> gpui_kit::component::diff::DiffHoverHighlight {
         _ => gpui_kit::component::diff::DiffHoverHighlight::None,
     }
 }
-pub fn en_101(v: u16) -> gpui_kit::component::diff::DiffHunkSeparator {
+pub fn en_102(v: u16) -> gpui_kit::component::diff::DiffHunkSeparator {
     match v {
         1 => gpui_kit::component::diff::DiffHunkSeparator::LineInfo,
         2 => gpui_kit::component::diff::DiffHunkSeparator::Simple,
         _ => gpui_kit::component::diff::DiffHunkSeparator::Metadata,
     }
 }
-pub fn en_102(v: u16) -> gpui_kit::component::diff::DiffInlineUnit {
+pub fn en_103(v: u16) -> gpui_kit::component::diff::DiffInlineUnit {
     match v {
         1 => gpui_kit::component::diff::DiffInlineUnit::Character,
         _ => gpui_kit::component::diff::DiffInlineUnit::Word,
     }
 }
 impl genapi::Wire for gpui_kit::component::diff::DiffInlineUnit { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::component::diff::DiffInlineUnit::Word => 0, gpui_kit::component::diff::DiffInlineUnit::Character => 1, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_103(v: u16) -> gpui_kit::component::diff::DiffMode {
+pub fn en_104(v: u16) -> gpui_kit::component::diff::DiffMode {
     match v {
         1 => gpui_kit::component::diff::DiffMode::Unified,
         _ => gpui_kit::component::diff::DiffMode::Split,
     }
 }
 impl genapi::Wire for gpui_kit::component::diff::DiffMode { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::component::diff::DiffMode::Split => 0, gpui_kit::component::diff::DiffMode::Unified => 1, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_104(v: u16) -> gpui_kit::component::diff::DiffSide {
+pub fn en_105(v: u16) -> gpui_kit::component::diff::DiffSide {
     match v {
         1 => gpui_kit::component::diff::DiffSide::Modified,
         _ => gpui_kit::component::diff::DiffSide::Original,
     }
 }
 impl genapi::Wire for gpui_kit::component::diff::DiffSide { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::component::diff::DiffSide::Original => 0, gpui_kit::component::diff::DiffSide::Modified => 1, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_105(v: u16) -> gpui_kit::component::dock::PanelStyle {
+pub fn en_106(v: u16) -> gpui_kit::component::dock::PanelStyle {
     match v {
         1 => gpui_kit::component::dock::PanelStyle::TabBar,
         _ => gpui_kit::component::dock::PanelStyle::Auto,
     }
 }
 impl genapi::Wire for gpui_kit::component::dock::PanelStyle { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::component::dock::PanelStyle::Auto => 0, gpui_kit::component::dock::PanelStyle::TabBar => 1, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_106(v: u16) -> gpui_kit::component::empty::EmptyMediaVariant {
+pub fn en_107(v: u16) -> gpui_kit::component::empty::EmptyMediaVariant {
     match v {
         1 => gpui_kit::component::empty::EmptyMediaVariant::Icon,
         _ => gpui_kit::component::empty::EmptyMediaVariant::Default,
     }
 }
-pub fn en_107(v: u16) -> gpui_kit::component::group_box::GroupBoxVariant {
+pub fn en_108(v: u16) -> gpui_kit::component::group_box::GroupBoxVariant {
     match v {
         1 => gpui_kit::component::group_box::GroupBoxVariant::Fill,
         2 => gpui_kit::component::group_box::GroupBoxVariant::Outline,
         _ => gpui_kit::component::group_box::GroupBoxVariant::Normal,
     }
 }
-pub fn en_108(v: u16) -> gpui_kit::component::input::InputContentType {
+pub fn en_109(v: u16) -> gpui_kit::component::input::InputContentType {
     match v {
         1 => gpui_kit::component::input::InputContentType::NamePrefix,
         2 => gpui_kit::component::input::InputContentType::GivenName,
@@ -1045,7 +1055,7 @@ pub fn en_108(v: u16) -> gpui_kit::component::input::InputContentType {
         _ => gpui_kit::component::input::InputContentType::Name,
     }
 }
-pub fn en_109(v: u16) -> gpui_kit::component::input::InputGroupAddonAlignment {
+pub fn en_110(v: u16) -> gpui_kit::component::input::InputGroupAddonAlignment {
     match v {
         1 => gpui_kit::component::input::InputGroupAddonAlignment::InlineEnd,
         2 => gpui_kit::component::input::InputGroupAddonAlignment::BlockStart,
@@ -1053,33 +1063,33 @@ pub fn en_109(v: u16) -> gpui_kit::component::input::InputGroupAddonAlignment {
         _ => gpui_kit::component::input::InputGroupAddonAlignment::InlineStart,
     }
 }
-pub fn en_110(v: u16) -> gpui_kit::component::marker::MarkerAlignment {
+pub fn en_111(v: u16) -> gpui_kit::component::marker::MarkerAlignment {
     match v {
         1 => gpui_kit::component::marker::MarkerAlignment::Center,
         2 => gpui_kit::component::marker::MarkerAlignment::End,
         _ => gpui_kit::component::marker::MarkerAlignment::Start,
     }
 }
-pub fn en_111(v: u16) -> gpui_kit::component::marker::MarkerLoadingStyle {
+pub fn en_112(v: u16) -> gpui_kit::component::marker::MarkerLoadingStyle {
     match v {
         1 => gpui_kit::component::marker::MarkerLoadingStyle::Shimmer,
         _ => gpui_kit::component::marker::MarkerLoadingStyle::Spinner,
     }
 }
-pub fn en_112(v: u16) -> gpui_kit::component::marker::MarkerVariant {
+pub fn en_113(v: u16) -> gpui_kit::component::marker::MarkerVariant {
     match v {
         1 => gpui_kit::component::marker::MarkerVariant::Separator,
         2 => gpui_kit::component::marker::MarkerVariant::Border,
         _ => gpui_kit::component::marker::MarkerVariant::Plain,
     }
 }
-pub fn en_113(v: u16) -> gpui_kit::component::message::MessageAlignment {
+pub fn en_114(v: u16) -> gpui_kit::component::message::MessageAlignment {
     match v {
         1 => gpui_kit::component::message::MessageAlignment::End,
         _ => gpui_kit::component::message::MessageAlignment::Start,
     }
 }
-pub fn en_114(v: u16) -> gpui_kit::component::notification::NotificationDelivery {
+pub fn en_115(v: u16) -> gpui_kit::component::notification::NotificationDelivery {
     match v {
         1 => gpui_kit::component::notification::NotificationDelivery::System,
         2 => gpui_kit::component::notification::NotificationDelivery::InAppAndSystem,
@@ -1087,7 +1097,7 @@ pub fn en_114(v: u16) -> gpui_kit::component::notification::NotificationDelivery
     }
 }
 impl genapi::Wire for gpui_kit::component::notification::NotificationDelivery { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::component::notification::NotificationDelivery::InApp => 0, gpui_kit::component::notification::NotificationDelivery::System => 1, gpui_kit::component::notification::NotificationDelivery::InAppAndSystem => 2, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_115(v: u16) -> gpui_kit::component::notification::NotificationType {
+pub fn en_116(v: u16) -> gpui_kit::component::notification::NotificationType {
     match v {
         1 => gpui_kit::component::notification::NotificationType::Success,
         2 => gpui_kit::component::notification::NotificationType::Warning,
@@ -1095,7 +1105,7 @@ pub fn en_115(v: u16) -> gpui_kit::component::notification::NotificationType {
         _ => gpui_kit::component::notification::NotificationType::Info,
     }
 }
-pub fn en_116(v: u16) -> gpui_kit::component::sidebar::SidebarCollapsible {
+pub fn en_117(v: u16) -> gpui_kit::component::sidebar::SidebarCollapsible {
     match v {
         1 => gpui_kit::component::sidebar::SidebarCollapsible::Offcanvas,
         2 => gpui_kit::component::sidebar::SidebarCollapsible::None,
@@ -1103,7 +1113,7 @@ pub fn en_116(v: u16) -> gpui_kit::component::sidebar::SidebarCollapsible {
     }
 }
 impl genapi::Wire for gpui_kit::component::speech::SpeechStatus { fn put(&self, out: &mut Vec<u8>) { let n: u16 = match self { gpui_kit::component::speech::SpeechStatus::Idle => 0, gpui_kit::component::speech::SpeechStatus::Connecting => 1, gpui_kit::component::speech::SpeechStatus::Recording => 2, gpui_kit::component::speech::SpeechStatus::Stopping => 3, _ => 0xffff }; out.extend_from_slice(&n.to_le_bytes()); } }
-pub fn en_118(v: u16) -> gpui_kit::component::tab::TabVariant {
+pub fn en_119(v: u16) -> gpui_kit::component::tab::TabVariant {
     match v {
         1 => gpui_kit::component::tab::TabVariant::Outline,
         2 => gpui_kit::component::tab::TabVariant::Pill,
@@ -1113,13 +1123,13 @@ pub fn en_118(v: u16) -> gpui_kit::component::tab::TabVariant {
         _ => gpui_kit::component::tab::TabVariant::Tab,
     }
 }
-pub fn en_119(v: u16) -> gpui_kit::component::table::ColumnFixed {
+pub fn en_120(v: u16) -> gpui_kit::component::table::ColumnFixed {
     match v {
         1 => gpui_kit::component::table::ColumnFixed::Right,
         _ => gpui_kit::component::table::ColumnFixed::Left,
     }
 }
-pub fn en_120(v: u16) -> gpui_kit::component::table::ColumnSort {
+pub fn en_121(v: u16) -> gpui_kit::component::table::ColumnSort {
     match v {
         1 => gpui_kit::component::table::ColumnSort::Ascending,
         2 => gpui_kit::component::table::ColumnSort::Descending,
@@ -1127,7 +1137,7 @@ pub fn en_120(v: u16) -> gpui_kit::component::table::ColumnSort {
     }
 }
 #[cfg(target_os = "linux")]
-pub fn en_121(v: u16) -> gpui_kit::layer_shell::Layer {
+pub fn en_122(v: u16) -> gpui_kit::layer_shell::Layer {
     match v {
         1 => gpui_kit::layer_shell::Layer::Bottom,
         2 => gpui_kit::layer_shell::Layer::Top,
@@ -1511,6 +1521,22 @@ impl genapi::Wire for gpui_kit::base::TreeEvent {
         }
     }
 }
+pub fn de_26(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::ValueMapping> {
+    Some(match r.u16() {
+        0 => gpui_kit::base::ValueMapping::Linear,
+        1 => gpui_kit::base::ValueMapping::Logarithmic,
+        2 => gpui_kit::base::ValueMapping::Custom { to_normalized: std::rc::Rc::new({ let e = crate::shim_editor::Expr::new(r.str()); move |a0: f32| { (e.eval(&[(a0 as f64)]) as f32) } }), from_normalized: std::rc::Rc::new({ let e = crate::shim_editor::Expr::new(r.str()); move |a0: f32| { (e.eval(&[(a0 as f64)]) as f32) } }) },
+        _ => return None,
+    })
+}
+pub fn de_26_c(r: &mut R) -> Option<gpui_kit::base::ValueMapping> {
+    Some(match r.u16() {
+        0 => gpui_kit::base::ValueMapping::Linear,
+        1 => gpui_kit::base::ValueMapping::Logarithmic,
+        2 => gpui_kit::base::ValueMapping::Custom { to_normalized: std::rc::Rc::new({ let e = crate::shim_editor::Expr::new(r.str()); move |a0: f32| { (e.eval(&[(a0 as f64)]) as f32) } }), from_normalized: std::rc::Rc::new({ let e = crate::shim_editor::Expr::new(r.str()); move |a0: f32| { (e.eval(&[(a0 as f64)]) as f32) } }) },
+        _ => return None,
+    })
+}
 impl genapi::Wire for gpui_kit::base::dock::DockEvent {
     fn put(&self, out: &mut Vec<u8>) {
         match self {
@@ -1520,14 +1546,14 @@ impl genapi::Wire for gpui_kit::base::dock::DockEvent {
         }
     }
 }
-pub fn de_27(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::dock::InsertTarget> {
+pub fn de_28(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::dock::InsertTarget> {
     Some(match r.u16() {
         0 => gpui_kit::base::dock::InsertTarget::Tabs { node: crate::dock::node_id_shown(r.u64()), ix: if r.u8() != 0 { Some(r.u64() as usize) } else { None }, activate: r.u8() != 0 },
         1 => gpui_kit::base::dock::InsertTarget::Split { node: crate::dock::node_id_shown(r.u64()), placement: en_48(r.u16()), size: if r.u8() != 0 { Some(gpui_kit::px(r.f32())) } else { None } },
         _ => return None,
     })
 }
-pub fn de_27_c(r: &mut R) -> Option<gpui_kit::base::dock::InsertTarget> {
+pub fn de_28_c(r: &mut R) -> Option<gpui_kit::base::dock::InsertTarget> {
     Some(match r.u16() {
         0 => gpui_kit::base::dock::InsertTarget::Tabs { node: crate::dock::node_id(r.u64()).ok()?, ix: if r.u8() != 0 { Some(r.u64() as usize) } else { None }, activate: r.u8() != 0 },
         1 => gpui_kit::base::dock::InsertTarget::Split { node: crate::dock::node_id(r.u64()).ok()?, placement: en_48(r.u16()), size: if r.u8() != 0 { Some(gpui_kit::px(r.f32())) } else { None } },
@@ -1567,7 +1593,16 @@ impl genapi::Wire for gpui_kit::base::input::InputEvent {
         }
     }
 }
-pub fn de_31(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::MaskPattern> {
+impl genapi::Wire for gpui_kit::base::input::InputHitArea {
+    fn put(&self, out: &mut Vec<u8>) {
+        match self {
+            gpui_kit::base::input::InputHitArea::Text { offset, .. } => { out.extend_from_slice(&0u16.to_le_bytes()); genapi::Wire::put(offset, out); }
+            gpui_kit::base::input::InputHitArea::Gutter { column, .. } => { out.extend_from_slice(&1u16.to_le_bytes()); genapi::Wire::put(column, out); }
+            _ => out.extend_from_slice(&0xffffu16.to_le_bytes()),
+        }
+    }
+}
+pub fn de_33(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::MaskPattern> {
     Some(match r.u16() {
         0 => gpui_kit::base::input::MaskPattern::None,
         1 => { let pattern = r.str(); <gpui_kit::base::input::MaskPattern>::new(&*pattern) },
@@ -1575,7 +1610,7 @@ pub fn de_31(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::MaskPatter
         _ => return None,
     })
 }
-pub fn de_31_c(r: &mut R) -> Option<gpui_kit::base::input::MaskPattern> {
+pub fn de_33_c(r: &mut R) -> Option<gpui_kit::base::input::MaskPattern> {
     Some(match r.u16() {
         0 => gpui_kit::base::input::MaskPattern::None,
         1 => { let pattern = r.str().to_string(); <gpui_kit::base::input::MaskPattern>::new(&*pattern) },
@@ -1622,14 +1657,14 @@ impl genapi::Wire for gpui_kit::base::slider::SliderEvent {
         }
     }
 }
-pub fn de_36(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::slider::SliderValue> {
+pub fn de_38(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::slider::SliderValue> {
     Some(match r.u16() {
         0 => gpui_kit::base::slider::SliderValue::Single(r.f32()),
         1 => gpui_kit::base::slider::SliderValue::Range(r.f32(), r.f32()),
         _ => return None,
     })
 }
-pub fn de_36_c(r: &mut R) -> Option<gpui_kit::base::slider::SliderValue> {
+pub fn de_38_c(r: &mut R) -> Option<gpui_kit::base::slider::SliderValue> {
     Some(match r.u16() {
         0 => gpui_kit::base::slider::SliderValue::Single(r.f32()),
         1 => gpui_kit::base::slider::SliderValue::Range(r.f32(), r.f32()),
@@ -1645,26 +1680,26 @@ impl genapi::Wire for gpui_kit::base::slider::SliderValue {
         }
     }
 }
-pub fn de_37(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::text::editor_host::BlockNode> {
+pub fn de_39(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::text::editor_host::BlockNode> {
     Some(match r.u16() {
-        0 => gpui_kit::base::text::editor_host::BlockNode::Root { children: { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(de_37(r, dx)?); } v }, span: if r.u8() != 0 { Some(rc_93(r, dx)?) } else { None } },
+        0 => gpui_kit::base::text::editor_host::BlockNode::Root { children: { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(de_39(r, dx)?); } v }, span: if r.u8() != 0 { Some(rc_94(r, dx)?) } else { None } },
         1 => gpui_kit::base::text::editor_host::BlockNode::Paragraph(build_base_paragraph(dx, r.u32())?),
-        2 => gpui_kit::base::text::editor_host::BlockNode::Heading { level: r.u8(), children: build_base_paragraph(dx, r.u32())?, span: if r.u8() != 0 { Some(rc_93(r, dx)?) } else { None } },
-        3 => gpui_kit::base::text::editor_host::BlockNode::Blockquote { children: { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(de_37(r, dx)?); } v }, span: if r.u8() != 0 { Some(rc_93(r, dx)?) } else { None } },
-        4 => gpui_kit::base::text::editor_host::BlockNode::Surface { name: gpui_kit::SharedString::new(r.str()), children: { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(de_37(r, dx)?); } v }, span: if r.u8() != 0 { Some(rc_93(r, dx)?) } else { None } },
-        5 => gpui_kit::base::text::editor_host::BlockNode::List { children: { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(de_37(r, dx)?); } v }, ordered: r.u8() != 0, start: if r.u8() != 0 { Some(r.u32()) } else { None }, span: if r.u8() != 0 { Some(rc_93(r, dx)?) } else { None } },
-        6 => gpui_kit::base::text::editor_host::BlockNode::ListItem { children: { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(de_37(r, dx)?); } v }, spread: r.u8() != 0, checked: if r.u8() != 0 { Some(r.u8() != 0) } else { None }, task_marker: if r.u8() != 0 { Some(rc_93(r, dx)?) } else { None }, span: if r.u8() != 0 { Some(rc_93(r, dx)?) } else { None } },
+        2 => gpui_kit::base::text::editor_host::BlockNode::Heading { level: r.u8(), children: build_base_paragraph(dx, r.u32())?, span: if r.u8() != 0 { Some(rc_94(r, dx)?) } else { None } },
+        3 => gpui_kit::base::text::editor_host::BlockNode::Blockquote { children: { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(de_39(r, dx)?); } v }, span: if r.u8() != 0 { Some(rc_94(r, dx)?) } else { None } },
+        4 => gpui_kit::base::text::editor_host::BlockNode::Surface { name: gpui_kit::SharedString::new(r.str()), children: { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(de_39(r, dx)?); } v }, span: if r.u8() != 0 { Some(rc_94(r, dx)?) } else { None } },
+        5 => gpui_kit::base::text::editor_host::BlockNode::List { children: { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(de_39(r, dx)?); } v }, ordered: r.u8() != 0, start: if r.u8() != 0 { Some(r.u32()) } else { None }, span: if r.u8() != 0 { Some(rc_94(r, dx)?) } else { None } },
+        6 => gpui_kit::base::text::editor_host::BlockNode::ListItem { children: { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(de_39(r, dx)?); } v }, spread: r.u8() != 0, checked: if r.u8() != 0 { Some(r.u8() != 0) } else { None }, task_marker: if r.u8() != 0 { Some(rc_94(r, dx)?) } else { None }, span: if r.u8() != 0 { Some(rc_94(r, dx)?) } else { None } },
         7 => gpui_kit::base::text::editor_host::BlockNode::CodeBlock(build_base_code_block(dx, r.u32())?),
         9 => gpui_kit::base::text::editor_host::BlockNode::Table(genapi::obj_shown::<gpui_kit::base::text::editor_host::Table>(r.u64())),
-        10 => gpui_kit::base::text::editor_host::BlockNode::Break { html: r.u8() != 0, span: if r.u8() != 0 { Some(rc_93(r, dx)?) } else { None } },
-        11 => gpui_kit::base::text::editor_host::BlockNode::HorizontalRule { span: if r.u8() != 0 { Some(rc_93(r, dx)?) } else { None } },
-        12 => gpui_kit::base::text::editor_host::BlockNode::Definition { identifier: gpui_kit::SharedString::new(r.str()), url: gpui_kit::SharedString::new(r.str()), title: if r.u8() != 0 { Some(gpui_kit::SharedString::new(r.str())) } else { None }, span: if r.u8() != 0 { Some(rc_93(r, dx)?) } else { None } },
+        10 => gpui_kit::base::text::editor_host::BlockNode::Break { html: r.u8() != 0, span: if r.u8() != 0 { Some(rc_94(r, dx)?) } else { None } },
+        11 => gpui_kit::base::text::editor_host::BlockNode::HorizontalRule { span: if r.u8() != 0 { Some(rc_94(r, dx)?) } else { None } },
+        12 => gpui_kit::base::text::editor_host::BlockNode::Definition { identifier: gpui_kit::SharedString::new(r.str()), url: gpui_kit::SharedString::new(r.str()), title: if r.u8() != 0 { Some(gpui_kit::SharedString::new(r.str())) } else { None }, span: if r.u8() != 0 { Some(rc_94(r, dx)?) } else { None } },
         13 => gpui_kit::base::text::editor_host::BlockNode::Unknown,
         65534 => genapi::obj_shown::<gpui_kit::base::text::editor_host::BlockNode>(r.u64()),
         _ => return None,
     })
 }
-pub fn de_38(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::Size> {
+pub fn de_40(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::Size> {
     Some(match r.u16() {
         0 => gpui_kit::component::Size::Size(gpui_kit::px(r.f32())),
         1 => gpui_kit::component::Size::XSmall,
@@ -1674,7 +1709,7 @@ pub fn de_38(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::Size> {
         _ => return None,
     })
 }
-pub fn de_39(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::button::ButtonRounded> {
+pub fn de_41(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::button::ButtonRounded> {
     Some(match r.u16() {
         0 => gpui_kit::component::button::ButtonRounded::None,
         1 => gpui_kit::component::button::ButtonRounded::Small,
@@ -1684,7 +1719,7 @@ pub fn de_39(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::button::Butt
         _ => return None,
     })
 }
-pub fn de_40(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::button::ButtonVariant> {
+pub fn de_42(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::button::ButtonVariant> {
     Some(match r.u16() {
         0 => gpui_kit::component::button::ButtonVariant::Default,
         1 => gpui_kit::component::button::ButtonVariant::Primary,
@@ -1725,14 +1760,14 @@ impl genapi::Wire for gpui_kit::component::date_picker::DatePickerEvent {
         }
     }
 }
-pub fn de_44(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::date_picker::DateTime> {
+pub fn de_46(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::date_picker::DateTime> {
     Some(match r.u16() {
         0 => gpui_kit::component::date_picker::DateTime::Single(if r.u8() != 0 { Some(<jiff::civil::DateTime as genapi::Unwire>::get(r)) } else { None }),
         1 => gpui_kit::component::date_picker::DateTime::Range(if r.u8() != 0 { Some(<jiff::civil::DateTime as genapi::Unwire>::get(r)) } else { None }, if r.u8() != 0 { Some(<jiff::civil::DateTime as genapi::Unwire>::get(r)) } else { None }),
         _ => return None,
     })
 }
-pub fn de_44_c(r: &mut R) -> Option<gpui_kit::component::date_picker::DateTime> {
+pub fn de_46_c(r: &mut R) -> Option<gpui_kit::component::date_picker::DateTime> {
     Some(match r.u16() {
         0 => gpui_kit::component::date_picker::DateTime::Single(if r.u8() != 0 { Some(<jiff::civil::DateTime as genapi::Unwire>::get(r)) } else { None }),
         1 => gpui_kit::component::date_picker::DateTime::Range(if r.u8() != 0 { Some(<jiff::civil::DateTime as genapi::Unwire>::get(r)) } else { None }, if r.u8() != 0 { Some(<jiff::civil::DateTime as genapi::Unwire>::get(r)) } else { None }),
@@ -1748,17 +1783,17 @@ impl genapi::Wire for gpui_kit::component::date_picker::DateTime {
         }
     }
 }
-pub fn de_45(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::description_list::DescriptionItem> {
+pub fn de_47(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::description_list::DescriptionItem> {
     Some(match r.u16() {
-        0 => gpui_kit::component::description_list::DescriptionItem::Item { label: de_46(r, dx)?, value: de_46(r, dx)?, span: r.u64() as usize },
+        0 => gpui_kit::component::description_list::DescriptionItem::Item { label: de_48(r, dx)?, value: de_48(r, dx)?, span: r.u64() as usize },
         1 => gpui_kit::component::description_list::DescriptionItem::Separator,
         _ => return None,
     })
 }
-pub fn de_46(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::description_list::DescriptionText> {
+pub fn de_48(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::description_list::DescriptionText> {
     Some(match r.u16() {
         0 => gpui_kit::component::description_list::DescriptionText::String(gpui_kit::SharedString::new(r.str())),
-        1 => gpui_kit::component::description_list::DescriptionText::Text(de_59(r, dx)?),
+        1 => gpui_kit::component::description_list::DescriptionText::Text(de_61(r, dx)?),
         2 => gpui_kit::component::description_list::DescriptionText::AnyElement(dx.child(r.u32())),
         _ => return None,
     })
@@ -1776,7 +1811,7 @@ impl genapi::Wire for gpui_kit::component::diff::DiffEvent {
         }
     }
 }
-pub fn de_48(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::form::FieldBuilder> {
+pub fn de_50(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::form::FieldBuilder> {
     Some(match r.u16() {
         0 => gpui_kit::component::form::FieldBuilder::String(gpui_kit::SharedString::new(r.str())),
         1 => gpui_kit::component::form::FieldBuilder::Element(std::rc::Rc::new({ let f = dx.frag(r.u32()); move |window: &mut gpui_kit::Window, cx: &mut gpui_kit::App| f.with(window, cx, |dx, n| dx.child(n)) })),
@@ -1795,7 +1830,7 @@ impl genapi::Wire for gpui_kit::component::input::AnyInputState {
         }
     }
 }
-pub fn de_50(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::label::HighlightsMatch> {
+pub fn de_52(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::label::HighlightsMatch> {
     Some(match r.u16() {
         0 => gpui_kit::component::label::HighlightsMatch::Prefix(gpui_kit::SharedString::new(r.str())),
         1 => gpui_kit::component::label::HighlightsMatch::Full(gpui_kit::SharedString::new(r.str())),
@@ -1820,14 +1855,14 @@ impl genapi::Wire for gpui_kit::component::select::SelectEvent<crate::shim_selec
         }
     }
 }
-pub fn de_53(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::shimmer::ShimmerSpread> {
+pub fn de_55(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::shimmer::ShimmerSpread> {
     Some(match r.u16() {
         0 => gpui_kit::component::shimmer::ShimmerSpread::Relative(r.f32()),
         1 => gpui_kit::component::shimmer::ShimmerSpread::Absolute(gpui_kit::px(r.f32())),
         _ => return None,
     })
 }
-pub fn de_54(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::speech::SpeechError> {
+pub fn de_56(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::speech::SpeechError> {
     Some(match r.u16() {
         0 => gpui_kit::component::speech::SpeechError::PermissionDenied,
         1 => gpui_kit::component::speech::SpeechError::NoInputDevice,
@@ -1835,7 +1870,7 @@ pub fn de_54(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::speech::Spee
         _ => return None,
     })
 }
-pub fn de_54_c(r: &mut R) -> Option<gpui_kit::component::speech::SpeechError> {
+pub fn de_56_c(r: &mut R) -> Option<gpui_kit::component::speech::SpeechError> {
     Some(match r.u16() {
         0 => gpui_kit::component::speech::SpeechError::PermissionDenied,
         1 => gpui_kit::component::speech::SpeechError::NoInputDevice,
@@ -1884,7 +1919,7 @@ impl genapi::Wire for gpui_kit::component::table::TableEvent {
         }
     }
 }
-pub fn de_57(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::table::TableSelection> {
+pub fn de_59(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::table::TableSelection> {
     Some(match r.u16() {
         0 => gpui_kit::component::table::TableSelection::None,
         1 => gpui_kit::component::table::TableSelection::Row(r.u64() as usize),
@@ -1893,7 +1928,7 @@ pub fn de_57(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::table::Table
         _ => return None,
     })
 }
-pub fn de_57_c(r: &mut R) -> Option<gpui_kit::component::table::TableSelection> {
+pub fn de_59_c(r: &mut R) -> Option<gpui_kit::component::table::TableSelection> {
     Some(match r.u16() {
         0 => gpui_kit::component::table::TableSelection::None,
         1 => gpui_kit::component::table::TableSelection::Row(r.u64() as usize),
@@ -1913,7 +1948,7 @@ impl genapi::Wire for gpui_kit::component::table::TableSelection {
         }
     }
 }
-pub fn de_58(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::tag::TagVariant> {
+pub fn de_60(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::tag::TagVariant> {
     Some(match r.u16() {
         0 => gpui_kit::component::tag::TagVariant::Primary,
         1 => gpui_kit::component::tag::TagVariant::Secondary,
@@ -1921,12 +1956,12 @@ pub fn de_58(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::tag::TagVari
         3 => gpui_kit::component::tag::TagVariant::Success,
         4 => gpui_kit::component::tag::TagVariant::Warning,
         5 => gpui_kit::component::tag::TagVariant::Info,
-        6 => gpui_kit::component::tag::TagVariant::Color(en_88(r.u16())),
+        6 => gpui_kit::component::tag::TagVariant::Color(en_89(r.u16())),
         7 => gpui_kit::component::tag::TagVariant::Custom { color: genapi::color(r, &*dx.cx), foreground: genapi::color(r, &*dx.cx), border: genapi::color(r, &*dx.cx) },
         _ => return None,
     })
 }
-pub fn de_59(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::text::Text> {
+pub fn de_61(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::text::Text> {
     Some(match r.u16() {
         0 => gpui_kit::component::text::Text::String(gpui_kit::SharedString::new(r.str())),
         1 => gpui_kit::component::text::Text::TextView(Box::new(build_component_text_view(dx, r.u32())?)),
@@ -2055,35 +2090,40 @@ pub fn rc_80(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::FoldRange>
 pub fn rc_80_c(r: &mut R) -> Option<gpui_kit::base::input::FoldRange> { Some(gpui_kit::base::input::FoldRange { start_line: r.u64() as usize, end_line: r.u64() as usize }) }
 impl genapi::Wire for gpui_kit::base::input::FoldRange { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.start_line, out); genapi::Wire::put(&self.end_line, out); } }
 impl genapi::Wire for gpui_kit::base::input::HoverPopoverState { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.symbol_range, out); } }
-pub fn rc_82(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::InputEdit> { Some(gpui_kit::base::input::InputEdit { start_byte: r.u64() as usize, old_end_byte: r.u64() as usize, new_end_byte: r.u64() as usize, start_position: rc_87(r, dx)?, old_end_position: rc_87(r, dx)?, new_end_position: rc_87(r, dx)? }) }
-pub fn rc_82_c(r: &mut R) -> Option<gpui_kit::base::input::InputEdit> { Some(gpui_kit::base::input::InputEdit { start_byte: r.u64() as usize, old_end_byte: r.u64() as usize, new_end_byte: r.u64() as usize, start_position: rc_87_c(r)?, old_end_position: rc_87_c(r)?, new_end_position: rc_87_c(r)? }) }
+pub fn rc_82(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::InputEdit> { Some(gpui_kit::base::input::InputEdit { start_byte: r.u64() as usize, old_end_byte: r.u64() as usize, new_end_byte: r.u64() as usize, start_position: rc_89(r, dx)?, old_end_position: rc_89(r, dx)?, new_end_position: rc_89(r, dx)? }) }
+pub fn rc_82_c(r: &mut R) -> Option<gpui_kit::base::input::InputEdit> { Some(gpui_kit::base::input::InputEdit { start_byte: r.u64() as usize, old_end_byte: r.u64() as usize, new_end_byte: r.u64() as usize, start_position: rc_89_c(r)?, old_end_position: rc_89_c(r)?, new_end_position: rc_89_c(r)? }) }
 impl genapi::Wire for gpui_kit::base::input::InputEdit { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.start_byte, out); genapi::Wire::put(&self.old_end_byte, out); genapi::Wire::put(&self.new_end_byte, out); genapi::Wire::put(&self.start_position, out); genapi::Wire::put(&self.old_end_position, out); genapi::Wire::put(&self.new_end_position, out); } }
 pub fn rc_83(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::InputEditorStyle> { Some(gpui_kit::base::input::InputEditorStyle { foreground: genapi::color(r, &*dx.cx), muted_foreground: genapi::color(r, &*dx.cx), background: genapi::color(r, &*dx.cx), border: genapi::color(r, &*dx.cx), selection: genapi::color(r, &*dx.cx), caret: genapi::color(r, &*dx.cx), diagnostics: rc_77(r, dx)?, highlight_styles: crate::editor_text::style_resolver(r.u64(), |r: &mut genapi::R, dx: &mut genapi::Dx| -> Option<std::option::Option<gpui_kit::HighlightStyle>> { let _ = &dx; Some(if r.u8() != 0 { Some(rc_22(r, dx)?) } else { None }) }), editor_invisible: if r.u8() != 0 { Some(genapi::color(r, &*dx.cx)) } else { None }, editor_active_line: if r.u8() != 0 { Some(genapi::color(r, &*dx.cx)) } else { None }, editor_gutter_background: if r.u8() != 0 { Some(genapi::color(r, &*dx.cx)) } else { None }, fold_icon_renderer: if r.u8() != 0 { Some({ let f: std::rc::Rc<dyn Fn(usize, bool) -> gpui_kit::AnyElement> = std::rc::Rc::new({ let src = r.u64(); move |k0: usize, k1: bool| -> gpui_kit::AnyElement { let mut p: Vec<u8> = Vec::new(); genapi::Wire::put(&k0, &mut p); let b0 = { let mut b = Vec::new(); genapi::Wire::put(&k0, &mut b); b }; genapi::Wire::put(&k1, &mut p); let b1 = { let mut b = Vec::new(); genapi::Wire::put(&k1, &mut b); b }; crate::editor_text::lazy_row(src, None, p, std::rc::Rc::new(move |o: &mut Vec<u8>| { o.extend_from_slice(&b0); o.extend_from_slice(&b1); })) } }); f }) } else { None } }) }
 impl genapi::Wire for gpui_kit::base::input::InputEditsEvent { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.edits(), out); } }
+impl genapi::Wire for gpui_kit::base::input::InputHit { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.area, out); genapi::Wire::put(&self.row, out); genapi::Wire::put(&self.spacer, out); } }
 impl genapi::Wire for gpui_kit::base::input::Lsp { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.completion_menu, out); } }
+pub fn rc_87(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::Misspelling> { Some(gpui_kit::base::input::Misspelling { range: { let a = r.u64() as usize; a..(r.u64() as usize) }, word: gpui_kit::SharedString::new(r.str()), guesses: { let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(gpui_kit::SharedString::new(r.str())); } v } }) }
+impl genapi::Wire for gpui_kit::base::input::Misspelling { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.range, out); genapi::Wire::put(&self.word, out); genapi::Wire::put(&self.guesses, out); } }
 impl genapi::Wire for gpui_kit::base::input::NativeMenu { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.items, out); } }
-pub fn rc_87(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::Point> { Some(gpui_kit::base::input::Point { row: r.u64() as usize, column: r.u64() as usize }) }
-pub fn rc_87_c(r: &mut R) -> Option<gpui_kit::base::input::Point> { Some(gpui_kit::base::input::Point { row: r.u64() as usize, column: r.u64() as usize }) }
+pub fn rc_89(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::Point> { Some(gpui_kit::base::input::Point { row: r.u64() as usize, column: r.u64() as usize }) }
+pub fn rc_89_c(r: &mut R) -> Option<gpui_kit::base::input::Point> { Some(gpui_kit::base::input::Point { row: r.u64() as usize, column: r.u64() as usize }) }
 impl genapi::Wire for gpui_kit::base::input::Point { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.row, out); genapi::Wire::put(&self.column, out); } }
-pub fn rc_88(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::TabSize> { Some(gpui_kit::base::input::TabSize { tab_size: r.u64() as usize, hard_tabs: r.u8() != 0 }) }
-pub fn rc_88_c(r: &mut R) -> Option<gpui_kit::base::input::TabSize> { Some(gpui_kit::base::input::TabSize { tab_size: r.u64() as usize, hard_tabs: r.u8() != 0 }) }
-pub fn rc_89(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::TextDecoration> { Some(gpui_kit::base::input::TextDecoration { range: { let a = r.u64() as usize; a..(r.u64() as usize) }, style: rc_22(r, dx)? }) }
+pub fn rc_90(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::TabSize> { Some(gpui_kit::base::input::TabSize { tab_size: r.u64() as usize, hard_tabs: r.u8() != 0 }) }
+pub fn rc_90_c(r: &mut R) -> Option<gpui_kit::base::input::TabSize> { Some(gpui_kit::base::input::TabSize { tab_size: r.u64() as usize, hard_tabs: r.u8() != 0 }) }
+pub fn rc_91(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::TextDecoration> { Some(gpui_kit::base::input::TextDecoration { range: { let a = r.u64() as usize; a..(r.u64() as usize) }, style: rc_22(r, dx)? }) }
 impl genapi::Wire for gpui_kit::base::input::TextDecoration { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.range, out); genapi::Wire::put(&self.style, out); } }
-impl genapi::Wire for gpui_kit::base::text::Link { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.url, out); genapi::Wire::put(&self.title, out); } }
-pub fn rc_91(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::text::editor_host::Caret> { Some(gpui_kit::base::text::editor_host::Caret { index: r.u64() as usize, affinity: en_86(r.u16()) }) }
-pub fn rc_91_c(r: &mut R) -> Option<gpui_kit::base::text::editor_host::Caret> { Some(gpui_kit::base::text::editor_host::Caret { index: r.u64() as usize, affinity: en_86(r.u16()) }) }
+pub fn rc_92(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::text::editor_host::Caret> { Some(gpui_kit::base::text::editor_host::Caret { index: r.u64() as usize, affinity: en_87(r.u16()) }) }
+pub fn rc_92_c(r: &mut R) -> Option<gpui_kit::base::text::editor_host::Caret> { Some(gpui_kit::base::text::editor_host::Caret { index: r.u64() as usize, affinity: en_87(r.u16()) }) }
 impl genapi::Wire for gpui_kit::base::text::editor_host::Caret { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.index, out); genapi::Wire::put(&self.affinity, out); } }
-pub fn rc_92(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::text::editor_host::LinkMark> { Some(gpui_kit::base::text::editor_host::LinkMark { url: gpui_kit::SharedString::new(r.str()), identifier: if r.u8() != 0 { Some(gpui_kit::SharedString::new(r.str())) } else { None }, title: if r.u8() != 0 { Some(gpui_kit::SharedString::new(r.str())) } else { None } }) }
+pub fn rc_93(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::text::editor_host::LinkMark> { Some(gpui_kit::base::text::editor_host::LinkMark { url: gpui_kit::SharedString::new(r.str()), identifier: if r.u8() != 0 { Some(gpui_kit::SharedString::new(r.str())) } else { None }, title: if r.u8() != 0 { Some(gpui_kit::SharedString::new(r.str())) } else { None } }) }
 impl genapi::Wire for gpui_kit::base::text::editor_host::LinkMark { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.url, out); genapi::Wire::put(&self.identifier, out); genapi::Wire::put(&self.title, out); } }
-pub fn rc_93(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::text::editor_host::Span> { Some(gpui_kit::base::text::editor_host::Span { start: r.u64() as usize, end: r.u64() as usize }) }
+pub fn rc_94(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::text::editor_host::Span> { Some(gpui_kit::base::text::editor_host::Span { start: r.u64() as usize, end: r.u64() as usize }) }
 impl genapi::Wire for gpui_kit::base::text::editor_host::TextMark { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.bold, out); genapi::Wire::put(&self.italic, out); genapi::Wire::put(&self.strikethrough, out); genapi::Wire::put(&self.underline, out); genapi::Wire::put(&self.code, out); genapi::Wire::put(&self.highlight, out); genapi::Wire::put(&self.link, out); } }
 impl genapi::Wire for gpui_kit::component::MotionTokens { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.duration_instant, out); genapi::Wire::put(&self.duration_fast, out); genapi::Wire::put(&self.duration_normal, out); genapi::Wire::put(&self.duration_slow, out); genapi::Wire::put(&self.easing_enter, out); genapi::Wire::put(&self.easing_exit, out); genapi::Wire::put(&self.easing_move, out); genapi::Wire::put(&self.distance_short, out); genapi::Wire::put(&self.distance_medium, out); } }
 impl genapi::Wire for gpui_kit::component::ThemeColor { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.accent, out); genapi::Wire::put(&self.accent_foreground, out); genapi::Wire::put(&self.accordion, out); genapi::Wire::put(&self.background, out); genapi::Wire::put(&self.border, out); genapi::Wire::put(&self.button, out); genapi::Wire::put(&self.button_active, out); genapi::Wire::put(&self.button_foreground, out); genapi::Wire::put(&self.button_hover, out); genapi::Wire::put(&self.button_danger, out); genapi::Wire::put(&self.button_danger_active, out); genapi::Wire::put(&self.button_danger_foreground, out); genapi::Wire::put(&self.button_danger_hover, out); genapi::Wire::put(&self.button_info, out); genapi::Wire::put(&self.button_info_active, out); genapi::Wire::put(&self.button_info_foreground, out); genapi::Wire::put(&self.button_info_hover, out); genapi::Wire::put(&self.button_primary, out); genapi::Wire::put(&self.button_primary_active, out); genapi::Wire::put(&self.button_primary_foreground, out); genapi::Wire::put(&self.button_primary_hover, out); genapi::Wire::put(&self.button_secondary, out); genapi::Wire::put(&self.button_secondary_active, out); genapi::Wire::put(&self.button_secondary_foreground, out); genapi::Wire::put(&self.button_secondary_hover, out); genapi::Wire::put(&self.button_success, out); genapi::Wire::put(&self.button_success_active, out); genapi::Wire::put(&self.button_success_foreground, out); genapi::Wire::put(&self.button_success_hover, out); genapi::Wire::put(&self.button_warning, out); genapi::Wire::put(&self.button_warning_active, out); genapi::Wire::put(&self.button_warning_foreground, out); genapi::Wire::put(&self.button_warning_hover, out); genapi::Wire::put(&self.group_box, out); genapi::Wire::put(&self.group_box_foreground, out); genapi::Wire::put(&self.caret, out); genapi::Wire::put(&self.chart_1, out); genapi::Wire::put(&self.chart_2, out); genapi::Wire::put(&self.chart_3, out); genapi::Wire::put(&self.chart_4, out); genapi::Wire::put(&self.chart_5, out); genapi::Wire::put(&self.chart_bullish, out); genapi::Wire::put(&self.chart_bearish, out); genapi::Wire::put(&self.chart_grid, out); genapi::Wire::put(&self.danger, out); genapi::Wire::put(&self.danger_active, out); genapi::Wire::put(&self.danger_foreground, out); genapi::Wire::put(&self.danger_hover, out); genapi::Wire::put(&self.description_list_label, out); genapi::Wire::put(&self.description_list_label_foreground, out); genapi::Wire::put(&self.drag_border, out); genapi::Wire::put(&self.drop_target, out); genapi::Wire::put(&self.foreground, out); genapi::Wire::put(&self.info, out); genapi::Wire::put(&self.info_active, out); genapi::Wire::put(&self.info_foreground, out); genapi::Wire::put(&self.info_hover, out); genapi::Wire::put(&self.input, out); genapi::Wire::put(&self.link, out); genapi::Wire::put(&self.link_active, out); genapi::Wire::put(&self.link_hover, out); genapi::Wire::put(&self.list, out); genapi::Wire::put(&self.list_active, out); genapi::Wire::put(&self.list_active_border, out); genapi::Wire::put(&self.list_even, out); genapi::Wire::put(&self.list_head, out); genapi::Wire::put(&self.list_hover, out); genapi::Wire::put(&self.list_highlight_foreground, out); genapi::Wire::put(&self.muted, out); genapi::Wire::put(&self.muted_foreground, out); genapi::Wire::put(&self.popover, out); genapi::Wire::put(&self.popover_foreground, out); genapi::Wire::put(&self.primary, out); genapi::Wire::put(&self.primary_active, out); genapi::Wire::put(&self.primary_foreground, out); genapi::Wire::put(&self.primary_hover, out); genapi::Wire::put(&self.progress_bar, out); genapi::Wire::put(&self.ring, out); genapi::Wire::put(&self.scrollbar, out); genapi::Wire::put(&self.scrollbar_thumb, out); genapi::Wire::put(&self.scrollbar_thumb_hover, out); genapi::Wire::put(&self.secondary, out); genapi::Wire::put(&self.secondary_active, out); genapi::Wire::put(&self.secondary_foreground, out); genapi::Wire::put(&self.secondary_hover, out); genapi::Wire::put(&self.selection, out); genapi::Wire::put(&self.sidebar, out); genapi::Wire::put(&self.sidebar_accent, out); genapi::Wire::put(&self.sidebar_accent_foreground, out); genapi::Wire::put(&self.sidebar_border, out); genapi::Wire::put(&self.sidebar_foreground, out); genapi::Wire::put(&self.sidebar_primary, out); genapi::Wire::put(&self.sidebar_primary_foreground, out); genapi::Wire::put(&self.skeleton, out); genapi::Wire::put(&self.slider_bar, out); genapi::Wire::put(&self.slider_thumb, out); genapi::Wire::put(&self.success, out); genapi::Wire::put(&self.success_foreground, out); genapi::Wire::put(&self.success_hover, out); genapi::Wire::put(&self.success_active, out); genapi::Wire::put(&self.switch, out); genapi::Wire::put(&self.switch_thumb, out); genapi::Wire::put(&self.tab, out); genapi::Wire::put(&self.tab_active, out); genapi::Wire::put(&self.tab_active_foreground, out); genapi::Wire::put(&self.tab_bar, out); genapi::Wire::put(&self.tab_bar_segmented, out); genapi::Wire::put(&self.tab_foreground, out); genapi::Wire::put(&self.table, out); genapi::Wire::put(&self.table_active, out); genapi::Wire::put(&self.table_active_border, out); genapi::Wire::put(&self.table_even, out); genapi::Wire::put(&self.table_head, out); genapi::Wire::put(&self.table_head_foreground, out); genapi::Wire::put(&self.table_foot, out); genapi::Wire::put(&self.table_foot_foreground, out); genapi::Wire::put(&self.table_hover, out); genapi::Wire::put(&self.table_row_border, out); genapi::Wire::put(&self.title_bar, out); genapi::Wire::put(&self.title_bar_border, out); genapi::Wire::put(&self.status_bar, out); genapi::Wire::put(&self.status_bar_border, out); genapi::Wire::put(&self.warning, out); genapi::Wire::put(&self.warning_active, out); genapi::Wire::put(&self.warning_hover, out); genapi::Wire::put(&self.warning_foreground, out); genapi::Wire::put(&self.overlay, out); genapi::Wire::put(&self.window_border, out); genapi::Wire::put(&self.red, out); genapi::Wire::put(&self.red_light, out); genapi::Wire::put(&self.green, out); genapi::Wire::put(&self.green_light, out); genapi::Wire::put(&self.blue, out); genapi::Wire::put(&self.blue_light, out); genapi::Wire::put(&self.yellow, out); genapi::Wire::put(&self.yellow_light, out); genapi::Wire::put(&self.magenta, out); genapi::Wire::put(&self.magenta_light, out); genapi::Wire::put(&self.cyan, out); genapi::Wire::put(&self.cyan_light, out); } }
+impl genapi::Wire for gpui_kit::component::ThemeLoadError { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.path, out); genapi::Wire::put(&self.message, out); } }
 impl genapi::Wire for gpui_kit::component::ThemeToken { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.color, out); genapi::Wire::put(&self.background, out); } }
 impl genapi::Wire for gpui_kit::component::ThemeTokens { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.accent, out); genapi::Wire::put(&self.accent_foreground, out); genapi::Wire::put(&self.accordion, out); genapi::Wire::put(&self.background, out); genapi::Wire::put(&self.border, out); genapi::Wire::put(&self.button, out); genapi::Wire::put(&self.button_active, out); genapi::Wire::put(&self.button_foreground, out); genapi::Wire::put(&self.button_hover, out); genapi::Wire::put(&self.button_danger, out); genapi::Wire::put(&self.button_danger_active, out); genapi::Wire::put(&self.button_danger_foreground, out); genapi::Wire::put(&self.button_danger_hover, out); genapi::Wire::put(&self.button_info, out); genapi::Wire::put(&self.button_info_active, out); genapi::Wire::put(&self.button_info_foreground, out); genapi::Wire::put(&self.button_info_hover, out); genapi::Wire::put(&self.button_primary, out); genapi::Wire::put(&self.button_primary_active, out); genapi::Wire::put(&self.button_primary_foreground, out); genapi::Wire::put(&self.button_primary_hover, out); genapi::Wire::put(&self.button_secondary, out); genapi::Wire::put(&self.button_secondary_active, out); genapi::Wire::put(&self.button_secondary_foreground, out); genapi::Wire::put(&self.button_secondary_hover, out); genapi::Wire::put(&self.button_success, out); genapi::Wire::put(&self.button_success_active, out); genapi::Wire::put(&self.button_success_foreground, out); genapi::Wire::put(&self.button_success_hover, out); genapi::Wire::put(&self.button_warning, out); genapi::Wire::put(&self.button_warning_active, out); genapi::Wire::put(&self.button_warning_foreground, out); genapi::Wire::put(&self.button_warning_hover, out); genapi::Wire::put(&self.group_box, out); genapi::Wire::put(&self.group_box_foreground, out); genapi::Wire::put(&self.caret, out); genapi::Wire::put(&self.chart_1, out); genapi::Wire::put(&self.chart_2, out); genapi::Wire::put(&self.chart_3, out); genapi::Wire::put(&self.chart_4, out); genapi::Wire::put(&self.chart_5, out); genapi::Wire::put(&self.chart_bullish, out); genapi::Wire::put(&self.chart_bearish, out); genapi::Wire::put(&self.chart_grid, out); genapi::Wire::put(&self.danger, out); genapi::Wire::put(&self.danger_active, out); genapi::Wire::put(&self.danger_foreground, out); genapi::Wire::put(&self.danger_hover, out); genapi::Wire::put(&self.description_list_label, out); genapi::Wire::put(&self.description_list_label_foreground, out); genapi::Wire::put(&self.drag_border, out); genapi::Wire::put(&self.drop_target, out); genapi::Wire::put(&self.foreground, out); genapi::Wire::put(&self.info, out); genapi::Wire::put(&self.info_active, out); genapi::Wire::put(&self.info_foreground, out); genapi::Wire::put(&self.info_hover, out); genapi::Wire::put(&self.input, out); genapi::Wire::put(&self.link, out); genapi::Wire::put(&self.link_active, out); genapi::Wire::put(&self.link_hover, out); genapi::Wire::put(&self.list, out); genapi::Wire::put(&self.list_active, out); genapi::Wire::put(&self.list_active_border, out); genapi::Wire::put(&self.list_even, out); genapi::Wire::put(&self.list_head, out); genapi::Wire::put(&self.list_hover, out); genapi::Wire::put(&self.list_highlight_foreground, out); genapi::Wire::put(&self.muted, out); genapi::Wire::put(&self.muted_foreground, out); genapi::Wire::put(&self.popover, out); genapi::Wire::put(&self.popover_foreground, out); genapi::Wire::put(&self.primary, out); genapi::Wire::put(&self.primary_active, out); genapi::Wire::put(&self.primary_foreground, out); genapi::Wire::put(&self.primary_hover, out); genapi::Wire::put(&self.progress_bar, out); genapi::Wire::put(&self.ring, out); genapi::Wire::put(&self.scrollbar, out); genapi::Wire::put(&self.scrollbar_thumb, out); genapi::Wire::put(&self.scrollbar_thumb_hover, out); genapi::Wire::put(&self.secondary, out); genapi::Wire::put(&self.secondary_active, out); genapi::Wire::put(&self.secondary_foreground, out); genapi::Wire::put(&self.secondary_hover, out); genapi::Wire::put(&self.selection, out); genapi::Wire::put(&self.sidebar, out); genapi::Wire::put(&self.sidebar_accent, out); genapi::Wire::put(&self.sidebar_accent_foreground, out); genapi::Wire::put(&self.sidebar_border, out); genapi::Wire::put(&self.sidebar_foreground, out); genapi::Wire::put(&self.sidebar_primary, out); genapi::Wire::put(&self.sidebar_primary_foreground, out); genapi::Wire::put(&self.skeleton, out); genapi::Wire::put(&self.slider_bar, out); genapi::Wire::put(&self.slider_thumb, out); genapi::Wire::put(&self.success, out); genapi::Wire::put(&self.success_foreground, out); genapi::Wire::put(&self.success_hover, out); genapi::Wire::put(&self.success_active, out); genapi::Wire::put(&self.switch, out); genapi::Wire::put(&self.switch_thumb, out); genapi::Wire::put(&self.tab, out); genapi::Wire::put(&self.tab_active, out); genapi::Wire::put(&self.tab_active_foreground, out); genapi::Wire::put(&self.tab_bar, out); genapi::Wire::put(&self.tab_bar_segmented, out); genapi::Wire::put(&self.tab_foreground, out); genapi::Wire::put(&self.table, out); genapi::Wire::put(&self.table_active, out); genapi::Wire::put(&self.table_active_border, out); genapi::Wire::put(&self.table_even, out); genapi::Wire::put(&self.table_head, out); genapi::Wire::put(&self.table_head_foreground, out); genapi::Wire::put(&self.table_foot, out); genapi::Wire::put(&self.table_foot_foreground, out); genapi::Wire::put(&self.table_hover, out); genapi::Wire::put(&self.table_row_border, out); genapi::Wire::put(&self.title_bar, out); genapi::Wire::put(&self.title_bar_border, out); genapi::Wire::put(&self.status_bar, out); genapi::Wire::put(&self.status_bar_border, out); genapi::Wire::put(&self.warning, out); genapi::Wire::put(&self.warning_active, out); genapi::Wire::put(&self.warning_hover, out); genapi::Wire::put(&self.warning_foreground, out); genapi::Wire::put(&self.overlay, out); genapi::Wire::put(&self.window_border, out); genapi::Wire::put(&self.red, out); genapi::Wire::put(&self.red_light, out); genapi::Wire::put(&self.green, out); genapi::Wire::put(&self.green_light, out); genapi::Wire::put(&self.blue, out); genapi::Wire::put(&self.blue_light, out); genapi::Wire::put(&self.yellow, out); genapi::Wire::put(&self.yellow_light, out); genapi::Wire::put(&self.magenta, out); genapi::Wire::put(&self.magenta_light, out); genapi::Wire::put(&self.cyan, out); genapi::Wire::put(&self.cyan_light, out); } }
 impl genapi::Wire for gpui_kit::component::notification::NotificationSettings { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.placement, out); genapi::Wire::put(&self.margins, out); genapi::Wire::put(&self.max_items, out); genapi::Wire::put(&self.width, out); genapi::Wire::put(&self.delivery, out); } }
-pub fn rc_100(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::setting::NumberFieldOptions> { Some(gpui_kit::component::setting::NumberFieldOptions { min: r.f64(), max: r.f64(), step: r.f64() }) }
-pub fn rc_101(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::setting::SelectIndex> { Some(gpui_kit::component::setting::SelectIndex { page_ix: r.u64() as usize, group_ix: if r.u8() != 0 { Some(r.u64() as usize) } else { None } }) }
+pub fn rc_102(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::setting::NumberFieldOptions> { Some(gpui_kit::component::setting::NumberFieldOptions { min: r.f64(), max: r.f64(), step: r.f64() }) }
+pub fn rc_103(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::setting::SelectIndex> { Some(gpui_kit::component::setting::SelectIndex { page_ix: r.u64() as usize, group_ix: if r.u8() != 0 { Some(r.u64() as usize) } else { None } }) }
+pub fn rc_103_c(r: &mut R) -> Option<gpui_kit::component::setting::SelectIndex> { Some(gpui_kit::component::setting::SelectIndex { page_ix: r.u64() as usize, group_ix: if r.u8() != 0 { Some(r.u64() as usize) } else { None } }) }
+impl genapi::Wire for gpui_kit::component::setting::SelectIndex { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.page_ix, out); genapi::Wire::put(&self.group_ix, out); } }
 impl genapi::Wire for gpui_kit::component::sheet::SheetSettings { fn put(&self, out: &mut Vec<u8>) { genapi::Wire::put(&self.margin_top, out); } }
 pub fn in_2(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::Corners<gpui_kit::Pixels>> {
     Some(match r.u8() {
@@ -2202,7 +2242,21 @@ pub fn in_13_c(r: &mut R) -> Option<gpui_kit::base::TransitionId> {
         _ => return None,
     })
 }
-pub fn in_16(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::InputContent> {
+pub fn in_14(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::ValueMapping> {
+    Some(match r.u8() {
+        0 => de_26(r, dx)?,
+        1 => <gpui_kit::base::ValueMapping as From<gpui_kit::base::slider::SliderScale>>::from(en_86(r.u16())),
+        _ => return None,
+    })
+}
+pub fn in_14_c(r: &mut R) -> Option<gpui_kit::base::ValueMapping> {
+    Some(match r.u8() {
+        0 => de_26_c(r)?,
+        1 => <gpui_kit::base::ValueMapping as From<gpui_kit::base::slider::SliderScale>>::from(en_86(r.u16())),
+        _ => return None,
+    })
+}
+pub fn in_17(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::InputContent> {
     Some(match r.u8() {
         0 => genapi::obj_shown::<gpui_kit::base::input::InputContent>(r.u64()),
         1 => <gpui_kit::base::input::InputContent as From<&str>>::from(&*r.str()),
@@ -2210,7 +2264,7 @@ pub fn in_16(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::InputConte
         _ => return None,
     })
 }
-pub fn in_16_c(r: &mut R) -> Option<gpui_kit::base::input::InputContent> {
+pub fn in_17_c(r: &mut R) -> Option<gpui_kit::base::input::InputContent> {
     Some(match r.u8() {
         0 => genapi::obj_clone::<gpui_kit::base::input::InputContent>(r.u64()).ok()?,
         1 => <gpui_kit::base::input::InputContent as From<&str>>::from(&*r.str().to_string()),
@@ -2218,136 +2272,136 @@ pub fn in_16_c(r: &mut R) -> Option<gpui_kit::base::input::InputContent> {
         _ => return None,
     })
 }
-pub fn in_17(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::MaskPattern> {
+pub fn in_18(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::input::MaskPattern> {
     Some(match r.u8() {
-        0 => de_31(r, dx)?,
+        0 => de_33(r, dx)?,
         1 => <gpui_kit::base::input::MaskPattern as From<&str>>::from(&*r.str()),
         _ => return None,
     })
 }
-pub fn in_17_c(r: &mut R) -> Option<gpui_kit::base::input::MaskPattern> {
+pub fn in_18_c(r: &mut R) -> Option<gpui_kit::base::input::MaskPattern> {
     Some(match r.u8() {
-        0 => de_31_c(r)?,
+        0 => de_33_c(r)?,
         1 => <gpui_kit::base::input::MaskPattern as From<&str>>::from(&*r.str().to_string()),
         _ => return None,
     })
 }
-pub fn in_18(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::slider::SliderValue> {
-    Some(match r.u8() {
-        0 => de_36(r, dx)?,
-        1 => <gpui_kit::base::slider::SliderValue as From<f32>>::from(r.f32()),
-        2 => <gpui_kit::base::slider::SliderValue as From<(f32, f32)>>::from((r.f32(), r.f32())),
-        _ => return None,
-    })
-}
-pub fn in_18_c(r: &mut R) -> Option<gpui_kit::base::slider::SliderValue> {
-    Some(match r.u8() {
-        0 => de_36_c(r)?,
-        1 => <gpui_kit::base::slider::SliderValue as From<f32>>::from(r.f32()),
-        2 => <gpui_kit::base::slider::SliderValue as From<(f32, f32)>>::from((r.f32(), r.f32())),
-        _ => return None,
-    })
-}
-pub fn in_23(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::Size> {
+pub fn in_19(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::slider::SliderValue> {
     Some(match r.u8() {
         0 => de_38(r, dx)?,
+        1 => <gpui_kit::base::slider::SliderValue as From<f32>>::from(r.f32()),
+        2 => <gpui_kit::base::slider::SliderValue as From<(f32, f32)>>::from((r.f32(), r.f32())),
+        _ => return None,
+    })
+}
+pub fn in_19_c(r: &mut R) -> Option<gpui_kit::base::slider::SliderValue> {
+    Some(match r.u8() {
+        0 => de_38_c(r)?,
+        1 => <gpui_kit::base::slider::SliderValue as From<f32>>::from(r.f32()),
+        2 => <gpui_kit::base::slider::SliderValue as From<(f32, f32)>>::from((r.f32(), r.f32())),
+        _ => return None,
+    })
+}
+pub fn in_24(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::Size> {
+    Some(match r.u8() {
+        0 => de_40(r, dx)?,
         1 => <gpui_kit::component::Size as From<gpui_kit::Pixels>>::from(gpui_kit::px(r.f32())),
         _ => return None,
     })
 }
-pub fn in_24(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::ThemeMode> {
+pub fn in_25(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::ThemeMode> {
     Some(match r.u8() {
-        0 => en_90(r.u16()),
+        0 => en_91(r.u16()),
         1 => <gpui_kit::component::ThemeMode as From<gpui_kit::WindowAppearance>>::from(en_30(r.u16())),
         _ => return None,
     })
 }
-pub fn in_24_c(r: &mut R) -> Option<gpui_kit::component::ThemeMode> {
+pub fn in_25_c(r: &mut R) -> Option<gpui_kit::component::ThemeMode> {
     Some(match r.u8() {
-        0 => en_90(r.u16()),
+        0 => en_91(r.u16()),
         1 => <gpui_kit::component::ThemeMode as From<gpui_kit::WindowAppearance>>::from(en_30(r.u16())),
         _ => return None,
     })
 }
-pub fn in_25(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::breadcrumb::BreadcrumbItem> {
+pub fn in_26(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::breadcrumb::BreadcrumbItem> {
     Some(match r.u8() {
         0 => build_component_breadcrumb_item(dx, r.u32())?,
         1 => <gpui_kit::component::breadcrumb::BreadcrumbItem as From<std::string::String>>::from(r.str().to_string()),
         _ => return None,
     })
 }
-pub fn in_26(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::button::ButtonRounded> {
+pub fn in_27(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::button::ButtonRounded> {
     Some(match r.u8() {
-        0 => de_39(r, dx)?,
+        0 => de_41(r, dx)?,
         1 => <gpui_kit::component::button::ButtonRounded as From<gpui_kit::Pixels>>::from(gpui_kit::px(r.f32())),
         _ => return None,
     })
 }
-pub fn in_30(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::description_list::DescriptionText> {
+pub fn in_31(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::description_list::DescriptionText> {
     Some(match r.u8() {
-        0 => de_46(r, dx)?,
+        0 => de_48(r, dx)?,
         1 => <gpui_kit::component::description_list::DescriptionText as From<&str>>::from(&*r.str()),
-        2 => <gpui_kit::component::description_list::DescriptionText as From<gpui_kit::component::text::Text>>::from(de_59(r, dx)?),
+        2 => <gpui_kit::component::description_list::DescriptionText as From<gpui_kit::component::text::Text>>::from(de_61(r, dx)?),
         3 => <gpui_kit::component::description_list::DescriptionText as From<gpui_kit::AnyElement>>::from(dx.child(r.u32())),
         _ => return None,
     })
 }
-pub fn in_32(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::form::FieldBuilder> {
+pub fn in_33(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::form::FieldBuilder> {
     Some(match r.u8() {
-        0 => de_48(r, dx)?,
+        0 => de_50(r, dx)?,
         1 => <gpui_kit::component::form::FieldBuilder as From<gpui_kit::AnyView>>::from(crate::dock::any_view_shown(r.u64())),
         2 => <gpui_kit::component::form::FieldBuilder as From<std::string::String>>::from(r.str().to_string()),
         _ => return None,
     })
 }
-pub fn in_33(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::input::InputGroupControl> {
+pub fn in_34(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::input::InputGroupControl> {
     Some(match r.u8() {
         0 => <gpui_kit::component::input::InputGroupControl as From<gpui_kit::component::input::Input>>::from(build_component_input(dx, r.u32())?),
         1 => <gpui_kit::component::input::InputGroupControl as From<gpui_kit::component::input::Textarea>>::from(build_component_textarea(dx, r.u32())?),
         _ => return None,
     })
 }
-pub fn in_34(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::label::HighlightsMatch> {
+pub fn in_35(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::label::HighlightsMatch> {
     Some(match r.u8() {
-        0 => de_50(r, dx)?,
+        0 => de_52(r, dx)?,
         1 => <gpui_kit::component::label::HighlightsMatch as From<&str>>::from(&*r.str()),
         _ => return None,
     })
 }
-pub fn in_37(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::radio::Radio> {
+pub fn in_38(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::radio::Radio> {
     Some(match r.u8() {
         0 => build_component_radio(dx, r.u32())?,
         1 => <gpui_kit::component::radio::Radio as From<gpui_kit::SharedString>>::from(gpui_kit::SharedString::new(r.str())),
         _ => return None,
     })
 }
-pub fn in_38(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::shimmer::ShimmerSpread> {
+pub fn in_39(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::shimmer::ShimmerSpread> {
     Some(match r.u8() {
-        0 => de_53(r, dx)?,
+        0 => de_55(r, dx)?,
         1 => <gpui_kit::component::shimmer::ShimmerSpread as From<f32>>::from(r.f32()),
         2 => <gpui_kit::component::shimmer::ShimmerSpread as From<gpui_kit::Pixels>>::from(gpui_kit::px(r.f32())),
         _ => return None,
     })
 }
-pub fn in_39(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::sidebar::SidebarCollapsible> {
+pub fn in_40(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::sidebar::SidebarCollapsible> {
     Some(match r.u8() {
-        0 => en_116(r.u16()),
+        0 => en_117(r.u16()),
         1 => <gpui_kit::component::sidebar::SidebarCollapsible as From<bool>>::from(r.u8() != 0),
         _ => return None,
     })
 }
-pub fn in_41(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::tab::Tab> {
+pub fn in_42(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::tab::Tab> {
     Some(match r.u8() {
         0 => build_component_tab(dx, r.u32())?,
         1 => <gpui_kit::component::tab::Tab as From<std::string::String>>::from(r.str().to_string()),
         2 => <gpui_kit::component::tab::Tab as From<gpui_kit::component::Icon>>::from(build_component_icon(dx, r.u32())?),
-        3 => <gpui_kit::component::tab::Tab as From<gpui_kit::component::IconName>>::from(en_89(r.u16())),
+        3 => <gpui_kit::component::tab::Tab as From<gpui_kit::component::IconName>>::from(en_90(r.u16())),
         _ => return None,
     })
 }
-pub fn in_43(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::text::Text> {
+pub fn in_44(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::component::text::Text> {
     Some(match r.u8() {
-        0 => de_59(r, dx)?,
+        0 => de_61(r, dx)?,
         1 => <gpui_kit::component::text::Text as From<gpui_kit::SharedString>>::from(gpui_kit::SharedString::new(r.str())),
         2 => <gpui_kit::component::text::Text as From<gpui_kit::component::text::TextView>>::from(build_component_text_view(dx, r.u32())?),
         _ => return None,
@@ -2405,6 +2459,7 @@ impl genapi::Wire for gpui_kit::base::input::InlineTokenHoverEvent { fn put(&sel
 impl genapi::Wire for gpui_kit::base::input::InlineTokenSpan { fn put(&self, out: &mut Vec<u8>) { genapi::Put::put_u64(out, genapi::obj_temp(self.clone())); } }
 impl genapi::Wire for gpui_kit::base::input::InputContent { fn put(&self, out: &mut Vec<u8>) { genapi::Put::put_u64(out, genapi::obj_temp(self.clone())); } }
 impl genapi::Wire for gpui_kit::base::input::InputPresentation { fn put(&self, out: &mut Vec<u8>) { genapi::Put::put_u64(out, genapi::obj_temp(self.clone())); } }
+impl genapi::Wire for gpui_kit::base::input::LineDecorationCollection { fn put(&self, out: &mut Vec<u8>) { genapi::Put::put_u64(out, genapi::obj_temp(self.clone())); } }
 impl genapi::Wire for gpui_kit::base::input::OverviewRulerDecorationCollection { fn put(&self, out: &mut Vec<u8>) { genapi::Put::put_u64(out, genapi::obj_temp(self.clone())); } }
 impl genapi::Wire for gpui_kit::base::input::RangeDecorationCollection { fn put(&self, out: &mut Vec<u8>) { genapi::Put::put_u64(out, genapi::obj_temp(self.clone())); } }
 impl genapi::Wire for gpui_kit::base::input::SearchMatcher { fn put(&self, out: &mut Vec<u8>) { genapi::Put::put_u64(out, genapi::obj_temp(self.clone())); } }

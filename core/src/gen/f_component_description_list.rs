@@ -38,14 +38,14 @@ pub fn apply_component_description_list(dx: &mut Dx, mut el: gpui_kit::component
         let r = &mut r;
         match op {
             256 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::description_list::DescriptionList>::bordered(el, a0) }; }
-            257 => { el = { let Some((a0,)) = (|| Some((de_45(r, dx)?,)))() else { continue }; <gpui_kit::component::description_list::DescriptionList>::child(el, a0) }; }
-            258 => { el = { let Some((a0,)) = (|| Some(({ let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(de_45(r, dx)?); } v },)))() else { continue }; <gpui_kit::component::description_list::DescriptionList>::children(el, a0) }; }
+            257 => { el = { let Some((a0,)) = (|| Some((de_47(r, dx)?,)))() else { continue }; <gpui_kit::component::description_list::DescriptionList>::child(el, a0) }; }
+            258 => { el = { let Some((a0,)) = (|| Some(({ let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(de_47(r, dx)?); } v },)))() else { continue }; <gpui_kit::component::description_list::DescriptionList>::children(el, a0) }; }
             259 => { el = { let a0 = r.u64() as usize; <gpui_kit::component::description_list::DescriptionList>::columns(el, a0) }; }
-            260 => { el = { let Some((a0, a1, a2)) = (|| Some((in_30(r, dx)?, in_30(r, dx)?, r.u64() as usize)))() else { continue }; <gpui_kit::component::description_list::DescriptionList>::item(el, a0, a1, a2) }; }
+            260 => { el = { let Some((a0, a1, a2)) = (|| Some((in_31(r, dx)?, in_31(r, dx)?, r.u64() as usize)))() else { continue }; <gpui_kit::component::description_list::DescriptionList>::item(el, a0, a1, a2) }; }
             261 => { el = { let a0 = definite_length(r); <gpui_kit::component::description_list::DescriptionList>::label_width(el, a0) }; }
             262 => { el = { let a0 = en_4(r.u16()); <gpui_kit::component::description_list::DescriptionList>::layout(el, a0) }; }
             263 => { el = { <gpui_kit::component::description_list::DescriptionList>::separator(el) }; }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             _ => bad_op("DescriptionList", op),
         }
     }

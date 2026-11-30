@@ -30,7 +30,7 @@ pub fn c_976(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = 
 pub fn c_977(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read_global::<gpui_kit::component::Theme, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::component::Theme>::typography_tokens(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1161(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::obj_rc::<std::rc::Rc<gpui_kit::component::ThemeConfig>>(r.u64())?; let bytes = genapi::obj_update_global::<gpui_kit::component::Theme, _>(h, c, move |s, cx| { <gpui_kit::component::Theme>::apply_config(s, &*a0.borrow()); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1162(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.str().to_string(); let bytes = genapi::obj_update_global::<gpui_kit::component::Theme, _>(h, c, move |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&crate::values::Fallible(<gpui_kit::component::Theme>::apply_semantic_config_str(s, &a0[..])), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
-pub fn c_1163(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let a0 = genapi::decoded(in_24_c(r))?; let bytes = genapi::with_window(c, |window, cx| { <gpui_kit::component::Theme>::change(a0, Some(window), cx); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1163(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let a0 = genapi::decoded(in_25_c(r))?; let bytes = genapi::with_window(c, |window, cx| { <gpui_kit::component::Theme>::change(a0, Some(window), cx); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1164(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let bytes = genapi::with_window(c, |window, cx| { <gpui_kit::component::Theme>::sync_system_appearance(Some(window), cx); Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1194(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read_global::<gpui_kit::component::Theme, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&&s.colors, &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1195(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read_global::<gpui_kit::component::Theme, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&genapi::Owned::new(s.dark_theme.clone()), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
@@ -57,7 +57,7 @@ pub fn c_1215(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h =
 pub fn c_1216(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::obj_clone::<std::sync::Arc<gpui_kit::component::highlighter::HighlightTheme>>(r.u64())?; let bytes = genapi::obj_update_global::<gpui_kit::component::Theme, _>(h, c, move |s, cx| { { s.highlight_theme = a0; cx.refresh_windows(); }; Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1217(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::obj_clone::<std::rc::Rc<gpui_kit::component::ThemeConfig>>(r.u64())?; let bytes = genapi::obj_update_global::<gpui_kit::component::Theme, _>(h, c, move |s, cx| { { s.light_theme = a0; cx.refresh_windows(); }; Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1218(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::value_arg(c, r, build_base_list_settings)?; let bytes = genapi::obj_update_global::<gpui_kit::component::Theme, _>(h, c, move |s, cx| { { s.list = a0; cx.refresh_windows(); }; Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
-pub fn c_1219(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_90(r.u16()); let bytes = genapi::obj_update_global::<gpui_kit::component::Theme, _>(h, c, move |s, cx| { { s.mode = a0; cx.refresh_windows(); }; Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1219(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = en_91(r.u16()); let bytes = genapi::obj_update_global::<gpui_kit::component::Theme, _>(h, c, move |s, cx| { { s.mode = a0; cx.refresh_windows(); }; Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1220(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = gpui_kit::SharedString::new(r.str()); let bytes = genapi::obj_update_global::<gpui_kit::component::Theme, _>(h, c, move |s, cx| { { s.mono_font_family = a0; cx.refresh_windows(); }; Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1221(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = gpui_kit::px(r.f32()); let bytes = genapi::obj_update_global::<gpui_kit::component::Theme, _>(h, c, move |s, cx| { { s.mono_font_size = a0; cx.refresh_windows(); }; Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1222(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::value_arg(c, r, build_component_motion_tokens)?; let bytes = genapi::obj_update_global::<gpui_kit::component::Theme, _>(h, c, move |s, cx| { { s.motion = a0; cx.refresh_windows(); }; Vec::new() })?; c.out.extend_from_slice(&bytes); Ok(()) }
@@ -83,6 +83,8 @@ pub fn c_1168(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h =
 pub fn c_1169(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read_global::<gpui_kit::component::ThemeRegistry, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::component::ThemeRegistry>::sorted_themes(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1170(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read_global::<gpui_kit::component::ThemeRegistry, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::component::ThemeRegistry>::themes(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_1290(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let a0 = std::path::PathBuf::from(r.str()); let a2 = { let h = crate::shim_editor::kept(r); move |cx: &mut gpui_kit::App| { genapi::fire_app::<_, ()>(h, 3, &(), cx) } }; let bytes = { let cx = &mut *c.cx; { let mut out = Vec::new(); genapi::Wire::put(&crate::overlay::outcome(<gpui_kit::component::ThemeRegistry>::watch_dir(a0, cx, a2)), &mut out); out } }; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1840(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::obj_read_global::<gpui_kit::component::ThemeRegistry, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::component::ThemeRegistry>::failed_files(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
+pub fn c_1854(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = r.str().to_string(); let bytes = genapi::obj_read_global::<gpui_kit::component::ThemeRegistry, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::component::ThemeRegistry>::theme_path(s, &a0[..]), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn sb_component_theme_config_rc(s: std::rc::Rc<gpui_kit::component::ThemeConfig>, op: u16, r: &mut R) -> std::rc::Rc<gpui_kit::component::ThemeConfig> {
     match op {
         _ => s,
@@ -182,13 +184,15 @@ pub fn call__component_theme(op: u16, r: &mut R, c: &mut genapi::Call) -> Option
         1290 => c_1290(r, c),
         1359 => c_1359(r, c),
         1447 => c_1447(r, c),
+        1840 => c_1840(r, c),
+        1854 => c_1854(r, c),
         _ => return None,
     })
 }
-pub static FAM_121: Fam = Fam { name: "component/theme", call: Some(call__component_theme), motion_scope: None, motion_trap: None, motion_wrap: None, node: None, paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_122: Fam = Fam { name: "component/theme", call: Some(call__component_theme), motion_scope: None, motion_trap: None, motion_wrap: None, node: None, paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/theme component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_theme() { fam_register(121, &FAM_121); }
+pub extern "C" fn gk_use_component_theme() { fam_register(122, &FAM_122); }
 pub fn build_component_motion_tokens(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::MotionTokens> {
     let (ty, args, first) = dx.node(n);
     make_component_motion_tokens(dx, ty, args, first)

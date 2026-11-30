@@ -49,6 +49,15 @@ func (e ButtonCustomVariant) Hover(color Color) ButtonCustomVariant {
 	return e
 }
 
+// Set foreground color on hover, default is the `Foreground` color.
+//
+// HoverForeground calls <gpui_kit::component::button::ButtonCustomVariant>::hover_foreground.
+func (e ButtonCustomVariant) HoverForeground(color Color) ButtonCustomVariant {
+	o := rt.Op(rt.N(e.Core), 261)
+	rt.PutColor(o, color)
+	return e
+}
+
 // Set shadow, default is false.
 //
 // Shadow calls <gpui_kit::component::button::ButtonCustomVariant>::shadow.

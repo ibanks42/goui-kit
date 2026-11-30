@@ -147,6 +147,14 @@ def bounded(m, ctx, bounds, out):
         return None
     g = _g()
     names = [n for n, _ in g.bound_parts(bounds)]
+    non_marker = [n for n in names if n not in ("Sized", "Send", "Sync", "'static")]
+    if len(non_marker) == 1:
+        import gk_lists
+        key = "impl " + non_marker[0]
+        shim = gk_lists.table(m, "delegates").get(key)
+        if shim:
+            m.ov_used.add("lists.delegates." + key)
+            return ["rows", shim]
     if not any(n in PLUGIN_TRAITS for n in names) or set(names) - set(PLUGIN_TRAITS) - {"Sized", "Send", "Sync", "'static"}:
         return None
     keys = sorted(k for k, nd in m.nodes.items() if not nd["element"] and nd["inst"] is None

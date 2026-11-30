@@ -195,6 +195,20 @@ func putMouseButton(o *rt.Tape, v gk.MouseButton) {
 	}
 }
 
+func putSize(o *rt.Tape, v gk.Size) {
+	switch x := v.(type) {
+	case gk.SizeKind:
+		_ = x
+		o.U16(uint16(x))
+	case gk.SizeSize:
+		_ = x
+		o.U16(0)
+		o.F32(x.Value)
+	default:
+		rt.Stop("a nil or unknown gk.Size was given to a builder: give one of its variants (gk.Size...)")
+	}
+}
+
 func putTextOverflow(o *rt.Tape, v gk.TextOverflow) {
 	switch x := v.(type) {
 	case gk.TextOverflowTruncate:

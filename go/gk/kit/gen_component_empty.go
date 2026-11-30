@@ -840,6 +840,58 @@ func (e EmptyEl) Top(length gk.Length) EmptyEl { tStyledTop(rt.N(e.Core), length
 // W calls <E as gpui_kit::Styled>::w.
 func (e EmptyEl) W(length gk.Length) EmptyEl { tStyledW(rt.N(e.Core), length); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e EmptyEl) ButtonTextSize(size gk.Size) EmptyEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e EmptyEl) InputH(size gk.Size) EmptyEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e EmptyEl) InputPl(size gk.Size) EmptyEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e EmptyEl) InputPr(size gk.Size) EmptyEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e EmptyEl) InputPx(size gk.Size) EmptyEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e EmptyEl) InputPy(size gk.Size) EmptyEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e EmptyEl) InputSize(size gk.Size) EmptyEl { tStyleSizedInputSize(rt.N(e.Core), size); return e }
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e EmptyEl) InputTextSize(size gk.Size) EmptyEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e EmptyEl) ListPx(size gk.Size) EmptyEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e EmptyEl) ListPy(size gk.Size) EmptyEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e EmptyEl) ListSize(size gk.Size) EmptyEl { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e EmptyEl) SizeWith(size gk.Size) EmptyEl { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e EmptyEl) TableCellSize(size gk.Size) EmptyEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // EmptyContentEl is gpui_kit::component::empty::EmptyContent.
 type EmptyContentEl struct{ rt.ElAnimatableElement }
 
@@ -1846,6 +1898,88 @@ func (e EmptyContentEl) Top(length gk.Length) EmptyContentEl {
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e EmptyContentEl) W(length gk.Length) EmptyContentEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e EmptyContentEl) ButtonTextSize(size gk.Size) EmptyContentEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e EmptyContentEl) InputH(size gk.Size) EmptyContentEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e EmptyContentEl) InputPl(size gk.Size) EmptyContentEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e EmptyContentEl) InputPr(size gk.Size) EmptyContentEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e EmptyContentEl) InputPx(size gk.Size) EmptyContentEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e EmptyContentEl) InputPy(size gk.Size) EmptyContentEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e EmptyContentEl) InputSize(size gk.Size) EmptyContentEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e EmptyContentEl) InputTextSize(size gk.Size) EmptyContentEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e EmptyContentEl) ListPx(size gk.Size) EmptyContentEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e EmptyContentEl) ListPy(size gk.Size) EmptyContentEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e EmptyContentEl) ListSize(size gk.Size) EmptyContentEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e EmptyContentEl) SizeWith(size gk.Size) EmptyContentEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e EmptyContentEl) TableCellSize(size gk.Size) EmptyContentEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
 
 // EmptyDescriptionEl is gpui_kit::component::empty::EmptyDescription.
 type EmptyDescriptionEl struct{ rt.ElAnimatableElement }
@@ -2917,6 +3051,88 @@ func (e EmptyDescriptionEl) W(length gk.Length) EmptyDescriptionEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e EmptyDescriptionEl) ButtonTextSize(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e EmptyDescriptionEl) InputH(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e EmptyDescriptionEl) InputPl(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e EmptyDescriptionEl) InputPr(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e EmptyDescriptionEl) InputPx(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e EmptyDescriptionEl) InputPy(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e EmptyDescriptionEl) InputSize(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e EmptyDescriptionEl) InputTextSize(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e EmptyDescriptionEl) ListPx(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e EmptyDescriptionEl) ListPy(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e EmptyDescriptionEl) ListSize(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e EmptyDescriptionEl) SizeWith(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e EmptyDescriptionEl) TableCellSize(size gk.Size) EmptyDescriptionEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // EmptyHeaderEl is gpui_kit::component::empty::EmptyHeader.
 type EmptyHeaderEl struct{ rt.ElAnimatableElement }
 
@@ -3841,6 +4057,88 @@ func (e EmptyHeaderEl) Top(length gk.Length) EmptyHeaderEl {
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e EmptyHeaderEl) W(length gk.Length) EmptyHeaderEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e EmptyHeaderEl) ButtonTextSize(size gk.Size) EmptyHeaderEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e EmptyHeaderEl) InputH(size gk.Size) EmptyHeaderEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e EmptyHeaderEl) InputPl(size gk.Size) EmptyHeaderEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e EmptyHeaderEl) InputPr(size gk.Size) EmptyHeaderEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e EmptyHeaderEl) InputPx(size gk.Size) EmptyHeaderEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e EmptyHeaderEl) InputPy(size gk.Size) EmptyHeaderEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e EmptyHeaderEl) InputSize(size gk.Size) EmptyHeaderEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e EmptyHeaderEl) InputTextSize(size gk.Size) EmptyHeaderEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e EmptyHeaderEl) ListPx(size gk.Size) EmptyHeaderEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e EmptyHeaderEl) ListPy(size gk.Size) EmptyHeaderEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e EmptyHeaderEl) ListSize(size gk.Size) EmptyHeaderEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e EmptyHeaderEl) SizeWith(size gk.Size) EmptyHeaderEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e EmptyHeaderEl) TableCellSize(size gk.Size) EmptyHeaderEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
 
 // EmptyMediaEl is gpui_kit::component::empty::EmptyMedia.
 type EmptyMediaEl struct{ rt.ElAnimatableElement }
@@ -4795,6 +5093,88 @@ func (e EmptyMediaEl) Top(length gk.Length) EmptyMediaEl { tStyledTop(rt.N(e.Cor
 // W calls <E as gpui_kit::Styled>::w.
 func (e EmptyMediaEl) W(length gk.Length) EmptyMediaEl { tStyledW(rt.N(e.Core), length); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e EmptyMediaEl) ButtonTextSize(size gk.Size) EmptyMediaEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e EmptyMediaEl) InputH(size gk.Size) EmptyMediaEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e EmptyMediaEl) InputPl(size gk.Size) EmptyMediaEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e EmptyMediaEl) InputPr(size gk.Size) EmptyMediaEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e EmptyMediaEl) InputPx(size gk.Size) EmptyMediaEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e EmptyMediaEl) InputPy(size gk.Size) EmptyMediaEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e EmptyMediaEl) InputSize(size gk.Size) EmptyMediaEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e EmptyMediaEl) InputTextSize(size gk.Size) EmptyMediaEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e EmptyMediaEl) ListPx(size gk.Size) EmptyMediaEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e EmptyMediaEl) ListPy(size gk.Size) EmptyMediaEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e EmptyMediaEl) ListSize(size gk.Size) EmptyMediaEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e EmptyMediaEl) SizeWith(size gk.Size) EmptyMediaEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e EmptyMediaEl) TableCellSize(size gk.Size) EmptyMediaEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // EmptyTitleEl is gpui_kit::component::empty::EmptyTitle.
 type EmptyTitleEl struct{ rt.ElAnimatableElement }
 
@@ -5738,3 +6118,85 @@ func (e EmptyTitleEl) Top(length gk.Length) EmptyTitleEl { tStyledTop(rt.N(e.Cor
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e EmptyTitleEl) W(length gk.Length) EmptyTitleEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e EmptyTitleEl) ButtonTextSize(size gk.Size) EmptyTitleEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e EmptyTitleEl) InputH(size gk.Size) EmptyTitleEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e EmptyTitleEl) InputPl(size gk.Size) EmptyTitleEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e EmptyTitleEl) InputPr(size gk.Size) EmptyTitleEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e EmptyTitleEl) InputPx(size gk.Size) EmptyTitleEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e EmptyTitleEl) InputPy(size gk.Size) EmptyTitleEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e EmptyTitleEl) InputSize(size gk.Size) EmptyTitleEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e EmptyTitleEl) InputTextSize(size gk.Size) EmptyTitleEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e EmptyTitleEl) ListPx(size gk.Size) EmptyTitleEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e EmptyTitleEl) ListPy(size gk.Size) EmptyTitleEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e EmptyTitleEl) ListSize(size gk.Size) EmptyTitleEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e EmptyTitleEl) SizeWith(size gk.Size) EmptyTitleEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e EmptyTitleEl) TableCellSize(size gk.Size) EmptyTitleEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

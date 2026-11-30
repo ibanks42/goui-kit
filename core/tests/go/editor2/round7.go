@@ -66,8 +66,8 @@ func init() {
 	// diagnostic-shown proves DiagnosticPopover reports Valid()==true after
 	// PresentDiagnostic and flips to false after ClearDiagnosticPopover.
 	modes["diagnostic-shown"] = &mode{init: func(a *App, cx *gk.Cx) {
-		a.ed = editor.NewState(cx).DefaultValue("let x = 1\n").Build()
-		a.ed.PresentDiagnostic(cx, gk.Range{Lo: 4, Hi: 5}, editor.NewDiagnostic([2]gk.LspPosition{{Line: 0, Character: 4}, {Line: 0, Character: 5}}, "unused x").
+		a.ed = editor.NewState(cx).DefaultValue("\n\n\nlet x = 1\n").Build()
+		a.ed.PresentDiagnostic(cx, gk.Range{Lo: 7, Hi: 8}, editor.NewDiagnostic([2]gk.LspPosition{{Line: 3, Character: 4}, {Line: 3, Character: 5}}, "unused x").
 			WithSeverity(editor.DiagnosticSeverityWarning))
 	}, view: codeEditor, step: diagnosticShownStep, script: "frame\nframe\n" + stepScript + stepScript}
 }

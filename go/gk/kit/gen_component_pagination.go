@@ -964,3 +964,85 @@ func (e PaginationEl) Top(length gk.Length) PaginationEl { tStyledTop(rt.N(e.Cor
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e PaginationEl) W(length gk.Length) PaginationEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e PaginationEl) ButtonTextSize(size gk.Size) PaginationEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e PaginationEl) InputH(size gk.Size) PaginationEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e PaginationEl) InputPl(size gk.Size) PaginationEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e PaginationEl) InputPr(size gk.Size) PaginationEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e PaginationEl) InputPx(size gk.Size) PaginationEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e PaginationEl) InputPy(size gk.Size) PaginationEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e PaginationEl) InputSize(size gk.Size) PaginationEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e PaginationEl) InputTextSize(size gk.Size) PaginationEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e PaginationEl) ListPx(size gk.Size) PaginationEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e PaginationEl) ListPy(size gk.Size) PaginationEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e PaginationEl) ListSize(size gk.Size) PaginationEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e PaginationEl) SizeWith(size gk.Size) PaginationEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e PaginationEl) TableCellSize(size gk.Size) PaginationEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

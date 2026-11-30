@@ -882,6 +882,61 @@ func (e BubbleEl) Top(length gk.Length) BubbleEl { tStyledTop(rt.N(e.Core), leng
 // W calls <E as gpui_kit::Styled>::w.
 func (e BubbleEl) W(length gk.Length) BubbleEl { tStyledW(rt.N(e.Core), length); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e BubbleEl) ButtonTextSize(size gk.Size) BubbleEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e BubbleEl) InputH(size gk.Size) BubbleEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e BubbleEl) InputPl(size gk.Size) BubbleEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e BubbleEl) InputPr(size gk.Size) BubbleEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e BubbleEl) InputPx(size gk.Size) BubbleEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e BubbleEl) InputPy(size gk.Size) BubbleEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e BubbleEl) InputSize(size gk.Size) BubbleEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e BubbleEl) InputTextSize(size gk.Size) BubbleEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e BubbleEl) ListPx(size gk.Size) BubbleEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e BubbleEl) ListPy(size gk.Size) BubbleEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e BubbleEl) ListSize(size gk.Size) BubbleEl { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e BubbleEl) SizeWith(size gk.Size) BubbleEl { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e BubbleEl) TableCellSize(size gk.Size) BubbleEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // BubbleContentEl is gpui_kit::component::bubble::BubbleContent.
 type BubbleContentEl struct{ rt.ElAnimatableElement }
 
@@ -1916,6 +1971,88 @@ func (e BubbleContentEl) W(length gk.Length) BubbleContentEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e BubbleContentEl) ButtonTextSize(size gk.Size) BubbleContentEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e BubbleContentEl) InputH(size gk.Size) BubbleContentEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e BubbleContentEl) InputPl(size gk.Size) BubbleContentEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e BubbleContentEl) InputPr(size gk.Size) BubbleContentEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e BubbleContentEl) InputPx(size gk.Size) BubbleContentEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e BubbleContentEl) InputPy(size gk.Size) BubbleContentEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e BubbleContentEl) InputSize(size gk.Size) BubbleContentEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e BubbleContentEl) InputTextSize(size gk.Size) BubbleContentEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e BubbleContentEl) ListPx(size gk.Size) BubbleContentEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e BubbleContentEl) ListPy(size gk.Size) BubbleContentEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e BubbleContentEl) ListSize(size gk.Size) BubbleContentEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e BubbleContentEl) SizeWith(size gk.Size) BubbleContentEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e BubbleContentEl) TableCellSize(size gk.Size) BubbleContentEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // BubbleGroupEl is gpui_kit::component::bubble::BubbleGroup.
 type BubbleGroupEl struct{ rt.ElAnimatableElement }
 
@@ -2877,6 +3014,88 @@ func (e BubbleGroupEl) Top(length gk.Length) BubbleGroupEl {
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e BubbleGroupEl) W(length gk.Length) BubbleGroupEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e BubbleGroupEl) ButtonTextSize(size gk.Size) BubbleGroupEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e BubbleGroupEl) InputH(size gk.Size) BubbleGroupEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e BubbleGroupEl) InputPl(size gk.Size) BubbleGroupEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e BubbleGroupEl) InputPr(size gk.Size) BubbleGroupEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e BubbleGroupEl) InputPx(size gk.Size) BubbleGroupEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e BubbleGroupEl) InputPy(size gk.Size) BubbleGroupEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e BubbleGroupEl) InputSize(size gk.Size) BubbleGroupEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e BubbleGroupEl) InputTextSize(size gk.Size) BubbleGroupEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e BubbleGroupEl) ListPx(size gk.Size) BubbleGroupEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e BubbleGroupEl) ListPy(size gk.Size) BubbleGroupEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e BubbleGroupEl) ListSize(size gk.Size) BubbleGroupEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e BubbleGroupEl) SizeWith(size gk.Size) BubbleGroupEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e BubbleGroupEl) TableCellSize(size gk.Size) BubbleGroupEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
 
 // BubbleReactionsEl is gpui_kit::component::bubble::BubbleReactions.
 type BubbleReactionsEl struct{ rt.ElAnimatableElement }
@@ -3965,5 +4184,87 @@ func (e BubbleReactionsEl) Top(length gk.Length) BubbleReactionsEl {
 // W calls <E as gpui_kit::Styled>::w.
 func (e BubbleReactionsEl) W(length gk.Length) BubbleReactionsEl {
 	tStyledW(rt.N(e.Core), length)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e BubbleReactionsEl) ButtonTextSize(size gk.Size) BubbleReactionsEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e BubbleReactionsEl) InputH(size gk.Size) BubbleReactionsEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e BubbleReactionsEl) InputPl(size gk.Size) BubbleReactionsEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e BubbleReactionsEl) InputPr(size gk.Size) BubbleReactionsEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e BubbleReactionsEl) InputPx(size gk.Size) BubbleReactionsEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e BubbleReactionsEl) InputPy(size gk.Size) BubbleReactionsEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e BubbleReactionsEl) InputSize(size gk.Size) BubbleReactionsEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e BubbleReactionsEl) InputTextSize(size gk.Size) BubbleReactionsEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e BubbleReactionsEl) ListPx(size gk.Size) BubbleReactionsEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e BubbleReactionsEl) ListPy(size gk.Size) BubbleReactionsEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e BubbleReactionsEl) ListSize(size gk.Size) BubbleReactionsEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e BubbleReactionsEl) SizeWith(size gk.Size) BubbleReactionsEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e BubbleReactionsEl) TableCellSize(size gk.Size) BubbleReactionsEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }

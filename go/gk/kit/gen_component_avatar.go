@@ -1321,6 +1321,61 @@ func (e AvatarEl) WindowControlArea(area gk.WindowControlArea) AvatarEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e AvatarEl) ButtonTextSize(size gk.Size) AvatarEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e AvatarEl) InputH(size gk.Size) AvatarEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e AvatarEl) InputPl(size gk.Size) AvatarEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e AvatarEl) InputPr(size gk.Size) AvatarEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e AvatarEl) InputPx(size gk.Size) AvatarEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e AvatarEl) InputPy(size gk.Size) AvatarEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e AvatarEl) InputSize(size gk.Size) AvatarEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e AvatarEl) InputTextSize(size gk.Size) AvatarEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e AvatarEl) ListPx(size gk.Size) AvatarEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e AvatarEl) ListPy(size gk.Size) AvatarEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e AvatarEl) ListSize(size gk.Size) AvatarEl { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e AvatarEl) SizeWith(size gk.Size) AvatarEl { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e AvatarEl) TableCellSize(size gk.Size) AvatarEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // AvatarGroupEl is gpui_kit::component::avatar::AvatarGroup.
 type AvatarGroupEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -2774,5 +2829,87 @@ func (e AvatarGroupEl) TrackFocus(focusHandle gk.FocusHandle) AvatarGroupEl {
 // WindowControlArea calls <E as gpui_kit::InteractiveElement>::window_control_area.
 func (e AvatarGroupEl) WindowControlArea(area gk.WindowControlArea) AvatarGroupEl {
 	tInteractiveElementWindowControlArea(rt.N(e.Core), area)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e AvatarGroupEl) ButtonTextSize(size gk.Size) AvatarGroupEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e AvatarGroupEl) InputH(size gk.Size) AvatarGroupEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e AvatarGroupEl) InputPl(size gk.Size) AvatarGroupEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e AvatarGroupEl) InputPr(size gk.Size) AvatarGroupEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e AvatarGroupEl) InputPx(size gk.Size) AvatarGroupEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e AvatarGroupEl) InputPy(size gk.Size) AvatarGroupEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e AvatarGroupEl) InputSize(size gk.Size) AvatarGroupEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e AvatarGroupEl) InputTextSize(size gk.Size) AvatarGroupEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e AvatarGroupEl) ListPx(size gk.Size) AvatarGroupEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e AvatarGroupEl) ListPy(size gk.Size) AvatarGroupEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e AvatarGroupEl) ListSize(size gk.Size) AvatarGroupEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e AvatarGroupEl) SizeWith(size gk.Size) AvatarGroupEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e AvatarGroupEl) TableCellSize(size gk.Size) AvatarGroupEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }

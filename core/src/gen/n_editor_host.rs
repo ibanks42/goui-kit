@@ -4,7 +4,7 @@
 use crate::genapi::{self, Dx, R};
 use super::*;
 
-pub fn editor_host_block(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::text::editor_host::BlockNode> { Some(de_37(r, dx)?) }
+pub fn editor_host_block(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::text::editor_host::BlockNode> { Some(de_39(r, dx)?) }
 pub fn editor_host_flow(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::text::editor_host::FlowPosition> { Some(build_base_flow_position(dx, r.u32())?) }
 pub fn editor_host_context(r: &mut R, dx: &mut Dx) -> Option<gpui_kit::base::text::editor_host::RenderContext> { Some(build_base_render_context(dx, r.u32())?) }
 pub fn editor_host_ranges(r: &mut R, dx: &mut Dx) -> Option<Vec<(std::ops::Range<usize>, gpui_kit::Hsla)>> { Some({ let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(({ let a = r.u64() as usize; a..(r.u64() as usize) }, genapi::color(r, &*dx.cx))); } v }) }

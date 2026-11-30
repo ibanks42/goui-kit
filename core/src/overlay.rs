@@ -44,7 +44,9 @@ impl ViewBuild {
             return genapi::err(ERR_NO_CONTEXT, format!("a {name} needs an open window"));
         };
         rt::with(|s| s.mount(view, wh));
-        rt::mark_dirty(view, None, c.cx);
+        let window = c.window_opt();
+        rt::mark_dirty(view, window, c.cx);
+        rt::mark_eager(wh, view);
         Ok(ViewBuild { view, types, name })
     }
 

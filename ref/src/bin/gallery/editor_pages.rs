@@ -175,15 +175,6 @@ struct Host {
     decorations: HashMap<u64, Vec<(std::ops::Range<usize>, Hsla)>>,
 }
 
-#[cfg(not(feature = "gpui-fast"))]
-impl IntoElement for Host {
-    type Element = Self;
-
-    fn into_element(self) -> Self {
-        self
-    }
-}
-
 impl Element for Host {
     type RequestLayoutState = AnyElement;
     type PrepaintState = ();

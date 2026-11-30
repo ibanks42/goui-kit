@@ -383,6 +383,50 @@ func (e InputAccessibility) WithValueExposed(exposed bool) InputAccessibility {
 	return e
 }
 
+// LearnSpelling is gpui_kit::base::input::LearnSpelling.
+type LearnSpelling struct{ rt.Val }
+
+// NewLearnSpellingDefault calls <gpui_kit::base::input::LearnSpelling as Default>::default.
+func NewLearnSpellingDefault() LearnSpelling {
+	rt.UseBaseInput()
+	n := rt.NewValue(894)
+	return LearnSpelling{Val: rt.MkVal(n)}
+}
+
+// LineDecoration is gpui_kit::base::input::LineDecoration.
+type LineDecoration struct{ rt.Val }
+
+// Create an empty decoration for a zero-based buffer row.
+//
+// NewLineDecoration calls <gpui_kit::base::input::LineDecoration>::new.
+func NewLineDecoration(row int) LineDecoration {
+	n := rt.NewValue(895)
+	o := rt.NodeArgs(n)
+	rt.PutUsize(o, row)
+	return LineDecoration{Val: rt.MkVal(n)}
+}
+
+// Paint a band of `color` across the whole row.
+//
+// WithBackground calls <gpui_kit::base::input::LineDecoration>::with_background.
+func (e LineDecoration) WithBackground(color gk.Color) LineDecoration {
+	o := rt.Op(rt.N(e.Core), 256)
+	rt.PutColor(o, color)
+	return e
+}
+
+// Paint the SVG asset at `icon`, for example `icons/plus.svg`, in `color` in the row's gutter.
+//
+// The icon is painted only if the provider returns `true` from `HasGutterIcons`.
+//
+// WithGutterIcon calls <gpui_kit::base::input::LineDecoration>::with_gutter_icon.
+func (e LineDecoration) WithGutterIcon(icon string, color gk.Color) LineDecoration {
+	o := rt.Op(rt.N(e.Core), 257)
+	o.Str(icon)
+	rt.PutColor(o, color)
+	return e
+}
+
 // Lsp is gpui_kit::base::input::Lsp.
 type Lsp struct{ rt.Val }
 
@@ -757,6 +801,50 @@ func NewShowCompletionsDefault() ShowCompletions {
 	rt.UseBaseInput()
 	n := rt.NewValue(522)
 	return ShowCompletions{Val: rt.MkVal(n)}
+}
+
+// ShowHover is gpui_kit::base::input::ShowHover.
+type ShowHover struct{ rt.Val }
+
+// NewShowHoverDefault calls <gpui_kit::base::input::ShowHover as Default>::default.
+func NewShowHoverDefault() ShowHover {
+	rt.UseBaseInput()
+	n := rt.NewValue(896)
+	return ShowHover{Val: rt.MkVal(n)}
+}
+
+// Spacer is gpui_kit::base::input::Spacer.
+type Spacer struct{ rt.Val }
+
+// Create `rows` blank rows above a zero-based buffer line, before its first row.
+//
+// NewSpacerAbove calls <gpui_kit::base::input::Spacer>::above.
+func NewSpacerAbove(line int, rows int) Spacer {
+	n := rt.NewValue(897)
+	o := rt.NodeArgs(n)
+	rt.PutUsize(o, line)
+	rt.PutUsize(o, rows)
+	return Spacer{Val: rt.MkVal(n)}
+}
+
+// Create `rows` blank rows below a zero-based buffer line, after its last soft-wrapped row.
+//
+// NewSpacerBelow calls <gpui_kit::base::input::Spacer>::below.
+func NewSpacerBelow(line int, rows int) Spacer {
+	n := rt.NewValue(898)
+	o := rt.NodeArgs(n)
+	rt.PutUsize(o, line)
+	rt.PutUsize(o, rows)
+	return Spacer{Val: rt.MkVal(n)}
+}
+
+// Fill the rows with `color`, gutter included.
+//
+// WithBackground calls <gpui_kit::base::input::Spacer>::with_background.
+func (e Spacer) WithBackground(color gk.Color) Spacer {
+	o := rt.Op(rt.N(e.Core), 256)
+	rt.PutColor(o, color)
+	return e
 }
 
 // TextareaExtras is gpui_kit::base::input::TextareaExtras.

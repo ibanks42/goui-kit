@@ -5,13 +5,13 @@ resolver = "3"
 members = ["core/meter", "core", "ref"]
 
 [workspace.package]
-version = "0.11.0"
+version = "0.12.0"
 edition = "2024"
 publish = false
 
 [workspace.dependencies]
 # Pinned to match the API snapshot and generated opcodes in core/src/gen/.
-gpui-kit = { version = "=0.11.0", features = ["syntect"] }
+gpui-kit = { version = "=0.12.0", features = ["syntect"] }
 gk-meter = { path = "core/meter", default-features = false }
 
 [profile.release]

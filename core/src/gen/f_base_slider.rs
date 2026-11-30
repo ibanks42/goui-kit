@@ -10,9 +10,9 @@ pub fn sb_base_slider_state(s: gpui_kit::base::slider::SliderState, op: u16, r: 
     match op {
         1 => { let a0 = r.f32(); <gpui_kit::base::slider::SliderState>::max(s, a0) }
         2 => { let a0 = r.f32(); <gpui_kit::base::slider::SliderState>::min(s, a0) }
-        3 => { let a0 = en_85(r.u16()); <gpui_kit::base::slider::SliderState>::scale(s, a0) }
         4 => { let a0 = r.f32(); <gpui_kit::base::slider::SliderState>::step(s, a0) }
-        5 => { let Some((a0,)) = (|| Some((in_18_c(r)?,)))() else { return s }; <gpui_kit::base::slider::SliderState>::default_value(s, a0) }
+        5 => { let Some((a0,)) = (|| Some((in_19_c(r)?,)))() else { return s }; <gpui_kit::base::slider::SliderState>::default_value(s, a0) }
+        6 => { let Some((a0,)) = (|| Some((in_14_c(r)?,)))() else { return s }; <gpui_kit::base::slider::SliderState>::mapping(s, a0) }
         _ => s,
     }
 }
@@ -22,7 +22,7 @@ pub fn c_348(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = 
 pub fn c_349(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let entity = c.cx.new(|_cx| { let mut s = <gpui_kit::base::slider::SliderState>::new(); for _ in 0..r.u16() { let op = r.u16(); s = sb_base_slider_state(s, op, r); } s }); let h = genapi::state_new(entity, c); c.out.extend_from_slice(&h.to_le_bytes()); Ok(()) }
 pub fn c_350(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::slider::SliderState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::slider::SliderState>::step_value(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
 pub fn c_352(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let bytes = genapi::state_read::<gpui_kit::base::slider::SliderState, _>(h, c, |s, cx| { let mut out = Vec::new(); genapi::Wire::put(&<gpui_kit::base::slider::SliderState>::value(s), &mut out); out })?; c.out.extend_from_slice(&bytes); Ok(()) }
-pub fn c_646(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_18_c(r))?; genapi::state_update::<gpui_kit::base::slider::SliderState>(h, c, move |s, window, cx| { <gpui_kit::base::slider::SliderState>::set_value(s, a0, window, cx); })?; Ok(()) }
+pub fn c_646(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_19_c(r))?; genapi::state_update::<gpui_kit::base::slider::SliderState>(h, c, move |s, window, cx| { <gpui_kit::base::slider::SliderState>::set_value(s, a0, window, cx); })?; Ok(()) }
 pub fn call__base_slider(op: u16, r: &mut R, c: &mut genapi::Call) -> Option<genapi::GkResult<()>> {
     Some(match op {
         346 => c_346(r, c),
@@ -91,6 +91,7 @@ pub fn apply_base_slider(dx: &mut Dx, mut el: gpui_kit::base::Slider, first: u32
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Slider", op),
         }
     }
@@ -124,6 +125,7 @@ pub fn apply_base_slider_indicator(dx: &mut Dx, mut el: gpui_kit::base::SliderIn
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("SliderIndicator", op),
         }
     }
@@ -160,6 +162,7 @@ pub fn apply_base_slider_thumb(dx: &mut Dx, mut el: gpui_kit::base::SliderThumb,
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("SliderThumb", op),
         }
     }
@@ -194,6 +197,7 @@ pub fn apply_base_slider_track(dx: &mut Dx, mut el: gpui_kit::base::SliderTrack,
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("SliderTrack", op),
         }
     }

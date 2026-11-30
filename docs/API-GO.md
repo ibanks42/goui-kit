@@ -186,7 +186,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 
 <!-- index:begin (written by gen/gk_apidoc.py from the generated Go packages; do not edit) -->
 
-254 element types, 144 kit state types, and 97 value types across 76 upstream modules. Shared styling builders (`.Bg`, `.W`, `.P`, `.BorderColor`, and style tokens) are omitted from per-type rows.
+255 element types, 146 kit state types, and 100 value types across 77 upstream modules. Shared styling builders (`.Bg`, `.W`, `.P`, `.BorderColor`, and style tokens) are omitted from per-type rows.
 
 ### component
 
@@ -194,7 +194,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 - **`kit.TitleBarEl`** (TitleBar, element): `kit.TitleBar()`; `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart`, `.Me` and 9 more
 - **`kit.WindowBorderEl`** (WindowBorder, element): `kit.KitWindowBorder()` or `kit.WindowBorder()` or `kit.WindowBorderDefault()`; `.ResizeHitSize`, `.ShadowSize`
 - **`gk.Theme`** (Theme, kit state): `gk.KitTheme(cx)` or `gk.ThemeGlobal(cx)` or `gk.ThemeGlobalMut(cx)`; reads `.ApplySemanticConfig`, `.ApplySemanticConfigStr`, `.ColorTokens`, `.Colors`, `.CursorBlink`, `.DarkTheme`, `.FocusRing`, `.FontFamily` and 31 more; writes `.ApplyConfig`, `.ApplySemanticTokens`, `.SetColors`, `.SetCursorBlink`, `.SetDarkTheme`, `.SetFocusRing`, `.SetFontFamily`, `.SetFontSize` and 14 more
-- **`gk.ThemeRegistry`** (ThemeRegistry, kit state): `gk.ThemeRegistryGlobal(cx)` or `gk.ThemeRegistryGlobalMut(cx)`; reads `.DefaultDarkTheme`, `.DefaultLightTheme`, `.DefaultThemes`, `.LoadThemesFromStr`, `.SortedThemes`, `.Themes`
+- **`gk.ThemeRegistry`** (ThemeRegistry, kit state): `gk.ThemeRegistryGlobal(cx)` or `gk.ThemeRegistryGlobalMut(cx)`; reads `.DefaultDarkTheme`, `.DefaultLightTheme`, `.DefaultThemes`, `.FailedFiles`, `.LoadThemesFromStr`, `.SortedThemes`, `.ThemePath`, `.Themes`
 
 ### component::accordion
 
@@ -243,7 +243,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 - **`kit.DropdownButtonEl`** (DropdownButton, element): `kit.DropdownButton(id)`; `.Selected`, `.Primary`, `.Ghost`, `.Outline`, `.Small`, `.Large`, `.Disabled`, `.BorderE` and 30 more
 - **`kit.ToggleEl`** (Toggle, element): `kit.Toggle(id)`; `.Label`, `.Checked`, `.Icon`, `.OnClick`, `.Tooltip`, `.Ghost`, `.Outline`, `.Small` and 20 more
 - **`kit.ToggleGroupEl`** (ToggleGroup, element): `kit.ToggleGroup(id)`; `.Child`, `.Children`, `.OnClick`, `.Ghost`, `.Outline`, `.Small`, `.Large`, `.Disabled` and 20 more
-- **`gk.ButtonCustomVariant`** (ButtonCustomVariant, value): `kit.NewButtonCustomVariant()`; `.Active`, `.Color`, `.Foreground`, `.Hover`, `.Shadow`
+- **`gk.ButtonCustomVariant`** (ButtonCustomVariant, value): `kit.NewButtonCustomVariant()`; `.Active`, `.Color`, `.Foreground`, `.Hover`, `.HoverForeground`, `.Shadow`
 
 ### component::calendar
 
@@ -296,7 +296,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 
 ### component::command
 
-- **`table.CommandEl`** (Command, element): `table.Command(state)`; `.Placeholder`, `.OnSelect`, `.Footer`, `.BorderE`, `.BorderS`, `.Bordered`, `.Empty`, `.Filterable` and 23 more
+- **`table.CommandEl`** (Command, element): `table.Command(state)`; `.Placeholder`, `.OnSelect`, `.Footer`, `.Small`, `.Large`, `.BorderE`, `.BorderS`, `.Bordered` and 27 more
 - **`table.CommandState`** (CommandState, kit state): `table.NewCommandState(cx)`; shown by `table.Command(state)`; reads `.IsLoading`, `.MatchedCount`, `.Query`, `.SelectedIndex`; writes `.Focus`, `.SetLoading`, `.SetQuery`, `.SetSelectedIndex`
 - **`table.CommandGroup`** (CommandGroup, value): `table.NewCommandGroup()`; `.Label`, `.Item`, `.Items`
 - **`table.CommandItem`** (CommandItem, value): `table.NewCommandItem()` or `table.NewCommandItemDefault()`; `.Label`, `.Child`, `.Checked`, `.Icon`, `.Disabled`, `.Action`, `.Keywords`
@@ -326,7 +326,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 
 ### component::diff
 
-- **`editor.DiffEl`** (Diff, element): `editor.Diff(state)`; `.AnnotationContent`, `.Annotations`, `.BorderE`, `.BorderS`, `.ChangeBackground`, `.ChangeIndicator`, `.Decorations`, `.FlexRowDir` and 37 more
+- **`editor.DiffEl`** (Diff, element): `editor.Diff(state)`; `.AnnotationContent`, `.Annotations`, `.BorderE`, `.BorderS`, `.ChangeBackground`, `.ChangeIndicator`, `.Decorations`, `.FlexRowDir` and 38 more
 - **`editor.DiffAnnotation`** (DiffAnnotation, kit state): `editor.NewDiffAnnotationFile(cx, id, path)` or `editor.NewDiffAnnotationLine(cx, id, position)`; reads `.ID`, `.Path`, `.Position`
 - **`editor.DiffConflict`** (DiffConflict, kit state): handed out by the kit (no constructor); reads `.BaseLabel`, `.BaseLines`, `.CurrentLabel`, `.CurrentLines`, `.IncomingLabel`, `.IncomingLines`, `.Lines`
 - **`editor.DiffFileRead`** (DiffFile, kit state): handed out by the kit (no constructor); reads `.Additions`, `.Conflicts`, `.Deletions`, `.ExtendedHeaders`, `.HasChanges`, `.IsBinary`, `.IsTruncated`, `.Language` and 4 more
@@ -391,7 +391,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 
 ### component::kbd
 
-- **`kit.KbdEl`** (Kbd, element): `kit.Kbd(stroke)`; `.Outline`, `.Appearance`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd` and 9 more
+- **`kit.KbdEl`** (Kbd, element): `kit.Kbd(stroke)` or `kit.KbdLabel(label)`; `.Outline`, `.Appearance`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd` and 9 more
 
 ### component::label
 
@@ -407,6 +407,10 @@ methods, with parameter types, is in its generated file and in `go doc`.
 - **`table.ListItemEl`** (ListItem, element): `table.ListItem(id)`; `.Selected`, `.OnClick`, `.Suffix`, `.Disabled`, `.BorderE`, `.BorderS`, `.CheckIcon`, `.Confirmed` and 18 more
 - **`table.ListState`** (ListState<GkListDelegate>, kit state): `table.NewListState(cx, table.NewListSource(cx, count, row))….Build()`; shown by `table.List(state)`; built with `.Searchable`, `.Selectable`; reads `.Delegate`, `.DelegateMut`, `.RightClickedIndex`, `.ScrollHandle`, `.SelectedIndex`; writes `.Focus`, `.ScrollToItem`, `.ScrollToSelectedItem`, `.SetItemToMeasureIndex`, `.SetQuery`, `.SetRightClickedIndex`, `.SetSearchable`, `.SetSelectable` and 1 more; events `.OnListEvent(cx, f)`
 
+### component::live_region
+
+- **`kit.LiveRegionEl`** (LiveRegion, element): `kit.LiveRegion(id, text)`; `.Assertive`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart` and 8 more
+
 ### component::marker
 
 - **`kit.MarkerContentEl`** (MarkerContent, element): `kit.MarkerContent()` or `kit.MarkerContentDefault()`; `.Text`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart` and 8 more
@@ -416,8 +420,8 @@ methods, with parameter types, is in its generated file and in `go doc`.
 ### component::menu
 
 - **`kit.AppMenuBar`** (AppMenuBar, kit state): handed out by the kit (no constructor); writes `.Reload`
-- **`kit.PopupMenu`** (PopupMenu, value): `kit.NewPopupMenu()`; `.Label`, `.ActionContext`, `.CheckSide`, `.ExternalLinkIcon`, `.Item`, `.Link`, `.LinkWithDisabled`, `.LinkWithIcon` and 18 more
-- **`kit.PopupMenuItem`** (PopupMenuItem, value): `kit.NewPopupMenuItemSeparator()` or `kit.NewPopupMenuItem(label)` or `kit.NewPopupMenuItemElement(builder)` (and 2 more); `.Checked`, `.Icon`, `.OnClick`, `.Disabled`, `.Action`, `.OnClickDo`
+- **`kit.PopupMenu`** (PopupMenu, value): `kit.NewPopupMenu()`; `.Label`, `.AccessibilityLabel`, `.ActionContext`, `.CheckSide`, `.ExternalLinkIcon`, `.Item`, `.Link`, `.LinkWithDisabled` and 19 more
+- **`kit.PopupMenuItem`** (PopupMenuItem, value): `kit.NewPopupMenuItemSeparator()` or `kit.NewPopupMenuItem(label)` or `kit.NewPopupMenuItemElement(builder)` (and 2 more); `.Checked`, `.Icon`, `.OnClick`, `.Disabled`, `.AccessibilityLabel`, `.Action`, `.Danger`, `.OnClickDo`
 
 ### component::message
 
@@ -431,11 +435,11 @@ methods, with parameter types, is in its generated file and in `go doc`.
 ### component::message_scroller
 
 - **`kit.MessageScrollerEl`** (MessageScroller, element): `kit.MessageScroller(id, state, renderer)`; `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JumpButton`, `.JustifyFlexEnd`, `.JustifyFlexStart` and 16 more
-- **`kit.MessageScrollerState`** (MessageScrollerState, kit state): `kit.NewMessageScrollerState(cx, itemCount)`; shown by `kit.MessageScroller(state)`; reads `.Append`, `.IsFollowingTail`, `.IsScrolledUp`, `.ItemCount`, `.LogicalScrollTop`, `.Prepend`, `.RemeasureItems`, `.ScrollToItem` and 2 more; writes `.Remeasure`, `.Reset`, `.ScrollToEnd`
+- **`kit.MessageScrollerState`** (MessageScrollerState, kit state): `kit.NewMessageScrollerState(cx, itemCount)….Build()`; shown by `kit.MessageScroller(state)`; built with `.WithUniformItemHeight`; reads `.Append`, `.IsFollowingTail`, `.IsScrolledUp`, `.ItemCount`, `.LogicalScrollTop`, `.Prepend`, `.RemeasureItems`, `.ScrollToItem` and 2 more; writes `.Remeasure`, `.Reset`, `.ScrollToEnd`
 
 ### component::native_menu
 
-- **`editor.NativeMenu`** (NativeMenu, value): `editor.NewNativeMenu()` or `editor.NewNativeMenuDefault()`; `.Menu`, `.MenuWithCheck`, `.MenuWithDisabled`, `.MenuWithIcon`, `.MenuWithIconAndDisabled`, `.MenuWithIconDisabled`, `.Separator`, `.Submenu`
+- **`editor.NativeMenu`** (NativeMenu, value): `editor.NewNativeMenu()` or `editor.NewNativeMenuDefault()` or `editor.NewSpellingContextMenu(menu, misspelling)`; `.Menu`, `.MenuWithCheck`, `.MenuWithDisabled`, `.MenuWithIcon`, `.MenuWithIconAndDisabled`, `.MenuWithIconDisabled`, `.Separator`, `.Submenu`
 
 ### component::notification
 
@@ -454,7 +458,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 
 ### component::popover
 
-- **`overlay.PopoverEl`** (Popover, element): `overlay.Popover(id)`; `.Content`, `.Anchor`, `.Appearance`, `.Arrow`, `.BorderE`, `.BorderS`, `.DefaultOpen`, `.FlexRowDir` and 19 more
+- **`overlay.PopoverEl`** (Popover, element): `overlay.Popover(id)`; `.Content`, `.Anchor`, `.Appearance`, `.Arrow`, `.BorderE`, `.BorderS`, `.Boundary`, `.DefaultOpen` and 20 more
 
 ### component::progress
 
@@ -503,13 +507,15 @@ methods, with parameter types, is in its generated file and in `go doc`.
 
 ### component::setting
 
-- **`kit.SettingsEl`** (Settings, element): `kit.Settings(id)`; `.Small`, `.Large`, `.DefaultSelectedIndex`, `.HeaderStyle`, `.Page`, `.Pages`, `.SidebarSizeRange`, `.SidebarStyle` and 4 more
-- **`kit.SettingFieldBool`** (SettingField<bool>, value): `kit.NewSettingFieldBoolCheckbox(value, setValue)` or `kit.NewSettingFieldBoolSwitch(value, setValue)`; `.BorderE`, `.BorderS`, `.DefaultValue`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart` and 10 more
-- **`kit.SettingFieldNumber`** (SettingField<f64>, value): `kit.NewSettingFieldNumberNumberInput(options, value, setValue)`; `.BorderE`, `.BorderS`, `.DefaultValue`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart` and 10 more
-- **`kit.SettingFieldText`** (SettingField<SharedString>, value): `kit.NewSettingFieldTextElement(element)` or `kit.NewSettingFieldTextRender(elementRender)` or `kit.NewSettingFieldTextInput(value, setValue)` (and 2 more); `.BorderE`, `.BorderS`, `.DefaultValue`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart` and 10 more
-- **`kit.SettingGroup`** (SettingGroup, value): `kit.NewSettingGroup()`; `.Title`, `.Description`, `.Footer`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS` and 14 more
+- **`kit.SettingsEl`** (Settings, element): `kit.Settings(id)`; `.Small`, `.Large`, `.DefaultSelectedIndex`, `.HeaderStyle`, `.Page`, `.Pages`, `.Section`, `.SidebarSizeRange` and 6 more
+- **`kit.SettingsState`** (SettingsState, kit state): `kit.NewSettingsState(cx)`; reads `.SelectedIndex`; writes `.SetQuery`, `.SetSelectedIndex`
+- **`kit.SettingFieldBool`** (SettingField<bool>, value): `kit.NewSettingFieldBoolCheckbox(value, setValue)` or `kit.NewSettingFieldBoolSwitch(value, setValue)`; `.BorderE`, `.BorderS`, `.ButtonTextSize`, `.DefaultValue`, `.FlexRowDir`, `.InputH`, `.InputPl`, `.InputPr` and 23 more
+- **`kit.SettingFieldNumber`** (SettingField<f64>, value): `kit.NewSettingFieldNumberNumberInput(options, value, setValue)`; `.BorderE`, `.BorderS`, `.ButtonTextSize`, `.DefaultValue`, `.FlexRowDir`, `.InputH`, `.InputPl`, `.InputPr` and 23 more
+- **`kit.SettingFieldText`** (SettingField<SharedString>, value): `kit.NewSettingFieldTextElement(element)` or `kit.NewSettingFieldTextRender(elementRender)` or `kit.NewSettingFieldTextInput(value, setValue)` (and 2 more); `.BorderE`, `.BorderS`, `.ButtonTextSize`, `.DefaultValue`, `.FlexRowDir`, `.InputH`, `.InputPl`, `.InputPr` and 23 more
+- **`kit.SettingGroup`** (SettingGroup, value): `kit.NewSettingGroup()`; `.Title`, `.Description`, `.Footer`, `.BorderE`, `.BorderS`, `.ButtonTextSize`, `.FlexRowDir`, `.InputH` and 27 more
 - **`kit.SettingItem`** (SettingItem, value): `kit.NewSettingItemRender(render)` or `kit.NewSettingItem(title, field)`; `.Description`, `.Disabled`, `.Keywords`, `.Layout`, `.OnReset`
 - **`kit.SettingPage`** (SettingPage, value): `kit.NewSettingPage(title)`; `.Title`, `.Icon`, `.Description`, `.DefaultOpen`, `.Group`, `.Groups`, `.HeaderStyle`, `.Resettable` and 1 more
+- **`kit.SettingSection`** (SettingSection, value): `kit.NewSettingSection(heading)`; `.Page`, `.Pages`
 
 ### component::sheet
 
@@ -528,8 +534,8 @@ methods, with parameter types, is in its generated file and in `go doc`.
 - **`kit.SidebarHeaderEl`** (SidebarHeader, element): `kit.SidebarHeader()` or `kit.SidebarHeaderDefault()`; `.Selected`, `.BorderE`, `.BorderS`, `.Collapsed`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd` and 11 more
 - **`kit.SidebarToggleButtonEl`** (SidebarToggleButton, element): `kit.SidebarToggleButton()`; `.OnClick`, `.Collapsed`, `.Side`
 - **`kit.SidebarGroup`** (SidebarGroup<SidebarMenu>, value): `kit.NewSidebarGroup(label)`; `.Child`, `.Children`, `.Suffix`, `.Collapsed`
-- **`kit.SidebarMenu`** (SidebarMenu, value): `kit.NewSidebarMenu()`; `.Child`, `.Children`, `.BorderE`, `.BorderS`, `.Collapsed`, `.FlexRowDir`, `.InsetE`, `.InsetS` and 11 more
-- **`kit.SidebarMenuItem`** (SidebarMenuItem, value): `kit.NewSidebarMenuItem(label)`; `.Children`, `.Icon`, `.OnClick`, `.Suffix`, `.AccessibilityLabel`, `.Active`, `.BorderE`, `.BorderS` and 22 more
+- **`kit.SidebarMenu`** (SidebarMenu, value): `kit.NewSidebarMenu()`; `.Child`, `.Children`, `.BorderE`, `.BorderS`, `.ButtonTextSize`, `.Collapsed`, `.FlexRowDir`, `.InputH` and 24 more
+- **`kit.SidebarMenuItem`** (SidebarMenuItem, value): `kit.NewSidebarMenuItem(label)`; `.Children`, `.Icon`, `.OnClick`, `.Suffix`, `.AccessibilityLabel`, `.Active`, `.BorderE`, `.BorderS` and 35 more
 
 ### component::skeleton
 
@@ -562,7 +568,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 
 ### component::switch
 
-- **`kit.SwitchEl`** (Switch, element): `kit.Switch(id)`; `.Label`, `.Checked`, `.OnClick`, `.OnChange`, `.Tooltip`, `.Small`, `.Large`, `.Disabled` and 18 more
+- **`kit.SwitchEl`** (Switch, element): `kit.Switch(id)`; `.Label`, `.Checked`, `.OnClick`, `.OnChange`, `.Tooltip`, `.Small`, `.Large`, `.Disabled` and 19 more
 
 ### component::tab
 
@@ -590,7 +596,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 
 ### component::text
 
-- **`editor.TextViewEl`** (TextView, element): `editor.HTML(source)` or `editor.Markdown(source)` or `editor.TextView(state)` (and 2 more); `.BlockquoteStyle`, `.BorderE`, `.BorderS`, `.CodeBlockActions`, `.FlexRowDir`, `.ImageSource`, `.InlineCodeStyle`, `.InsetE` and 27 more
+- **`editor.TextViewEl`** (TextView, element): `editor.HTML(source)` or `editor.Markdown(source)` or `editor.TextView(state)` (and 2 more); `.BlockquoteStyle`, `.BorderE`, `.BorderS`, `.CodeBlockActions`, `.FlexRowDir`, `.ImageSource`, `.InlineCodeStyle`, `.InsetE` and 28 more
 - **`editor.FrontmatterPlugin`** (FrontmatterPlugin, value): `editor.NewFrontmatterPlugin()` or `editor.NewFrontmatterPluginDefault()`; `.Setup`
 - **`editor.TextViewStyle`** (TextViewStyle, value): `editor.NewTextViewStyleDefault()`; `.CodeBlock`, `.HeadingFontSize`, `.InlineCode`, `.ParagraphGap`, `.Table`, `.TableCell`, `.TableHead`
 
@@ -605,7 +611,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 
 ### component::tooltip
 
-- **`overlay.KitTooltip`** (Tooltip, value): `overlay.NewKitTooltip(text)` or `overlay.NewKitTooltipElement(builder)`; `.Action`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart` and 10 more
+- **`overlay.KitTooltip`** (Tooltip, value): `overlay.NewKitTooltip(text)` or `overlay.NewKitTooltipElement(builder)`; `.Action`, `.BorderE`, `.BorderS`, `.ButtonTextSize`, `.FlexRowDir`, `.InputH`, `.InputPl`, `.InputPr` and 23 more
 
 ### component::tree
 
@@ -647,7 +653,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 - **`editor.BaseNumberInputEl`** (NumberInput, element): `editor.BaseNumberInput(state)`; `.Disabled`, `.BorderE`, `.BorderS`, `.ControlsRight`, `.DecrementButton`, `.FlexRowDir`, `.IncrementButton`, `.Input` and 14 more
 - **`editor.BaseOtpInputEl`** (OtpInput, element): `editor.BaseOtpInput(state)`; `.Disabled`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart` and 8 more
 - **`base.PaginationEl`** (Pagination, element): `base.Pagination(id, state)`; `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart`, `.Me` and 7 more
-- **`overlay.BasePopoverEl`** (Popover, element): `overlay.BasePopover(id)`; `.Content`, `.Anchor`, `.BorderE`, `.BorderS`, `.DefaultOpen`, `.FlexRowDir`, `.InsetE`, `.InsetS` and 17 more
+- **`overlay.BasePopoverEl`** (Popover, element): `overlay.BasePopover(id)`; `.Content`, `.Anchor`, `.BorderE`, `.BorderS`, `.Boundary`, `.DefaultOpen`, `.FlexRowDir`, `.InsetE` and 18 more
 - **`base.ProgressEl`** (Progress, element): `base.Progress(id)`; `.Value`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.Indeterminate`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd` and 9 more
 - **`base.RadioEl`** (Radio, element): `base.Radio(id)`; `.Checked`, `.OnChange`, `.Disabled`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS` and 12 more
 - **`base.RadioGroupEl`** (RadioGroup, element): `base.RadioGroup(id)`; `.Axis`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart` and 8 more
@@ -663,7 +669,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 - **`table.BaseTableHeadEl`** (TableHead, element): `table.BaseTableHead(id, columnIndex)`; `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart`, `.Me` and 7 more
 - **`table.BaseTableHeaderEl`** (TableHeader, element): `table.BaseTableHeader(id)`; `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart`, `.Me` and 7 more
 - **`table.BaseTableRowEl`** (TableRow, element): `table.BaseTableRow(id, rowIndex)`; `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart`, `.Me` and 7 more
-- **`editor.BaseTextViewEl`** (TextView, element): `editor.BaseHTML(source)` or `editor.BaseMarkdown(source)` or `editor.BaseTextView(state)` (and 2 more); `.BlockquoteStyle`, `.BorderE`, `.BorderS`, `.CodeBlockActions`, `.CodeBlockHighlighter`, `.FlexRowDir`, `.ImageSource`, `.InlineCodeStyle` and 28 more
+- **`editor.BaseTextViewEl`** (TextView, element): `editor.BaseHTML(source)` or `editor.BaseMarkdown(source)` or `editor.BaseTextView(state)` (and 2 more); `.BlockquoteStyle`, `.BorderE`, `.BorderS`, `.CodeBlockActions`, `.CodeBlockHighlighter`, `.FlexRowDir`, `.ImageSource`, `.InlineCodeStyle` and 29 more
 - **`editor.BaseTextareaEl`** (Textarea, element): `editor.BaseTextarea(state)`; `.OnTokenClick`, `.OnTokenHover`, `.Token`
 - **`base.TimeFieldEl`** (TimeField, element): `base.TimeField(id, state)`; `.Disabled`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart` and 10 more
 - **`base.ToggleEl`** (Toggle, element): `base.Toggle(id)`; `.OnChange`, `.Disabled`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd` and 11 more
@@ -684,8 +690,8 @@ methods, with parameter types, is in its generated file and in `go doc`.
 - **`base.NavPageEl`** (NavPage, element): `base.NavPageHanded(index)`; `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart`, `.Me` and 7 more
 - **`base.NavStackEl`** (NavStack, element): `base.NavStack(state)`; `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.Item`, `.JustifyFlexEnd`, `.JustifyFlexStart` and 9 more
 - **`editor.NumberInputTextEl`** (NumberInputText, element): `editor.NumberInputText()` or `editor.NumberInputTextDefault()`; `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart`, `.Me` and 7 more
-- **`overlay.PopupEl`** (Popup, element): `overlay.Popup(id, trigger)`; `.Content`, `.Anchor`, `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd` and 11 more
-- **`overlay.PositionerEl`** (Positioner, element): `overlay.PositionerSide(triggerBounds)` or `overlay.PositionerCorner(anchor, position)`; `.Align`, `.Margin`, `.Offset`, `.OnPosition`, `.Placement`, `.Position`
+- **`overlay.PopupEl`** (Popup, element): `overlay.Popup(id, trigger)`; `.Content`, `.Anchor`, `.BorderE`, `.BorderS`, `.Boundary`, `.FlexRowDir`, `.InsetE`, `.InsetS` and 12 more
+- **`overlay.PositionerEl`** (Positioner, element): `overlay.PositionerSide(triggerBounds)` or `overlay.PositionerCorner(anchor, position)`; `.Align`, `.Boundary`, `.Margin`, `.Offset`, `.OnPosition`, `.Placement`, `.Position`
 - **`base.ProgressIndicatorEl`** (ProgressIndicator, element): `base.ProgressIndicator()`; `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart`, `.Me` and 7 more
 - **`base.ProgressTrackEl`** (ProgressTrack, element): `base.ProgressTrack()`; `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart`, `.Me` and 7 more
 - **`base.ResizablePanelEl`** (ResizablePanel, element): `base.ResizablePanel()`; `.BorderE`, `.BorderS`, `.Fixed`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart` and 10 more
@@ -752,13 +758,13 @@ methods, with parameter types, is in its generated file and in `go doc`.
 - **`motion.TransitionState`** (TransitionState<f32>, kit state): `motion.NewTransitionStateDefault(cx)`; reads `.Sample`
 - **`table.TreeState`** (TreeState, kit state): `table.NewTreeState(cx)….Build()`; shown by `table.BaseTree(state)`, `table.KitTree(state)`, `table.Tree(state)`; built with `.Items`; reads `.Entry`, `.IndexOf`, `.ScrollHandle`, `.SelectedEntry`, `.SelectedIndex`, `.SelectedItem`; writes `.Focus`, `.RevealItem`, `.ScrollToItem`, `.SetItems`, `.SetSelectedIndex`, `.SetSelectedItem`; events `.OnTreeEvent(cx, f)`
 - **`gk.UndoHistory`** (UndoHistory<SharedString>, kit state): `gk.NewUndoHistory(cx)….Build()`; built with `.GroupInterval`, `.MaxUndos`; reads `.CanRedo`, `.CanUndo`, `.IsIgnoring`, `.Redo`, `.Undo`; writes `.Clear`, `.EndGrouping`, `.Push`, `.SetIgnoring`, `.StartGrouping`
-- **`table.VirtualListScrollHandle`** (VirtualListScrollHandle, kit state): `table.NewVirtualListScrollHandle(cx)`; reads `.BaseHandle`; writes `.ScrollToBottom`, `.ScrollToItem`
-- **`editor.BaseTextViewStyle`** (TextViewStyle, value): `editor.NewBaseTextViewStyleDefault()` or `editor.NewBaseTextViewStyleFromTheme(theme)`; `.WithBlockquoteStyle`, `.WithBorder`, `.WithCodeBackground`, `.WithCodeBlock`, `.WithDark`, `.WithForeground`, `.WithHeading`, `.WithInlineCode` and 10 more
+- **`gk.VirtualListScrollHandle`** (VirtualListScrollHandle, kit state): `table.NewVirtualListScrollHandle(cx)`; reads `.BaseHandle`; writes `.ScrollToBottom`, `.ScrollToItem`
+- **`editor.BaseTextViewStyle`** (TextViewStyle, value): `editor.NewBaseTextViewStyleDefault()` or `editor.NewBaseTextViewStyleFromTheme(theme)`; `.WithBlockquoteStyle`, `.WithBorder`, `.WithCodeBackground`, `.WithCodeBlock`, `.WithDark`, `.WithForeground`, `.WithHeading`, `.WithInlineCode` and 11 more
 - **`base.ButtonStyles`** (ButtonStyles, value): `base.NewButtonStylesDefault()`; `.Selected`, `.Disabled`
 - **`base.CheckboxIndicatorStyles`** (CheckboxIndicatorStyles, value): `base.NewCheckboxIndicatorStylesDefault()`; `.Checked`, `.Disabled`, `.Indeterminate`
 - **`base.CheckboxStyles`** (CheckboxStyles, value): `base.NewCheckboxStylesDefault()`; `.Checked`, `.Disabled`, `.Indeterminate`
 - **`base.GridArea`** (GridArea, value): `base.NewGridArea(id)`; `.Col`, `.ColSpan`, `.Locked`, `.MaxSpan`, `.MinSpan`, `.Row`, `.RowSpan`
-- **`base.GridItem`** (GridItem, value): `base.NewGridItem(id)`; `.AccessibilityLabel`, `.BorderE`, `.BorderS`, `.DragHandleOnly`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd` and 10 more
+- **`base.GridItem`** (GridItem, value): `base.NewGridItem(id)`; `.AccessibilityLabel`, `.BorderE`, `.BorderS`, `.ButtonTextSize`, `.DragHandleOnly`, `.FlexRowDir`, `.InputH`, `.InputPl` and 23 more
 - **`editor.InputStyles`** (InputStyles, value): `editor.NewInputStylesDefault()`; `.Disabled`, `.Focused`
 - **`base.LinkStyles`** (LinkStyles, value): `base.NewLinkStylesDefault()`; `.Disabled`
 - **`editor.MarkdownExtensions`** (MarkdownExtensions, value): `editor.NewMarkdownExtensionsDefault()`; `.BlockRenderer`, `.BlockSurface`, `.Frontmatter`, `.Mdx`, `.ParserRevision`, `.Plugin`, `.RawHTML`
@@ -774,7 +780,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 - **`gk.ScrollbarThumbStyle`** (ScrollbarThumbStyle, value): `gk.NewScrollbarThumbStyleDefault()`; `.Bg`, `.Inset`, `.MinLength`, `.Radius`, `.Width`
 - **`gk.ScrollbarTrackStyle`** (ScrollbarTrackStyle, value): `gk.NewScrollbarTrackStyleDefault()`; `.Bg`, `.BorderColor`, `.Width`
 - **`gk.Spring`** (Spring, value): `motion.NewPointerSpring()` or `motion.NewSpring(response)`; `.WithDamping`, `.WithEpsilon`, `.WithTravel`
-- **`gk.StateStyle`** (StateStyle, value): `gk.NewStateStyleDefault()`; `.BorderE`, `.BorderS`, `.FlexRowDir`, `.InsetE`, `.InsetS`, `.JustifyFlexEnd`, `.JustifyFlexStart`, `.Me` and 8 more
+- **`gk.StateStyle`** (StateStyle, value): `gk.NewStateStyleDefault()`; `.BorderE`, `.BorderS`, `.ButtonTextSize`, `.FlexRowDir`, `.InputH`, `.InputPl`, `.InputPr`, `.InputPx` and 21 more
 - **`base.SwitchStyles`** (SwitchStyles, value): `base.NewSwitchStylesDefault()`; `.Checked`, `.Disabled`
 - **`base.SwitchThumbStyles`** (SwitchThumbStyles, value): `base.NewSwitchThumbStylesDefault()`; `.Checked`, `.Disabled`
 - **`base.SwitchTrackStyles`** (SwitchTrackStyles, value): `base.NewSwitchTrackStylesDefault()`; `.Checked`, `.Disabled`
@@ -815,9 +821,9 @@ methods, with parameter types, is in its generated file and in `go doc`.
 - **`editor.CompletionMenuState`** (CompletionMenuState, kit state): `editor.NewCompletionMenuStateDefault(cx)`; reads `.Revision`
 - **`gk.CursorBlinkRead`** (CursorBlink, kit state): handed out by the kit (no constructor); reads `.IdleTimeout`, `.Interval`, `.IsSteady`
 - **`editor.DiagnosticSet`** (DiagnosticSet, kit state): handed out by the kit (no constructor); reads `.ForOffset`, `.IsEmpty`, `.Iter`, `.Len`, `.Range`; writes `.Clear`, `.Extend`, `.Push`
-- **`editor.DisplayMap`** (DisplayMap, kit state): `editor.NewDisplayMap(cx, font, fontSize, wrapWidth)`; reads `.Text`, `.BufferLineCount`, `.BufferLineToDisplayRow`, `.BufferLineToDisplayRowRange`, `.BufferPosToDisplayPos`, `.DisplayPosToBufferPos`, `.DisplayRowCount`, `.DisplayRowToBufferLine` and 9 more; writes `.ClearFolds`, `.OnLayoutChanged`, `.SetFoldCandidates`, `.SetFolded`, `.SetFont`, `.SetWrappingIndent`, `.ToggleFold`
+- **`editor.DisplayMap`** (DisplayMap, kit state): `editor.NewDisplayMap(cx, font, fontSize, wrapWidth)`; reads `.Text`, `.BufferLineCount`, `.BufferLineToDisplayRow`, `.BufferLineToDisplayRowRange`, `.BufferPosToDisplayPos`, `.DisplayPosToBufferPos`, `.DisplayRowCount`, `.DisplayRowToBufferLine` and 11 more; writes `.ClearFolds`, `.OnLayoutChanged`, `.SetFoldCandidates`, `.SetFolded`, `.SetFont`, `.SetWrappingIndent`, `.ToggleFold`
 - **`editor.ScrollbarContext`** (EditorScrollbarContext, kit state): handed out by the kit (no constructor); reads `.Axis`, `.ContentHeightF64`, `.Placement`, `.ScrollViewportSize`, `.ScrollYF64`
-- **`editor.State`** (EditorState, kit state): `editor.NewState(cx)….Build()`; shown by `editor.Editor(state)`; built with `.Placeholder`, `.Autocapitalize`, `.Autocorrect`, `.CleanOnEscape`, `.ContextMenu`, `.CursorSurroundingLines`, `.DefaultValue`, `.GutterDecorationsWidth` and 7 more; reads `.Text`, `.Value`, `.ContentHeightF64`, `.ContextMenuCapabilities`, `.ContextMenuOffset`, `.CreateDecorationsCollection`, `.CreateGutterDecorationsCollection`, `.CreateOverviewRulerDecorationsCollection` and 61 more; writes `.AddSelection`, `.ApplyHighlighterFoldCandidates`, `.BeginEdgeDrag`, `.Clean`, `.ClearDiagnosticPopover`, `.ClearHoverState`, `.CloseEditMenu`, `.CloseSearch` and 68 more; events `.OnInputEditsEvent(cx, f)`, `.OnInputEvent(cx, f)`
+- **`editor.State`** (EditorState, kit state): `editor.NewState(cx)….Build()`; shown by `editor.Editor(state)`; built with `.Placeholder`, `.Autocapitalize`, `.Autocorrect`, `.CleanOnEscape`, `.ContextMenu`, `.CursorSurroundingLines`, `.DefaultValue`, `.GutterDecorationsWidth` and 10 more; reads `.Text`, `.Value`, `.ContentHeightF64`, `.ContextMenuCapabilities`, `.ContextMenuHit`, `.ContextMenuMisspelling`, `.ContextMenuOffset`, `.CreateDecorationsCollection` and 69 more; writes `.AddSelection`, `.ApplyHighlighterFoldCandidates`, `.BeginEdgeDrag`, `.Clean`, `.ClearDiagnosticPopover`, `.ClearHoverState`, `.CloseEditMenu`, `.CloseSearch` and 74 more; events `.OnInputEditsEvent(cx, f)`, `.OnInputEvent(cx, f)`
 - **`editor.GutterDecorationCollection`** (GutterDecorationCollection, kit state): `editor.NewGutterDecorationCollectionDefault(cx)`; reads `.GetRanges`; writes `.Append`, `.Clear`, `.Dispose`, `.Set`
 - **`editor.InlineTokenClickEvent`** (InlineTokenClickEvent, kit state): handed out by the kit (no constructor); reads `.Bounds`, `.Click`, `.Range`, `.Token`
 - **`editor.InlineTokenContext`** (InlineTokenContext, kit state): handed out by the kit (no constructor); shown by `editor.InputToken(state)`; reads `.AvailableWidth`, `.IsDisabled`, `.IsReadonly`, `.IsSelected`, `.LineHeight`, `.Range`, `.Token`
@@ -826,14 +832,15 @@ methods, with parameter types, is in its generated file and in `go doc`.
 - **`editor.InlineTokenSpan`** (InlineTokenSpan, kit state): handed out by the kit (no constructor); reads `.Range`, `.Token`
 - **`editor.InputContent`** (InputContent, kit state): `editor.NewInputContent(cx, text)`; reads `.Text`, `.Tokens`, `.WithToken`
 - **`editor.InputContextMenuCapabilitiesRead`** (InputContextMenuCapabilities, kit state): handed out by the kit (no constructor); reads `.HasCodeActions`, `.HasDefinition`, `.HasSelection`, `.IsCodeEditor`, `.IsCopyable`, `.IsDisabled`, `.IsEditable`, `.IsMasked` and 1 more
-- **`editor.InputPresentation`** (InputPresentation, kit state): handed out by the kit (no constructor); reads `.Placeholder`, `.FocusHandle`, `.IsCodeEditor`, `.IsDisabled`, `.IsEditable`, `.IsLoading`, `.IsMasked`, `.IsMultiLine` and 3 more
-- **`editor.InputState`** (InputState, kit state): `editor.NewInputState(cx)….Build()`; shown by `editor.BaseInput(state)`, `editor.BaseNumberInput(state)`, `editor.Input(state)`, `base.NewQuestionnaireInputDefinition(state)`, `editor.NumberInput(state)`; built with `.Placeholder`, `.Autocapitalize`, `.Autocorrect`, `.CleanOnEscape`, `.ContextMenu`, `.CursorSurroundingLines`, `.DefaultValue`, `.InputAction` and 8 more; reads `.Text`, `.Value`, `.Content`, `.ContentHeightF64`, `.ContextMenuCapabilities`, `.ContextMenuOffset`, `.Cursor`, `.CursorPosition` and 53 more; writes `.AddSelection`, `.ApplyHighlighterFoldCandidates`, `.BeginEdgeDrag`, `.Clean`, `.CloseEditMenu`, `.CloseSearch`, `.EndEdgeDrag`, `.EnsureHighlighterFactory` and 47 more; events `.OnInputEditsEvent(cx, f)`, `.OnInputEvent(cx, f)`
+- **`editor.InputPresentation`** (InputPresentation, kit state): handed out by the kit (no constructor); reads `.Placeholder`, `.FocusHandle`, `.GutterSide`, `.IsCodeEditor`, `.IsDisabled`, `.IsEditable`, `.IsLoading`, `.IsMasked` and 4 more
+- **`editor.InputState`** (InputState, kit state): `editor.NewInputState(cx)….Build()`; shown by `editor.BaseInput(state)`, `editor.BaseNumberInput(state)`, `editor.Input(state)`, `base.NewQuestionnaireInputDefinition(state)`, `editor.NumberInput(state)`; built with `.Placeholder`, `.Autocapitalize`, `.Autocorrect`, `.CleanOnEscape`, `.ContextMenu`, `.CursorSurroundingLines`, `.DefaultValue`, `.InputAction` and 9 more; reads `.Text`, `.Value`, `.Content`, `.ContentHeightF64`, `.ContextMenuCapabilities`, `.ContextMenuHit`, `.ContextMenuMisspelling`, `.ContextMenuOffset` and 61 more; writes `.AddSelection`, `.ApplyHighlighterFoldCandidates`, `.BeginEdgeDrag`, `.Clean`, `.CloseEditMenu`, `.CloseSearch`, `.EndEdgeDrag`, `.EnsureHighlighterFactory` and 49 more; events `.OnInputEditsEvent(cx, f)`, `.OnInputEvent(cx, f)`
+- **`editor.LineDecorationCollection`** (LineDecorationCollection, kit state): handed out by the kit (no constructor); reads `.HasProvider`; writes `.Clear`, `.Dispose`, `.SetProvider`
 - **`editor.OverviewRulerDecorationCollection`** (OverviewRulerDecorationCollection, kit state): `editor.NewOverviewRulerDecorationCollectionDefault(cx)`; reads `.GetRanges`; writes `.Append`, `.Clear`, `.Dispose`, `.Set`
 - **`editor.RangeDecorationCollection`** (RangeDecorationCollection, kit state): handed out by the kit (no constructor); reads `.GetRanges`; writes `.Append`, `.Clear`, `.Dispose`, `.Set`
 - **`editor.SearchMatcher`** (SearchMatcher, kit state): `editor.NewSearchMatcher(cx)`; reads `.Label`, `.Current`, `.CurrentMatchIndex`, `.IsEmpty`, `.Len`, `.MatchedRanges`; writes `.UpdateCursorByOffset`, `.UpdateQuery`
 - **`editor.SearchSession`** (SearchSession, kit state): `editor.NewSearchSessionDefault(cx)`; reads `.IsActive`
 - **`editor.TextDecorationCollection`** (TextDecorationCollection, kit state): handed out by the kit (no constructor); reads `.GetRanges`; writes `.Append`, `.Clear`, `.Set`
-- **`editor.TextareaState`** (TextareaState, kit state): `editor.NewTextareaState(cx)….Build()`; shown by `editor.BaseTextarea(state)`, `editor.Textarea(state)`; built with `.Placeholder`, `.AutoGrow`, `.Autocapitalize`, `.Autocorrect`, `.CleanOnEscape`, `.ContextMenu`, `.CursorSurroundingLines`, `.DefaultValue` and 6 more; reads `.Text`, `.Value`, `.Content`, `.ContentHeightF64`, `.ContextMenuCapabilities`, `.ContextMenuOffset`, `.Cursor`, `.CursorPosition` and 54 more; writes `.AddSelection`, `.ApplyHighlighterFoldCandidates`, `.BeginEdgeDrag`, `.Clean`, `.CloseEditMenu`, `.CloseSearch`, `.EndEdgeDrag`, `.EnsureHighlighterFactory` and 50 more; events `.OnInputEditsEvent(cx, f)`, `.OnInputEvent(cx, f)`
+- **`editor.TextareaState`** (TextareaState, kit state): `editor.NewTextareaState(cx)….Build()`; shown by `editor.BaseTextarea(state)`, `editor.Textarea(state)`; built with `.Placeholder`, `.AutoGrow`, `.Autocapitalize`, `.Autocorrect`, `.CleanOnEscape`, `.ContextMenu`, `.CursorSurroundingLines`, `.DefaultValue` and 9 more; reads `.Text`, `.Value`, `.Content`, `.ContentHeightF64`, `.ContextMenuCapabilities`, `.ContextMenuHit`, `.ContextMenuMisspelling`, `.ContextMenuOffset` and 61 more; writes `.AddSelection`, `.ApplyHighlighterFoldCandidates`, `.BeginEdgeDrag`, `.Clean`, `.CloseEditMenu`, `.CloseSearch`, `.EndEdgeDrag`, `.EnsureHighlighterFactory` and 53 more; events `.OnInputEditsEvent(cx, f)`, `.OnInputEvent(cx, f)`
 - **`editor.AutoClosingPair`** (AutoClosingPair, value): `editor.NewAutoClosingPair(open, close_)`; `.NotIn`
 - **`editor.BracketPair`** (BracketPair, value): `editor.NewBracketPair(open, close_)`
 - **`gk.CursorBlink`** (CursorBlink, value): `editor.NewCursorBlinkDefault()` or `editor.NewCursorBlinkSteady()` or `editor.NewCursorBlinkBlinking(interval)`; `.WithIdleTimeout`
@@ -842,9 +849,11 @@ methods, with parameter types, is in its generated file and in `go doc`.
 - **`editor.InlineToken`** (InlineToken, value): `editor.NewInlineToken(id, text)`; `.WithLabel`
 - **`editor.InputAccessibility`** (InputAccessibility, value): `editor.NewInputAccessibility(role)`; `.WithAccessibilityID`, `.WithLabel`, `.WithPlaceholder`, `.WithValueExposed`
 - **`editor.LanguageConfig`** (LanguageConfig, value): `editor.NewLanguageConfigDefault()`; `.AutoCloseBefore`, `.AutoClosingPairs`, `.Brackets`, `.IndentationRules`
+- **`editor.LineDecoration`** (LineDecoration, value): `editor.NewLineDecoration(row)`; `.WithBackground`, `.WithGutterIcon`
 - **`editor.Lsp`** (Lsp, value): `editor.NewLspDefault()`; `.WithCompletionHighlighter`
 - **`editor.OverviewRulerDecoration`** (OverviewRulerDecoration, value): `editor.NewOverviewRulerDecorationDefault()` or `editor.NewOverviewRulerDecoration(range_)`; `.WithColor`, `.WithLane`
 - **`editor.RangeDecoration`** (RangeDecoration, value): `editor.NewRangeDecoration(range_)`; `.WithColor`, `.WithStyle`
+- **`editor.Spacer`** (Spacer, value): `editor.NewSpacerAbove(line, rows)` or `editor.NewSpacerBelow(line, rows)`; `.WithBackground`
 
 ### base::plot
 
@@ -894,7 +903,7 @@ methods, with parameter types, is in its generated file and in `go doc`.
 
 ### base::slider
 
-- **`base.SliderState`** (SliderState, kit state): `base.NewSliderState(cx)….Build()`; shown by `base.Slider(state)`, `kit.Slider(state)`, `base.SliderIndicator(state)`, `base.SliderThumb(state)`, `base.SliderTrack(state)`; built with `.DefaultValue`, `.Max`, `.Min`, `.Scale`, `.Step`; reads `.Value`, `.AccessibilityStep`, `.MaxValue`, `.MinValue`, `.StepValue`, `.TryValue`; writes `.SetValue`; events `.OnSliderEvent(cx, f)`
+- **`base.SliderState`** (SliderState, kit state): `base.NewSliderState(cx)….Build()`; shown by `base.Slider(state)`, `kit.Slider(state)`, `base.SliderIndicator(state)`, `base.SliderThumb(state)`, `base.SliderTrack(state)`; built with `.DefaultValue`, `.Mapping`, `.Max`, `.Min`, `.Step`; reads `.Value`, `.AccessibilityStep`, `.MaxValue`, `.MinValue`, `.StepValue`, `.TryValue`; writes `.SetValue`; events `.OnSliderEvent(cx, f)`
 
 ### base::text
 

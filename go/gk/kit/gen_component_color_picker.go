@@ -989,6 +989,88 @@ func (e ColorPickerEl) Top(length gk.Length) ColorPickerEl {
 // W calls <E as gpui_kit::Styled>::w.
 func (e ColorPickerEl) W(length gk.Length) ColorPickerEl { tStyledW(rt.N(e.Core), length); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e ColorPickerEl) ButtonTextSize(size gk.Size) ColorPickerEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e ColorPickerEl) InputH(size gk.Size) ColorPickerEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e ColorPickerEl) InputPl(size gk.Size) ColorPickerEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e ColorPickerEl) InputPr(size gk.Size) ColorPickerEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e ColorPickerEl) InputPx(size gk.Size) ColorPickerEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e ColorPickerEl) InputPy(size gk.Size) ColorPickerEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e ColorPickerEl) InputSize(size gk.Size) ColorPickerEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e ColorPickerEl) InputTextSize(size gk.Size) ColorPickerEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e ColorPickerEl) ListPx(size gk.Size) ColorPickerEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e ColorPickerEl) ListPy(size gk.Size) ColorPickerEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e ColorPickerEl) ListSize(size gk.Size) ColorPickerEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e ColorPickerEl) SizeWith(size gk.Size) ColorPickerEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e ColorPickerEl) TableCellSize(size gk.Size) ColorPickerEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // ColorSelectEl is gpui_kit::component::color_picker::ColorSelect.
 type ColorSelectEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -1940,3 +2022,85 @@ func (e ColorSelectEl) Top(length gk.Length) ColorSelectEl {
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e ColorSelectEl) W(length gk.Length) ColorSelectEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e ColorSelectEl) ButtonTextSize(size gk.Size) ColorSelectEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e ColorSelectEl) InputH(size gk.Size) ColorSelectEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e ColorSelectEl) InputPl(size gk.Size) ColorSelectEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e ColorSelectEl) InputPr(size gk.Size) ColorSelectEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e ColorSelectEl) InputPx(size gk.Size) ColorSelectEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e ColorSelectEl) InputPy(size gk.Size) ColorSelectEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e ColorSelectEl) InputSize(size gk.Size) ColorSelectEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e ColorSelectEl) InputTextSize(size gk.Size) ColorSelectEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e ColorSelectEl) ListPx(size gk.Size) ColorSelectEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e ColorSelectEl) ListPy(size gk.Size) ColorSelectEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e ColorSelectEl) ListSize(size gk.Size) ColorSelectEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e ColorSelectEl) SizeWith(size gk.Size) ColorSelectEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e ColorSelectEl) TableCellSize(size gk.Size) ColorSelectEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

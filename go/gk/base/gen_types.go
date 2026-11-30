@@ -662,6 +662,20 @@ func putRoleOverride(o *rt.Tape, v gk.RoleOverride) {
 	}
 }
 
+func putSize(o *rt.Tape, v gk.Size) {
+	switch x := v.(type) {
+	case gk.SizeKind:
+		_ = x
+		o.U16(uint16(x))
+	case gk.SizeSize:
+		_ = x
+		o.U16(0)
+		o.F32(x.Value)
+	default:
+		rt.Stop("a nil or unknown gk.Size was given to a builder: give one of its variants (gk.Size...)")
+	}
+}
+
 // SliderEvent represents gpui_kit::base::slider::SliderEvent with one struct type per variant.
 type SliderEvent interface{ isSliderEvent() }
 
@@ -741,6 +755,43 @@ type TimeFieldEventChange struct {
 }
 
 func (TimeFieldEventChange) isTimeFieldEvent() {}
+
+// ValueMapping represents gpui_kit::base::ValueMapping: unit variants use ValueMappingKind constants and payload variants use distinct struct types.
+type ValueMapping interface{ isValueMapping() }
+
+// ValueMappingKind represents unit variants of gpui_kit::base::ValueMapping (for example ValueMappingLinear).
+type ValueMappingKind uint16
+
+func (ValueMappingKind) isValueMapping() {}
+
+// ValueMappingKind unit variant values.
+const (
+	ValueMappingLinear      ValueMappingKind = 0 // gpui_kit::base::ValueMapping::Linear
+	ValueMappingLogarithmic ValueMappingKind = 1 // gpui_kit::base::ValueMapping::Logarithmic
+)
+
+// ValueMappingCustom represents gpui_kit::base::ValueMapping::Custom.
+type ValueMappingCustom struct {
+	ToNormalized   string
+	FromNormalized string
+}
+
+func (ValueMappingCustom) isValueMapping() {}
+
+func putValueMapping(o *rt.Tape, v ValueMapping) {
+	switch x := v.(type) {
+	case ValueMappingKind:
+		_ = x
+		o.U16(uint16(x))
+	case ValueMappingCustom:
+		_ = x
+		o.U16(2)
+		rt.PutExpr(o, x.ToNormalized, 1)
+		rt.PutExpr(o, x.FromNormalized, 1)
+	default:
+		rt.Stop("a nil or unknown base.ValueMapping was given to a builder: give one of its variants (base.ValueMapping...)")
+	}
+}
 
 // DateInto accepts any Go type accepted by `impl Into<gpui_kit::base::Date>`: Date, CivilDate, TupleCivilDateCivilDate.
 type DateInto interface{}
@@ -863,6 +914,24 @@ func putSliderValueInto(o *rt.Tape, v SliderValueInto) {
 		o.F32(x.V1)
 	default:
 		rt.Stop("a %T was given where the kit takes a SliderValueInto: give one of SliderValue, float32, TupleFloat32Float32", v)
+	}
+}
+
+// ValueMappingInto accepts any Go type accepted by `impl Into<gpui_kit::base::ValueMapping>`: ValueMapping, SliderScale.
+type ValueMappingInto interface{}
+
+func putValueMappingInto(o *rt.Tape, v ValueMappingInto) {
+	switch x := v.(type) {
+	case ValueMapping:
+		o.U8(0)
+		_ = x
+		putValueMapping(o, x)
+	case SliderScale:
+		o.U8(1)
+		_ = x
+		o.U16(uint16(x))
+	default:
+		rt.Stop("a %T was given where the kit takes a ValueMappingInto: give one of ValueMapping, SliderScale", v)
 	}
 }
 

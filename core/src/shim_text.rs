@@ -9,7 +9,7 @@
 //! foreground executor, which asks the host via `SHAPE_ASK_EVENT`, caches the
 //! decoded reply, and refreshes windows.
 
-use crate::genapi::{Call, Dx, GkResult, Put, R, Wire};
+use crate::genapi::{Call, Dx, GkResult, Put, R, Unwire, Wire};
 use crate::tape::Tape;
 use crate::ops::*;
 use crate::source;
@@ -23,6 +23,7 @@ use std::sync::{Arc, Mutex};
 
 type Decoded = Arc<dyn Any + Send + Sync>;
 type Decoder = Arc<dyn Fn(&[u8], &mut App) -> Option<Decoded> + Send + Sync>;
+type AnswerHook = Arc<dyn Fn(&[u8], &Decoded, &mut App) + Send + Sync>;
 
 /// Runs `f` with a `Dx` attached to the first open window and a minimal static
 /// empty tape, allowing `Ask` reply decoders that need `Dx` to decode values
@@ -54,6 +55,7 @@ struct Cache {
     answers: HashMap<Vec<u8>, Decoded>,
     asked: HashSet<Vec<u8>>,
     decoders: HashMap<Vec<u8>, Decoder>,
+    on_answer: Option<AnswerHook>,
 }
 
 /// Registry of active `Ask` caches keyed by source handle.
@@ -87,7 +89,7 @@ impl Ask {
         key: Vec<u8>,
         dec: fn(&mut R, &mut Dx) -> Option<S>,
         conv: fn(S) -> V,
-        fallback: fn() -> V,
+        fallback: impl FnOnce() -> V,
     ) -> V {
         STATS.lock().unwrap().0 += 1;
         let Some(cache) = &self.cache else {
@@ -115,6 +117,41 @@ impl Ask {
 }
 
 impl Ask {
+    /// Schedules an asynchronous host query for `key` if it is not already cached
+    /// or in flight, without returning a value.
+    pub fn pre_ask<S: Clone + Send + Sync + 'static>(
+        &self,
+        key: Vec<u8>,
+        dec: fn(&mut R, &mut Dx) -> Option<S>,
+    ) {
+        let Some(cache) = &self.cache else {
+            return;
+        };
+        let mut c = cache.lock().unwrap();
+        if c.answers.contains_key(&key) {
+            return;
+        }
+        if c.asked.insert(key.clone()) {
+            STATS.lock().unwrap().1 += 1;
+            let d: Decoder = Arc::new(move |bytes: &[u8], cx: &mut App| {
+                let mut r = R::new(bytes);
+                with_dx(cx, |dx| dec(&mut r, dx)).flatten().map(|s| Arc::new(s) as Decoded)
+            });
+            c.decoders.insert(key.clone(), d);
+            if let Some(tx) = PUMP.lock().unwrap().as_ref() {
+                let _ = tx.unbounded_send((self.src, key));
+            }
+        }
+    }
+
+    /// Registers a hook invoked on the foreground thread right after an answer is
+    /// inserted into this `Ask`'s cache.
+    pub fn set_on_answer(&self, f: impl Fn(&[u8], &Decoded, &mut App) + Send + Sync + 'static) {
+        if let Some(cache) = &self.cache {
+            cache.lock().unwrap().on_answer = Some(Arc::new(f));
+        }
+    }
+
     /// Discards all cached answers and in-flight keys so subsequent lookups
     /// re-query the host.
     pub fn clear(&self) {
@@ -176,8 +213,15 @@ fn answered(src: u64, key: Vec<u8>, bytes: &[u8], cx: &mut App) {
     let dec = cache.lock().unwrap().decoders.remove(&key);
     let Some(dec) = dec else { return };
     if let Some(v) = dec(bytes, cx) {
-        cache.lock().unwrap().answers.insert(key, v);
+        let hook = {
+            let mut c = cache.lock().unwrap();
+            c.answers.insert(key.clone(), v.clone());
+            c.on_answer.clone()
+        };
         STATS.lock().unwrap().2 += 1;
+        if let Some(hook) = hook {
+            hook(&key, &v, cx);
+        }
         cx.refresh_windows();
     }
 }
@@ -203,6 +247,25 @@ impl Wire for gpui_kit::base::text::CodeBlock {
         self.lang().map(|s| s.to_string()).put(out);
         self.code().put(out);
         self.meta().map(|s| s.to_string()).put(out);
+    }
+}
+
+impl Wire for gpui_kit::base::text::Link {
+    fn put(&self, out: &mut Vec<u8>) {
+        self.url.put(out);
+        self.title.put(out);
+    }
+}
+
+impl Unwire for gpui_kit::base::text::Link {
+    fn get(r: &mut R) -> Self {
+        let url = gpui_kit::SharedString::new(r.str());
+        let title = (r.u8() != 0).then(|| gpui_kit::SharedString::new(r.str()));
+        let mut link = gpui_kit::base::text::Link::new(url);
+        if let Some(t) = title {
+            link = link.title(t);
+        }
+        link
     }
 }
 

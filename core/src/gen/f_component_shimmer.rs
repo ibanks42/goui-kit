@@ -20,10 +20,10 @@ pub fn motion_wrap__component_shimmer(dx: &mut Dx, n: u32, w: crate::motion::Wra
         _ => return None,
     })
 }
-pub static FAM_109: Fam = Fam { name: "component/shimmer", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_shimmer), node: Some(node__component_shimmer), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_110: Fam = Fam { name: "component/shimmer", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_shimmer), node: Some(node__component_shimmer), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/shimmer component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_shimmer() { fam_register(109, &FAM_109); }
+pub extern "C" fn gk_use_component_shimmer() { fam_register(110, &FAM_110); }
 pub fn build_component_shimmer_style(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::shimmer::ShimmerStyle> {
     let (ty, args, first) = dx.node(n);
     make_component_shimmer_style(dx, ty, args, first)
@@ -47,7 +47,7 @@ pub fn apply_component_shimmer_style(dx: &mut Dx, mut el: gpui_kit::component::s
             257 => { el = { let a0 = genapi::color(r, &*dx.cx); <gpui_kit::component::shimmer::ShimmerStyle>::highlight_color(el, a0) }; }
             258 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::shimmer::ShimmerStyle>::once(el, a0) }; }
             259 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::shimmer::ShimmerStyle>::reverse(el, a0) }; }
-            260 => { el = { let Some((a0,)) = (|| Some((in_38(r, dx)?,)))() else { continue }; <gpui_kit::component::shimmer::ShimmerStyle>::spread(el, a0) }; }
+            260 => { el = { let Some((a0,)) = (|| Some((in_39(r, dx)?,)))() else { continue }; <gpui_kit::component::shimmer::ShimmerStyle>::spread(el, a0) }; }
             _ => bad_op("ShimmerStyle", op),
         }
     }
@@ -76,13 +76,14 @@ pub fn apply_component_shimmer_text(dx: &mut Dx, mut el: gpui_kit::component::sh
             258 => { el = { let a0 = element_id(r); <gpui_kit::component::shimmer::ShimmerText>::id(el, a0) }; }
             259 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::shimmer::ShimmerText>::once(el, a0) }; }
             260 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::shimmer::ShimmerText>::reverse(el, a0) }; }
-            261 => { el = { let Some((a0,)) = (|| Some((in_38(r, dx)?,)))() else { continue }; <gpui_kit::component::shimmer::ShimmerText>::spread(el, a0) }; }
+            261 => { el = { let Some((a0,)) = (|| Some((in_39(r, dx)?,)))() else { continue }; <gpui_kit::component::shimmer::ShimmerText>::spread(el, a0) }; }
             262 => { el = { let Some((a0,)) = (|| Some((build_component_shimmer_style(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::shimmer::ShimmerText>::with_shimmer_style(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("ShimmerText", op),
         }
     }

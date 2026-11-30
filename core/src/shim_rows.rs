@@ -922,8 +922,15 @@ pub fn row_menu(
 /// Builds a tree context-menu callback backed by row source `src`.
 pub fn tree_menu(
     src: u64,
-) -> impl Fn(usize, &TreeEntry, gpui_kit::component::menu::PopupMenu, &mut Window, &mut Context<'_, TreeState>) -> gpui_kit::component::menu::PopupMenu + 'static {
+) -> impl Fn(usize, &TreeEntry, gpui_kit::component::menu::PopupMenu, &mut Window, &mut Context<'_, gpui_kit::component::menu::PopupMenu>) -> gpui_kit::component::menu::PopupMenu + 'static {
     move |ix, _entry, menu, window, cx| row_menu(src, [source::key(0, ix as u32)], menu, window, cx)
+}
+
+/// Builds a tab-bar context-menu callback backed by row source `src`.
+pub fn tab_menu(
+    src: u64,
+) -> impl Fn(usize, gpui_kit::component::menu::PopupMenu, &mut Window, &mut Context<'_, gpui_kit::component::menu::PopupMenu>) -> gpui_kit::component::menu::PopupMenu + 'static {
+    move |ix, menu, window, cx| row_menu(src, [source::key(0, ix as u32)], menu, window, cx)
 }
 
 /// Mounts an auxiliary view handle into the window owning `src` and marks it

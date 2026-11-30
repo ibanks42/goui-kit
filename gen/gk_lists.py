@@ -198,6 +198,8 @@ def gpui_value(m, hc, name, args, out):
         return ["imgsrc"]
     if name == "CodeBlock" and out and not args and hc not in GPUI_HOMES:
         return ["libval", "gpui_kit::base::text::CodeBlock", "Code_Block"]
+    if name == "Link" and not args and hc == "gpui_base" and (out or getattr(m, "_ask", False)):
+        return ["libval", "gpui_kit::base::text::Link", "Text_Link"]
     if name == "CompletionItem" and not args and hc == "lsp_types":
         return ["libval", "lsp_types::CompletionItem", "Completion_Item"]
     if out and hc == "ropey" and name in ("Rope", "RopeSlice"):
@@ -438,7 +440,7 @@ def default_ctor(m, st, f, crate):
 
 # Allowed descriptor tags for Ask closure keys (serialized to Go) and returns (decoded from Go).
 ASK_KEY = {"bool", "int", "f32", "f64", "str", "leaf", "enum", "opt", "list", "tuple", "rec", "ref", "libval", "denum"}
-ASK_RET = {"bool", "int", "f32", "f64", "str", "leaf", "enum", "opt", "list", "tuple", "rec", "denum", "imgsrc"}
+ASK_RET = {"bool", "int", "f32", "f64", "str", "leaf", "enum", "opt", "list", "tuple", "rec", "denum", "imgsrc", "libval"}
 
 
 def ask_closure(m, ctx, kind, inputs, output, wrap, params, ptypes, payload):
@@ -495,6 +497,8 @@ def rust_ask(rs, d):
         finally:
             rs.call = was
         s_t, conv, fb = rt, "|v| v", "Default::default"
+        if key == ["ref", ["libval", "gpui_kit::base::text::Link", "Text_Link"]] and ret == ["opt", ["libval", "gpui_kit::base::text::Link", "Text_Link"]]:
+            fb = "|| Some(k0.clone())"
     body = (f"a.get::<{s_t}, {rt}>(crate::shim_text::key(&{args}), "
             f"|r: &mut genapi::R, dx: &mut genapi::Dx| -> Option<{s_t}> {{ let _ = &dx; Some({dec}) }}, {conv}, {fb})")
     return rs.wrap(wrap, "{ let a = crate::shim_text::Ask::take(r.u64()); move |%s| -> %s { %s } }" % (", ".join(ps), rt, body))

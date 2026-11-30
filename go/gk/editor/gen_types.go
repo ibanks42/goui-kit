@@ -120,6 +120,17 @@ const (
 	DiffSideModified DiffSide = 1
 )
 
+// GutterColumn is gpui_kit::base::input::GutterColumn.
+type GutterColumn uint16
+
+// GutterColumn enum values.
+const (
+	GutterColumnFoldIcons   GutterColumn = 0
+	GutterColumnLineNumbers GutterColumn = 1
+	GutterColumnIcons       GutterColumn = 2
+	GutterColumnDecorations GutterColumn = 3
+)
+
 // InputContentType is gpui_kit::component::input::InputContentType.
 type InputContentType uint16
 
@@ -288,12 +299,6 @@ type BaseDiagnostic struct {
 	Code     gk.Option[string]
 	Source   gk.Option[string]
 	Message  string
-}
-
-// BaseLink3 mirrors gpui_kit::base::text::Link. Includes only wire-supported fields.
-type BaseLink3 struct {
-	URL   string
-	Title gk.Option[string]
 }
 
 // BaseLsp mirrors gpui_kit::base::input::Lsp. Includes only wire-supported fields.
@@ -532,6 +537,13 @@ type InputEditsEvent struct {
 	Edits []TupleInputEditString
 }
 
+// InputHit mirrors gpui_kit::base::input::InputHit. Includes only wire-supported fields.
+type InputHit struct {
+	Area   InputHitArea
+	Row    gk.Option[int]
+	Spacer bool
+}
+
 // LinkMark mirrors gpui_kit::base::text::editor_host::LinkMark.
 type LinkMark struct {
 	URL        string
@@ -552,6 +564,22 @@ func putLinkMark(o *rt.Tape, v LinkMark) {
 		o.Str(x0)
 	} else {
 		o.U8(0)
+	}
+}
+
+// Misspelling mirrors gpui_kit::base::input::Misspelling.
+type Misspelling struct {
+	Range   gk.Range
+	Word    string
+	Guesses []string
+}
+
+func putMisspelling(o *rt.Tape, v Misspelling) {
+	rt.PutRange(o, v.Range)
+	o.Str(v.Word)
+	o.U32(uint32(len(v.Guesses)))
+	for _, x0 := range v.Guesses {
+		o.Str(x0)
 	}
 }
 
@@ -1147,6 +1175,23 @@ type InputEventBlur struct {
 }
 
 func (InputEventBlur) isInputEvent() {}
+
+// InputHitArea represents gpui_kit::base::input::InputHitArea with one struct type per variant.
+type InputHitArea interface{ isInputHitArea() }
+
+// InputHitAreaText represents gpui_kit::base::input::InputHitArea::Text.
+type InputHitAreaText struct {
+	Offset int
+}
+
+func (InputHitAreaText) isInputHitArea() {}
+
+// InputHitAreaGutter represents gpui_kit::base::input::InputHitArea::Gutter.
+type InputHitAreaGutter struct {
+	Column gk.Option[GutterColumn]
+}
+
+func (InputHitAreaGutter) isInputHitArea() {}
 
 // KitText represents gpui_kit::component::text::Text with one struct type per variant.
 type KitText interface{ isKitText() }
@@ -1774,8 +1819,22 @@ func rdInputEditsEvent(r *rt.Reader) (v InputEditsEvent) {
 	return
 }
 
+func rdInputHit(r *rt.Reader) (v InputHit) {
+	v.Area = rdInputHitArea(r)
+	v.Row = rt.RdOpt(r, func(r *rt.Reader) int { return int(r.U64()) })
+	v.Spacer = r.Bool()
+	return
+}
+
 func rdBaseLsp(r *rt.Reader) (v BaseLsp) {
 	v.CompletionMenu = rdCompletionMenuOptions(r)
+	return
+}
+
+func rdMisspelling(r *rt.Reader) (v Misspelling) {
+	v.Range = rt.RdRange(r)
+	v.Word = r.Str()
+	v.Guesses = rt.RdList(r, func(r *rt.Reader) string { return r.Str() })
 	return
 }
 
@@ -1817,6 +1876,17 @@ func rdTextOverflow(r *rt.Reader) gk.TextOverflow {
 		return gk.TextOverflowTruncateMiddle{Value: r.Str()}
 	}
 	rt.Stop("an event of type TextOverflow arrived with a variant this package does not know: the library and the package disagree. Build the app against the go/ folder of the download its libgouikit.so came from")
+	return nil
+}
+
+func rdInputHitArea(r *rt.Reader) InputHitArea {
+	switch r.U16() {
+	case 0:
+		return InputHitAreaText{Offset: int(r.U64())}
+	case 1:
+		return InputHitAreaGutter{Column: rt.RdOpt(r, func(r *rt.Reader) GutterColumn { return GutterColumn(r.U16()) })}
+	}
+	rt.Stop("an event of type InputHitArea arrived with a variant this package does not know: the library and the package disagree. Build the app against the go/ folder of the download its libgouikit.so came from")
 	return nil
 }
 

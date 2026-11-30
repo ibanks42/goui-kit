@@ -66,10 +66,10 @@ pub fn motion_wrap__component_speech(dx: &mut Dx, n: u32, w: crate::motion::Wrap
         _ => return None,
     })
 }
-pub static FAM_113: Fam = Fam { name: "component/speech", call: Some(call__component_speech), motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_speech), node: Some(node__component_speech), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_114: Fam = Fam { name: "component/speech", call: Some(call__component_speech), motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_speech), node: Some(node__component_speech), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/speech component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_speech() { fam_register(113, &FAM_113); }
+pub extern "C" fn gk_use_component_speech() { fam_register(114, &FAM_114); }
 pub fn build_component_speech_button(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::speech::SpeechButton> {
     let (ty, args, first) = dx.node(n);
     make_component_speech_button(dx, ty, args, first)
@@ -89,13 +89,14 @@ pub fn apply_component_speech_button(dx: &mut Dx, mut el: gpui_kit::component::s
         let r = &mut r;
         match op {
             256 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::speech::SpeechButton>::show_when_unsupported(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             17024..=17151 => { el = tr_disableable_5(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("SpeechButton", op),
         }
     }
@@ -119,7 +120,7 @@ pub fn apply_component_speech_indicator(dx: &mut Dx, mut el: gpui_kit::component
     while let Some((op, mut r)) = dx.op(&mut at) {
         let r = &mut r;
         match op {
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             _ => bad_op("SpeechIndicator", op),
         }
     }
@@ -144,12 +145,13 @@ pub fn apply_component_speech_waveform(dx: &mut Dx, mut el: gpui_kit::component:
         let r = &mut r;
         match op {
             256 => { el = { <gpui_kit::component::speech::SpeechWaveform>::liquid(el) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("SpeechWaveform", op),
         }
     }

@@ -618,7 +618,7 @@ class Rust:
         self.add(f"        {OP_STYLE} => style_tokens(style, r),")
         for t in sorted(m.traits.values(), key=lambda t: t.get("num") or 0):
             ops = [i for i in t["ops"] if i["status"] in ("bound", "bridged") and i.get("op") is not None]
-            if t["via_style"] and ops and not t["extra"] and t["name"] in ("Styled", "StyledExt"):
+            if t["via_style"] and ops and not t["extra"] and t["name"] in ("Styled", "StyledExt", "StyleSized"):
                 lo = TRAIT_BASE + (t["num"] << 7)
                 self.add(f"        {lo}..={lo + 127} => {{ let _ = {t['fn']}(W(style), op, r, dx); }}")
         self.add("        _ => return false,")

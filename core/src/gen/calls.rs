@@ -96,6 +96,7 @@ pub fn c_1173(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let cx 
 
 
 
+
 pub fn call__core(op: u16, r: &mut R, c: &mut genapi::Call) -> Option<genapi::GkResult<()>> {
     Some(match op {
         272 => c_272(r, c),

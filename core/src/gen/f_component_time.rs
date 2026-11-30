@@ -24,7 +24,7 @@ pub fn c_376(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let wind
 pub fn c_377(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let window = c.window()?; let entity = c.cx.new(|cx| { let mut s = <gpui_kit::component::date_picker::DatePickerState>::range(window, cx); for _ in 0..r.u16() { let op = r.u16(); s = sb_component_date_picker_state(s, op, r); } s }); let h = genapi::state_new(entity, c); c.out.extend_from_slice(&h.to_le_bytes()); Ok(()) }
 pub fn c_378(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = (r.i32(), r.i32()); genapi::state_update::<gpui_kit::component::date_picker::DatePickerState>(h, c, move |s, window, cx| { <gpui_kit::component::date_picker::DatePickerState>::set_year_range(s, a0, cx); })?; Ok(()) }
 pub fn c_1331(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(in_6_c(r))?; genapi::state_update::<gpui_kit::component::date_picker::DatePickerState>(h, c, move |s, window, cx| { <gpui_kit::component::date_picker::DatePickerState>::set_date(s, a0, window, cx); })?; Ok(()) }
-pub fn c_1332(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(de_44_c(r))?; genapi::state_update::<gpui_kit::component::date_picker::DatePickerState>(h, c, move |s, window, cx| { <gpui_kit::component::date_picker::DatePickerState>::set_date_time(s, a0, window, cx); })?; Ok(()) }
+pub fn c_1332(r: &mut R, c: &mut genapi::Call) -> genapi::GkResult<()> { let h = r.u64(); let a0 = genapi::decoded(de_46_c(r))?; genapi::state_update::<gpui_kit::component::date_picker::DatePickerState>(h, c, move |s, window, cx| { <gpui_kit::component::date_picker::DatePickerState>::set_date_time(s, a0, window, cx); })?; Ok(()) }
 pub fn call__component_time(op: u16, r: &mut R, c: &mut genapi::Call) -> Option<genapi::GkResult<()>> {
     Some(match op {
         374 => c_374(r, c),
@@ -55,10 +55,10 @@ pub fn motion_wrap__component_time(dx: &mut Dx, n: u32, w: crate::motion::Wrap) 
         _ => return None,
     })
 }
-pub static FAM_122: Fam = Fam { name: "component/time", call: Some(call__component_time), motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_time), node: Some(node__component_time), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_123: Fam = Fam { name: "component/time", call: Some(call__component_time), motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_time), node: Some(node__component_time), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/time component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_time() { fam_register(122, &FAM_122); }
+pub extern "C" fn gk_use_component_time() { fam_register(123, &FAM_123); }
 pub fn build_component_calendar(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::calendar::Calendar> {
     let (ty, args, first) = dx.node(n);
     make_component_calendar(dx, ty, args, first)
@@ -79,12 +79,13 @@ pub fn apply_component_calendar(dx: &mut Dx, mut el: gpui_kit::component::calend
         match op {
             256 => { el = { let a0 = r.u64() as usize; <gpui_kit::component::calendar::Calendar>::number_of_months(el, a0) }; }
             257 => { el = { let a0 = <jiff::civil::Weekday as genapi::Unwire>::get(r); <gpui_kit::component::calendar::Calendar>::first_day_of_week(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Calendar", op),
         }
     }
@@ -113,14 +114,15 @@ pub fn apply_component_date_picker(dx: &mut Dx, mut el: gpui_kit::component::dat
             258 => { el = { let a0 = r.u64() as usize; <gpui_kit::component::date_picker::DatePicker>::number_of_months(el, a0) }; }
             259 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::date_picker::DatePicker>::placeholder(el, a0) }; }
             260 => { el = { let Some((a0,)) = (|| Some(({ let n = r.u32() as usize; let mut v = Vec::with_capacity(n.min(4096)); for _ in 0..n { v.push(build_component_date_range_preset(dx, r.u32())?); } v },)))() else { continue }; <gpui_kit::component::date_picker::DatePicker>::presets(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             17024..=17151 => { el = tr_disableable_5(el, op, r, dx); }
             17280..=17407 => { el = tr_focusable_ext_8(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("DatePicker", op),
         }
     }
@@ -133,7 +135,7 @@ pub fn build_component_date_range_preset(dx: &mut Dx, n: u32) -> Option<gpui_kit
 pub fn make_component_date_range_preset(dx: &mut Dx, ty: u16, args: u32, first: u32) -> Option<gpui_kit::component::date_picker::DateRangePreset> {
     let r = &mut dx.args(args);
     let el: gpui_kit::component::date_picker::DateRangePreset = match ty {
-        836 => { let a0 = gpui_kit::SharedString::new(r.str()); let a1 = de_44(r, dx)?; <gpui_kit::component::date_picker::DateRangePreset>::date_time(a0, a1) }
+        836 => { let a0 = gpui_kit::SharedString::new(r.str()); let a1 = de_46(r, dx)?; <gpui_kit::component::date_picker::DateRangePreset>::date_time(a0, a1) }
         837 => { let a0 = gpui_kit::SharedString::new(r.str()); let a1 = <jiff::civil::Date as genapi::Unwire>::get(r); let a2 = <jiff::civil::Date as genapi::Unwire>::get(r); <gpui_kit::component::date_picker::DateRangePreset>::range(a0, a1, a2) }
         838 => { let a0 = gpui_kit::SharedString::new(r.str()); let a1 = <jiff::civil::Date as genapi::Unwire>::get(r); <gpui_kit::component::date_picker::DateRangePreset>::single(a0, a1) }
         _ => return bad_node("DateRangePreset", ty),
@@ -170,13 +172,14 @@ pub fn apply_component_time_field(dx: &mut Dx, mut el: gpui_kit::component::time
         let r = &mut r;
         match op {
             256 => { el = { let a0 = r.u8() != 0; <gpui_kit::component::time_field::TimeField>::invalid(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             17024..=17151 => { el = tr_disableable_5(el, op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("TimeField", op),
         }
     }

@@ -1096,3 +1096,85 @@ func (e MessageScrollerEl) W(length gk.Length) MessageScrollerEl {
 	tStyledW(rt.N(e.Core), length)
 	return e
 }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e MessageScrollerEl) ButtonTextSize(size gk.Size) MessageScrollerEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e MessageScrollerEl) InputH(size gk.Size) MessageScrollerEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e MessageScrollerEl) InputPl(size gk.Size) MessageScrollerEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e MessageScrollerEl) InputPr(size gk.Size) MessageScrollerEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e MessageScrollerEl) InputPx(size gk.Size) MessageScrollerEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e MessageScrollerEl) InputPy(size gk.Size) MessageScrollerEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e MessageScrollerEl) InputSize(size gk.Size) MessageScrollerEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e MessageScrollerEl) InputTextSize(size gk.Size) MessageScrollerEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e MessageScrollerEl) ListPx(size gk.Size) MessageScrollerEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e MessageScrollerEl) ListPy(size gk.Size) MessageScrollerEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e MessageScrollerEl) ListSize(size gk.Size) MessageScrollerEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e MessageScrollerEl) SizeWith(size gk.Size) MessageScrollerEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e MessageScrollerEl) TableCellSize(size gk.Size) MessageScrollerEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

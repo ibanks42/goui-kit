@@ -53,12 +53,14 @@ pub fn apply_base_popup(dx: &mut Dx, mut el: gpui_kit::base::Popup, first: u32) 
             257 => { el = { let a0 = dx.child(r.u32()); <gpui_kit::base::Popup>::content(el, a0) }; }
             258 => { el = { let a0 = gpui_kit::px(r.f32()); <gpui_kit::base::Popup>::offset(el, a0) }; }
             259 => { el = { let a0 = { let h = dx.handler(r); let k = dx.pin(); move |a0: gpui_kit::base::ResolvedPosition, a1: gpui_kit::Bounds<gpui_kit::Pixels>| { let _ = &k; crate::views_after::observe(h, 117, &(&a0, &a1)) } }; <gpui_kit::base::Popup>::on_position(el, a0) }; }
+            260 => { el = { let Some((a0,)) = (|| Some((rc_11(r, dx)?,)))() else { continue }; <gpui_kit::base::Popup>::boundary(el, a0) }; }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             16512..=16639 => { el = tr_interactive_element_0(el, op, r, dx); }
             16768..=16895 => { el = tr_stateful_interactive_element_2(el, op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Popup", op),
         }
     }

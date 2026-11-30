@@ -13,10 +13,10 @@ pub fn node__component_spinner(dx: &mut Dx, ty: u16, args: u32, first: u32) -> O
     };
     Some(el.unwrap_or_else(|| gpui_kit::div().into_any_element()))
 }
-pub static FAM_114: Fam = Fam { name: "component/spinner", call: None, motion_scope: None, motion_trap: None, motion_wrap: None, node: Some(node__component_spinner), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_115: Fam = Fam { name: "component/spinner", call: None, motion_scope: None, motion_trap: None, motion_wrap: None, node: Some(node__component_spinner), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/spinner component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_spinner() { fam_register(114, &FAM_114); }
+pub extern "C" fn gk_use_component_spinner() { fam_register(115, &FAM_115); }
 pub fn build_component_spinner(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::spinner::Spinner> {
     let (ty, args, first) = dx.node(n);
     make_component_spinner(dx, ty, args, first)
@@ -36,9 +36,9 @@ pub fn apply_component_spinner(dx: &mut Dx, mut el: gpui_kit::component::spinner
         let r = &mut r;
         match op {
             256 => { el = { let a0 = genapi::color(r, &*dx.cx); <gpui_kit::component::spinner::Spinner>::color(el, a0) }; }
-            257 => { el = { let a0 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_89(r.u16())); <gpui_kit::component::spinner::Spinner>::icon(el, a0) }; }
+            257 => { el = { let a0 = <gpui_kit::component::Icon as From<gpui_kit::component::IconName>>::from(en_90(r.u16())); <gpui_kit::component::spinner::Spinner>::icon(el, a0) }; }
             258 => { el = { let a0 = { let e = crate::shim_editor::Expr::new(r.str()); move |a0: f32| { (e.eval(&[(a0 as f64)]) as f32) } }; <gpui_kit::component::spinner::Spinner>::ease(el, a0) }; }
-            18176..=18303 => { el = tr_sizable_52(el, op, r, dx); }
+            18176..=18303 => { el = tr_sizable_55(el, op, r, dx); }
             _ => bad_op("Spinner", op),
         }
     }

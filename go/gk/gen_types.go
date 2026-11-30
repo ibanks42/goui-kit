@@ -346,15 +346,6 @@ const (
 	LayoutDirectionRtl LayoutDirection = 1
 )
 
-// ListSizingBehavior is gpui_kit::ListSizingBehavior.
-type ListSizingBehavior uint16
-
-// ListSizingBehavior enum values.
-const (
-	ListSizingBehaviorInfer ListSizingBehavior = 0
-	ListSizingBehaviorAuto  ListSizingBehavior = 1
-)
-
 // MotionStatus is gpui_kit::base::MotionStatus.
 type MotionStatus uint16
 
@@ -452,17 +443,6 @@ type ScrollSource uint16
 const (
 	ScrollSourcePointer ScrollSource = 0
 	ScrollSourceTouch   ScrollSource = 1
-)
-
-// ScrollStrategy is gpui_kit::ScrollStrategy.
-type ScrollStrategy uint16
-
-// ScrollStrategy enum values.
-const (
-	ScrollStrategyTop     ScrollStrategy = 0
-	ScrollStrategyCenter  ScrollStrategy = 1
-	ScrollStrategyBottom  ScrollStrategy = 2
-	ScrollStrategyNearest ScrollStrategy = 3
 )
 
 // ScrollbarAxis is gpui_kit::base::ScrollbarAxis.
@@ -1290,6 +1270,12 @@ type TextStyleRefinement struct {
 	TextOverflow    Option[TextOverflow]
 	TextAlign       Option[TextAlign]
 	LineClamp       Option[int]
+}
+
+// ThemeLoadError mirrors gpui_kit::component::ThemeLoadError. Includes only wire-supported fields.
+type ThemeLoadError struct {
+	Path    string
+	Message string
 }
 
 // ThemeTokens mirrors gpui_kit::component::ThemeTokens.
@@ -2926,6 +2912,12 @@ func rdKitThemeColor2(r *rt.Reader) (v KitThemeColor2) {
 	v.MagentaLight = rt.RdHsla(r)
 	v.Cyan = rt.RdHsla(r)
 	v.CyanLight = rt.RdHsla(r)
+	return
+}
+
+func rdThemeLoadError(r *rt.Reader) (v ThemeLoadError) {
+	v.Path = r.Str()
+	v.Message = r.Str()
 	return
 }
 

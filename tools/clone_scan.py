@@ -33,9 +33,11 @@ def scan(root):
     """Walk src/ under each pinned crate in root and return sorted Clone struct names."""
     out = {}
     for crate, pkg in CRATES.items():
-        folder = f"{pkg}-{locked(pkg)}"
+        src = os.path.join(root, f"{pkg}-{locked(pkg)}", "src")
+        if not os.path.isdir(src):
+            src = os.path.join(root, "crates", pkg.removeprefix("gpui-"), "src")
         names = set()
-        for d, _, files in os.walk(os.path.join(root, folder, "src")):
+        for d, _, files in os.walk(src):
             for f in files:
                 if not f.endswith(".rs"):
                     continue

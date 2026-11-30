@@ -265,7 +265,8 @@ fn mount(view: u64, c: &mut Call) -> GkResult<Entity<GkView>> {
     };
     if let Some(wh) = wh {
         rt::with(|s| s.mount(view, wh));
-        rt::mark_dirty(view, None, c.cx);
+        let window = c.window_opt();
+        rt::mark_dirty(view, window, c.cx);
     }
     Ok(entity)
 }

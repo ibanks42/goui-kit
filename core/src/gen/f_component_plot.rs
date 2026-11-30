@@ -22,10 +22,10 @@ pub fn motion_wrap__component_plot(dx: &mut Dx, n: u32, w: crate::motion::Wrap) 
         _ => return None,
     })
 }
-pub static FAM_96: Fam = Fam { name: "component/plot", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_plot), node: Some(node__component_plot), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_97: Fam = Fam { name: "component/plot", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_plot), node: Some(node__component_plot), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/plot component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_plot() { fam_register(96, &FAM_96); }
+pub extern "C" fn gk_use_component_plot() { fam_register(97, &FAM_97); }
 pub fn build_component_cross_line(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::plot::tooltip::CrossLine> {
     let (ty, args, first) = dx.node(n);
     make_component_cross_line(dx, ty, args, first)
@@ -111,8 +111,8 @@ pub fn apply_component_tooltip(dx: &mut Dx, mut el: gpui_kit::component::plot::t
             263 => { el = { let a0 = genapi::color(r, &*dx.cx); let a1 = gpui_kit::SharedString::new(r.str()); let a2 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::plot::tooltip::Tooltip>::row(el, a0, a1, a2) }; }
             264 => { el = { let a0 = gpui_kit::SharedString::new(r.str()); <gpui_kit::component::plot::tooltip::Tooltip>::title(el, a0) }; }
             265 => { el = { let a0 = genapi::color(r, &*dx.cx); <gpui_kit::component::plot::tooltip::Tooltip>::value_color(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18432..=18559 => { el = tr_theme_styled_55(el, op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18432..=18559 => { el = tr_theme_styled_58(el, op, r, dx); }
             17152..=17279 => { el = tr_element_ext_6(el, op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
@@ -121,6 +121,7 @@ pub fn apply_component_tooltip(dx: &mut Dx, mut el: gpui_kit::component::plot::t
             1 => { let c = dx.child(r.u32()); el = gpui_kit::ParentElement::child(el, c); }
             2 => { if let Some(v) = dx.child_view(r.u64()) { el = gpui_kit::ParentElement::child(el, v); } }
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("Tooltip", op),
         }
     }

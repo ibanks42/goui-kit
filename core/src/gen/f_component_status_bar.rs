@@ -20,10 +20,10 @@ pub fn motion_wrap__component_status_bar(dx: &mut Dx, n: u32, w: crate::motion::
         _ => return None,
     })
 }
-pub static FAM_115: Fam = Fam { name: "component/status_bar", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_status_bar), node: Some(node__component_status_bar), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_116: Fam = Fam { name: "component/status_bar", call: None, motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_status_bar), node: Some(node__component_status_bar), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/status_bar component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_status_bar() { fam_register(115, &FAM_115); }
+pub extern "C" fn gk_use_component_status_bar() { fam_register(116, &FAM_116); }
 pub fn build_component_status_bar(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::status_bar::StatusBar> {
     let (ty, args, first) = dx.node(n);
     make_component_status_bar(dx, ty, args, first)
@@ -44,8 +44,8 @@ pub fn apply_component_status_bar(dx: &mut Dx, mut el: gpui_kit::component::stat
         match op {
             256 => { el = { let a0 = dx.child(r.u32()); <gpui_kit::component::status_bar::StatusBar>::left(el, a0) }; }
             257 => { el = { let a0 = dx.child(r.u32()); <gpui_kit::component::status_bar::StatusBar>::right(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
-            18432..=18559 => { el = tr_theme_styled_55(el, op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18432..=18559 => { el = tr_theme_styled_58(el, op, r, dx); }
             17152..=17279 => { el = tr_element_ext_6(el, op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
@@ -54,6 +54,7 @@ pub fn apply_component_status_bar(dx: &mut Dx, mut el: gpui_kit::component::stat
             3 => { el = gpui_kit::ParentElement::child(el, gpui_kit::SharedString::new(r.str())); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("StatusBar", op),
         }
     }

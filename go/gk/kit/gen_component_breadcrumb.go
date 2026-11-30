@@ -900,6 +900,88 @@ func (e BreadcrumbEl) Top(length gk.Length) BreadcrumbEl { tStyledTop(rt.N(e.Cor
 // W calls <E as gpui_kit::Styled>::w.
 func (e BreadcrumbEl) W(length gk.Length) BreadcrumbEl { tStyledW(rt.N(e.Core), length); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e BreadcrumbEl) ButtonTextSize(size gk.Size) BreadcrumbEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e BreadcrumbEl) InputH(size gk.Size) BreadcrumbEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e BreadcrumbEl) InputPl(size gk.Size) BreadcrumbEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e BreadcrumbEl) InputPr(size gk.Size) BreadcrumbEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e BreadcrumbEl) InputPx(size gk.Size) BreadcrumbEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e BreadcrumbEl) InputPy(size gk.Size) BreadcrumbEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e BreadcrumbEl) InputSize(size gk.Size) BreadcrumbEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e BreadcrumbEl) InputTextSize(size gk.Size) BreadcrumbEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e BreadcrumbEl) ListPx(size gk.Size) BreadcrumbEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e BreadcrumbEl) ListPy(size gk.Size) BreadcrumbEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e BreadcrumbEl) ListSize(size gk.Size) BreadcrumbEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e BreadcrumbEl) SizeWith(size gk.Size) BreadcrumbEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e BreadcrumbEl) TableCellSize(size gk.Size) BreadcrumbEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // BreadcrumbItemEl is gpui_kit::component::breadcrumb::BreadcrumbItem.
 type BreadcrumbItemEl struct{ rt.ElAnimatableElement }
 
@@ -1891,5 +1973,87 @@ func (e BreadcrumbItemEl) Top(length gk.Length) BreadcrumbItemEl {
 // W calls <E as gpui_kit::Styled>::w.
 func (e BreadcrumbItemEl) W(length gk.Length) BreadcrumbItemEl {
 	tStyledW(rt.N(e.Core), length)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e BreadcrumbItemEl) ButtonTextSize(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e BreadcrumbItemEl) InputH(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e BreadcrumbItemEl) InputPl(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e BreadcrumbItemEl) InputPr(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e BreadcrumbItemEl) InputPx(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e BreadcrumbItemEl) InputPy(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e BreadcrumbItemEl) InputSize(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e BreadcrumbItemEl) InputTextSize(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e BreadcrumbItemEl) ListPx(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e BreadcrumbItemEl) ListPy(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e BreadcrumbItemEl) ListSize(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e BreadcrumbItemEl) SizeWith(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e BreadcrumbItemEl) TableCellSize(size gk.Size) BreadcrumbItemEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }

@@ -734,6 +734,88 @@ func (e ContextMenuDivEl) Children(children ...gk.Element) ContextMenuDivEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e ContextMenuDivEl) ButtonTextSize(size gk.Size) ContextMenuDivEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e ContextMenuDivEl) InputH(size gk.Size) ContextMenuDivEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e ContextMenuDivEl) InputPl(size gk.Size) ContextMenuDivEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e ContextMenuDivEl) InputPr(size gk.Size) ContextMenuDivEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e ContextMenuDivEl) InputPx(size gk.Size) ContextMenuDivEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e ContextMenuDivEl) InputPy(size gk.Size) ContextMenuDivEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e ContextMenuDivEl) InputSize(size gk.Size) ContextMenuDivEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e ContextMenuDivEl) InputTextSize(size gk.Size) ContextMenuDivEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e ContextMenuDivEl) ListPx(size gk.Size) ContextMenuDivEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e ContextMenuDivEl) ListPy(size gk.Size) ContextMenuDivEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e ContextMenuDivEl) ListSize(size gk.Size) ContextMenuDivEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e ContextMenuDivEl) SizeWith(size gk.Size) ContextMenuDivEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e ContextMenuDivEl) TableCellSize(size gk.Size) ContextMenuDivEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // PopupMenu is gpui_kit::component::menu::PopupMenu.
 type PopupMenu struct{ rt.Val }
 
@@ -741,6 +823,18 @@ type PopupMenu struct{ rt.Val }
 func NewPopupMenu() PopupMenu {
 	n := rt.NewValue(832)
 	return PopupMenu{Val: rt.MkVal(n)}
+}
+
+// Set the name assistive technology announces for the menu, usually the label of the control that
+// opens it.
+//
+// A submenu is named after its item unless this is set.
+//
+// AccessibilityLabel calls <gpui_kit::component::menu::PopupMenu>::accessibility_label.
+func (e PopupMenu) AccessibilityLabel(label string) PopupMenu {
+	o := rt.Op(rt.N(e.Core), 282)
+	o.Str(label)
+	return e
 }
 
 // Set the focus handle of Entity to handle actions.
@@ -1070,6 +1164,19 @@ func NewPopupMenuItemSeparator() PopupMenuItem {
 	return PopupMenuItem{Val: rt.MkVal(n)}
 }
 
+// Set the name assistive technology reads for an item drawn by `gk.NewPopupMenuItemElement`, which
+// has no label of its own to read: without one, a screen reader announces it as an unnamed menu
+// item.
+//
+// Only works for `ElementItem`; the other items are named by their label.
+//
+// AccessibilityLabel calls <gpui_kit::component::menu::PopupMenuItem>::accessibility_label.
+func (e PopupMenuItem) AccessibilityLabel(label string) PopupMenuItem {
+	o := rt.Op(rt.N(e.Core), 261)
+	o.Str(label)
+	return e
+}
+
 // Set the action for the menu item.
 //
 // Only works for `Item` and `ElementItem`.
@@ -1089,6 +1196,19 @@ func (e PopupMenuItem) Action(action gk.Action) PopupMenuItem {
 func (e PopupMenuItem) Checked(checked bool) PopupMenuItem {
 	o := rt.Op(rt.N(e.Core), 257)
 	o.Bool(checked)
+	return e
+}
+
+// Mark the item as a destructive action such as delete, stop, or close.
+//
+// Uses the theme danger color for the label, icon, and hover/selection highlight; a disabled
+// destructive item falls back to `muted_foreground`.
+//
+// Only works for `Item`.
+//
+// Danger calls <gpui_kit::component::menu::PopupMenuItem>::danger.
+func (e PopupMenuItem) Danger() PopupMenuItem {
+	rt.Op(rt.N(e.Core), 262)
 	return e
 }
 
@@ -1130,4 +1250,14 @@ func (e PopupMenuItem) OnClickDo(handler func(cx *gk.Cx)) PopupMenuItem {
 	o := rt.Op(rt.N(e.Core), 260)
 	o.U32(rt.Register(handler, 1))
 	return e
+}
+
+// ShowContextMenu is gpui_kit::component::menu::ShowContextMenu.
+type ShowContextMenu struct{ rt.Val }
+
+// NewShowContextMenuDefault calls <gpui_kit::component::menu::ShowContextMenu as Default>::default.
+func NewShowContextMenuDefault() ShowContextMenu {
+	rt.UseComponentMenu()
+	n := rt.NewValue(903)
+	return ShowContextMenu{Val: rt.MkVal(n)}
 }

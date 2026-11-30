@@ -1897,3 +1897,76 @@ func (e CheckboxEl) WithSize(size gk.SizeInto) CheckboxEl {
 //
 // Xsmall calls <E as gpui_kit::component::Sizable>::xsmall.
 func (e CheckboxEl) Xsmall() CheckboxEl { tSizableXsmall(rt.N(e.Core)); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e CheckboxEl) ButtonTextSize(size gk.Size) CheckboxEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e CheckboxEl) InputH(size gk.Size) CheckboxEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e CheckboxEl) InputPl(size gk.Size) CheckboxEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e CheckboxEl) InputPr(size gk.Size) CheckboxEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e CheckboxEl) InputPx(size gk.Size) CheckboxEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e CheckboxEl) InputPy(size gk.Size) CheckboxEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e CheckboxEl) InputSize(size gk.Size) CheckboxEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e CheckboxEl) InputTextSize(size gk.Size) CheckboxEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e CheckboxEl) ListPx(size gk.Size) CheckboxEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e CheckboxEl) ListPy(size gk.Size) CheckboxEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e CheckboxEl) ListSize(size gk.Size) CheckboxEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e CheckboxEl) SizeWith(size gk.Size) CheckboxEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e CheckboxEl) TableCellSize(size gk.Size) CheckboxEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}

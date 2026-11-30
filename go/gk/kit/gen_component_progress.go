@@ -902,6 +902,79 @@ func (e ProgressEl) WithSize(size gk.SizeInto) ProgressEl {
 // Xsmall calls <E as gpui_kit::component::Sizable>::xsmall.
 func (e ProgressEl) Xsmall() ProgressEl { tSizableXsmall(rt.N(e.Core)); return e }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e ProgressEl) ButtonTextSize(size gk.Size) ProgressEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e ProgressEl) InputH(size gk.Size) ProgressEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e ProgressEl) InputPl(size gk.Size) ProgressEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e ProgressEl) InputPr(size gk.Size) ProgressEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e ProgressEl) InputPx(size gk.Size) ProgressEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e ProgressEl) InputPy(size gk.Size) ProgressEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e ProgressEl) InputSize(size gk.Size) ProgressEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e ProgressEl) InputTextSize(size gk.Size) ProgressEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e ProgressEl) ListPx(size gk.Size) ProgressEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e ProgressEl) ListPy(size gk.Size) ProgressEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e ProgressEl) ListSize(size gk.Size) ProgressEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e ProgressEl) SizeWith(size gk.Size) ProgressEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e ProgressEl) TableCellSize(size gk.Size) ProgressEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // ProgressCircleEl is gpui_kit::component::progress::ProgressCircle.
 type ProgressCircleEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -2008,5 +2081,87 @@ func (e ProgressCircleEl) Child(child gk.Element) ProgressCircleEl {
 // Children calls <E as gpui_kit::ParentElement>::children.
 func (e ProgressCircleEl) Children(children ...gk.Element) ProgressCircleEl {
 	tParentElementChildren(rt.N(e.Core), children...)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e ProgressCircleEl) ButtonTextSize(size gk.Size) ProgressCircleEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e ProgressCircleEl) InputH(size gk.Size) ProgressCircleEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e ProgressCircleEl) InputPl(size gk.Size) ProgressCircleEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e ProgressCircleEl) InputPr(size gk.Size) ProgressCircleEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e ProgressCircleEl) InputPx(size gk.Size) ProgressCircleEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e ProgressCircleEl) InputPy(size gk.Size) ProgressCircleEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e ProgressCircleEl) InputSize(size gk.Size) ProgressCircleEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e ProgressCircleEl) InputTextSize(size gk.Size) ProgressCircleEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e ProgressCircleEl) ListPx(size gk.Size) ProgressCircleEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e ProgressCircleEl) ListPy(size gk.Size) ProgressCircleEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e ProgressCircleEl) ListSize(size gk.Size) ProgressCircleEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e ProgressCircleEl) SizeWith(size gk.Size) ProgressCircleEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e ProgressCircleEl) TableCellSize(size gk.Size) ProgressCircleEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }

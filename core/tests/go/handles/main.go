@@ -29,7 +29,7 @@ type App struct {
 
 	src    gk.RowSource
 	list   gktable.ListState
-	scroll gktable.VirtualListScrollHandle
+	scroll gk.VirtualListScrollHandle
 	events int
 
 	dialog overlay.DialogHandle

@@ -90,6 +90,7 @@ type App struct {
 	stSearchMatcher                     editor.SearchMatcher
 	stSearchSession                     editor.SearchSession
 	stSequence                          motion.Sequence
+	stSettingsState                     kit.SettingsState
 	stShapeKey                          chart.ShapeKey
 	stSliderState                       base.SliderState
 	stSpeechState                       kit.SpeechState
@@ -112,7 +113,7 @@ type App struct {
 	stTransitionState                   motion.TransitionState
 	stTreeState                         table.TreeState
 	stUndoHistory                       gk.UndoHistory
-	stVirtualListScrollHandle           table.VirtualListScrollHandle
+	stVirtualListScrollHandle           gk.VirtualListScrollHandle
 }
 
 var app = &App{}
@@ -1476,9 +1477,11 @@ func (a *App) makeStates(cx *gk.Cx) {
 	_ = a.stEditResult.Changed(cx)
 	fmt.Printf("states made Edit_Result builders=0 reads=1 writes=0 calls=0 events=0\n")
 	// Editor_Scrollbar_Context: not made here: no constructor with arguments this test can make
-	a.stEditorState = editor.NewState(cx).Autocapitalize(gk.AutocapitalizeNone).Autocorrect(true).CleanOnEscape().ContextMenu(true).CursorSurroundingLines(gk.Some[int](3)).DefaultValue("s").GutterDecorationsWidth(4).InputAction(gk.TextInputActionUnspecified).Language("s").MaskPattern(editor.MaskPatternNone).Placeholder("s").ScrollBeyondLastLine(gk.Some[int](3)).ScrollBounce(true).ScrollbarPlacement(gk.ScrollbarPlacementBottomRight).Searchable(true).Build()
+	a.stEditorState = editor.NewState(cx).Autocapitalize(gk.AutocapitalizeNone).Autocorrect(true).CleanOnEscape().ContextMenu(true).CursorSurroundingLines(gk.Some[int](3)).DefaultValue("s").GutterDecorationsWidth(4).GutterOrder([]editor.GutterColumn{editor.GutterColumnFoldIcons}).GutterSide(gk.SideLeft).InputAction(gk.TextInputActionUnspecified).Language("s").MaskPattern(editor.MaskPatternNone).Placeholder("s").ScrollBeyondLastLine(gk.Some[int](3)).ScrollBounce(true).ScrollbarPlacement(gk.ScrollbarPlacementBottomRight).Searchable(true).Build()
 	_ = a.stEditorState.ContentHeightF64(cx)
 	_ = a.stEditorState.ContextMenuCapabilities(cx)
+	_ = a.stEditorState.ContextMenuHit(cx)
+	_ = a.stEditorState.ContextMenuMisspelling(cx)
 	_ = a.stEditorState.ContextMenuOffset(cx)
 	_ = a.stEditorState.Cursor(cx)
 	_ = a.stEditorState.CursorPosition(cx)
@@ -1496,16 +1499,20 @@ func (a *App) makeStates(cx *gk.Cx) {
 	_ = a.stEditorState.DisplayMapIsBufferLineHidden(cx, 3)
 	_ = a.stEditorState.DisplayMapIsFoldCandidate(cx, 3)
 	_ = a.stEditorState.DisplayMapIsFoldedAt(cx, 3)
+	_ = a.stEditorState.DisplayMapIsSpacerRow(cx, 3)
 	_ = a.stEditorState.DisplayMapNearestVisibleDisplayRow(cx, 3)
 	_ = a.stEditorState.DisplayMapText(cx)
+	_ = a.stEditorState.DisplayMapVersion(cx)
 	_ = a.stEditorState.DisplayMapVisibleWrapRowCountForBufferLine(cx, 3)
 	_ = a.stEditorState.DisplayMapWrapRowCount(cx)
 	_ = a.stEditorState.DisplayMapWrapRowToDisplayRow(cx, 3)
 	_ = a.stEditorState.FoldCandidates(cx)
 	_ = a.stEditorState.HasOverlayActionHandler(cx)
+	_ = a.stEditorState.HitTest(cx, gk.GpuiPoint{X: 4, Y: 4})
 	_ = a.stEditorState.HoverPopover(cx)
 	_ = a.stEditorState.InputBounds(cx)
 	_ = a.stEditorState.IsCodeEditor(cx)
+	_ = a.stEditorState.IsComposing(cx)
 	_ = a.stEditorState.IsCopyable(cx)
 	_ = a.stEditorState.IsEditable(cx)
 	_ = a.stEditorState.IsMultiLine(cx)
@@ -1517,6 +1524,7 @@ func (a *App) makeStates(cx *gk.Cx) {
 	_ = a.stEditorState.Lsp(cx)
 	_ = a.stEditorState.Presentation(cx)
 	_ = a.stEditorState.RangeToBounds(cx, gk.Range{Lo: 1, Hi: 3})
+	_ = a.stEditorState.RowBounds(cx, 3)
 	_ = a.stEditorState.ScrollOffset(cx)
 	_ = a.stEditorState.ScrollYF64(cx)
 	_ = a.stEditorState.SearchActivationRevision(cx)
@@ -1560,6 +1568,7 @@ func (a *App) makeStates(cx *gk.Cx) {
 	a.stEditorState.OnContextMenu(cx, noop114)
 	a.stEditorState.OpenSearch(cx, true)
 	a.stEditorState.Refresh(cx)
+	a.stEditorState.RefreshSpacers(cx)
 	a.stEditorState.Replace(cx, "s")
 	a.stEditorState.ReplaceAll(cx, "s")
 	a.stEditorState.ScrollByYF64(cx, 1.5)
@@ -1574,6 +1583,8 @@ func (a *App) makeStates(cx *gk.Cx) {
 	a.stEditorState.SetFoldBackground(cx, gk.Some[gk.Color](gk.HSLA(0.5, 0.25, 0.75, 1)))
 	a.stEditorState.SetFolding(cx, true)
 	a.stEditorState.SetGutterDecorationsWidth(cx, 4)
+	a.stEditorState.SetGutterOrder(cx, []editor.GutterColumn{editor.GutterColumnFoldIcons})
+	a.stEditorState.SetGutterSide(cx, gk.SideLeft)
 	a.stEditorState.SetHighlighter(cx, "s")
 	a.stEditorState.SetIndentGuides(cx, true)
 	a.stEditorState.SetLineNumber(cx, true)
@@ -1599,13 +1610,14 @@ func (a *App) makeStates(cx *gk.Cx) {
 	a.stEditorState.SetValue(cx, string("s"))
 	a.stEditorState.SetWrappingIndent(cx, editor.WrappingIndentNone)
 	a.stEditorState.ShowCompletions(cx)
+	a.stEditorState.ShowHover(cx)
 	a.stEditorState.ToggleMasked(cx)
 	a.stEditorState.UnfoldAll(cx)
 	a.stEditorState.Unselect(cx)
 	a.stEditorState.UpdateEdgeDrag(cx, gk.GpuiPoint{X: 4, Y: 4})
 	a.subs = append(a.subs, a.stEditorState.OnInputEvent(cx, anyEvent97))
 	a.subs = append(a.subs, a.stEditorState.OnInputEditsEvent(cx, anyEvent120))
-	fmt.Printf("states made Editor_State builders=15 reads=55 writes=63 calls=8 events=2\n")
+	fmt.Printf("states made Editor_State builders=17 reads=62 writes=67 calls=8 events=2\n")
 	// Global_State: not made here: no constructor with arguments this test can make
 	a.stGridLayoutState = base.NewGridLayoutState(cx).Cols(3).Compaction(gk.Some[gk.Axis](gk.AxisVertical)).Draggable(true).PreventCollision(true).Resizable(true).Build()
 	_ = a.stGridLayoutState.ActiveItem(cx)
@@ -1668,9 +1680,12 @@ func (a *App) makeStates(cx *gk.Cx) {
 	_ = a.stInputState.Content(cx)
 	_ = a.stInputState.ContentHeightF64(cx)
 	_ = a.stInputState.ContextMenuCapabilities(cx)
+	_ = a.stInputState.ContextMenuHit(cx)
+	_ = a.stInputState.ContextMenuMisspelling(cx)
 	_ = a.stInputState.ContextMenuOffset(cx)
 	_ = a.stInputState.Cursor(cx)
 	_ = a.stInputState.CursorPosition(cx)
+	_ = a.stInputState.Decorations(cx)
 	_ = a.stInputState.DiagnosticPopover(cx)
 	_ = a.stInputState.Diagnostics(cx)
 	_ = a.stInputState.DisplayMapBufferLineCount(cx)
@@ -1685,13 +1700,17 @@ func (a *App) makeStates(cx *gk.Cx) {
 	_ = a.stInputState.DisplayMapIsBufferLineHidden(cx, 3)
 	_ = a.stInputState.DisplayMapIsFoldCandidate(cx, 3)
 	_ = a.stInputState.DisplayMapIsFoldedAt(cx, 3)
+	_ = a.stInputState.DisplayMapIsSpacerRow(cx, 3)
 	_ = a.stInputState.DisplayMapNearestVisibleDisplayRow(cx, 3)
 	_ = a.stInputState.DisplayMapText(cx)
+	_ = a.stInputState.DisplayMapVersion(cx)
 	_ = a.stInputState.DisplayMapVisibleWrapRowCountForBufferLine(cx, 3)
 	_ = a.stInputState.DisplayMapWrapRowCount(cx)
 	_ = a.stInputState.DisplayMapWrapRowToDisplayRow(cx, 3)
+	_ = a.stInputState.HitTest(cx, gk.GpuiPoint{X: 4, Y: 4})
 	_ = a.stInputState.InputBounds(cx)
 	_ = a.stInputState.IsCodeEditor(cx)
+	_ = a.stInputState.IsComposing(cx)
 	_ = a.stInputState.IsCopyable(cx)
 	_ = a.stInputState.IsEditable(cx)
 	_ = a.stInputState.IsMultiLine(cx)
@@ -1701,6 +1720,7 @@ func (a *App) makeStates(cx *gk.Cx) {
 	_ = a.stInputState.LineHeight(cx)
 	_ = a.stInputState.Presentation(cx)
 	_ = a.stInputState.RangeToBounds(cx, gk.Range{Lo: 1, Hi: 3})
+	_ = a.stInputState.RowBounds(cx, 3)
 	_ = a.stInputState.ScrollOffset(cx)
 	_ = a.stInputState.ScrollYF64(cx)
 	_ = a.stInputState.SearchActivationRevision(cx)
@@ -1743,6 +1763,7 @@ func (a *App) makeStates(cx *gk.Cx) {
 	a.stInputState.SetCleanOnEscape(cx, true)
 	a.stInputState.SetContextMenuEnabled(cx, true)
 	a.stInputState.SetCursorSurroundingLines(cx, gk.Some[int](3))
+	a.stInputState.SetDecorations(cx, []editor.TextDecoration{editor.TextDecoration{Range: gk.Range{Lo: 1, Hi: 3}, Style: gk.HighlightStyle{Color: gk.Some[gk.Color](gk.HSLA(0.5, 0.25, 0.75, 1)), FontWeight: gk.Some[gk.FontWeight](gk.FontWeight{V0: 1.5}), FontStyle: gk.Some[gk.FontStyle](gk.FontStyleNormal), BackgroundColor: gk.Some[gk.Color](gk.HSLA(0.5, 0.25, 0.75, 1)), Underline: gk.Some[gk.UnderlineStyle](gk.UnderlineStyle{Thickness: 4, Color: gk.Some[gk.Color](gk.HSLA(0.5, 0.25, 0.75, 1)), Wavy: true}), Strikethrough: gk.Some[gk.StrikethroughStyle](gk.StrikethroughStyle{Thickness: 4, Color: gk.Some[gk.Color](gk.HSLA(0.5, 0.25, 0.75, 1))}), FadeOut: gk.Some[float32](1.5)}}})
 	a.stInputState.SetDisabled(cx, true)
 	a.stInputState.SetFoldBackground(cx, gk.Some[gk.Color](gk.HSLA(0.5, 0.25, 0.75, 1)))
 	a.stInputState.SetHighlighter(cx, "s")
@@ -1770,13 +1791,14 @@ func (a *App) makeStates(cx *gk.Cx) {
 	a.stInputState.UpdateEdgeDrag(cx, gk.GpuiPoint{X: 4, Y: 4})
 	a.subs = append(a.subs, a.stInputState.OnInputEvent(cx, anyEvent97))
 	a.subs = append(a.subs, a.stInputState.OnInputEditsEvent(cx, anyEvent120))
-	fmt.Printf("states made Input_State builders=15 reads=51 writes=46 calls=6 events=2\n")
+	fmt.Printf("states made Input_State builders=15 reads=59 writes=47 calls=6 events=2\n")
 	// Keyframes: not made here: no constructor with arguments this test can make
 	// Leaf_Geometry: not made here: no constructor with arguments this test can make
+	// Line_Decoration_Collection: not made here: no constructor with arguments this test can make
 	// List_State: not made here: its constructor takes a row source (core/tests/rows)
 	// Markdown_Extensions_Arc: not made here: no constructor with arguments this test can make
 	// Markdown_Node_Read: not made here: no constructor with arguments this test can make
-	a.stMessageScrollerState = kit.NewMessageScrollerState(cx, 3)
+	a.stMessageScrollerState = kit.NewMessageScrollerState(cx, 3).WithUniformItemHeight(4).Build()
 	_ = a.stMessageScrollerState.IsFollowingTail(cx)
 	_ = a.stMessageScrollerState.IsScrolledUp(cx)
 	_ = a.stMessageScrollerState.ItemCount(cx)
@@ -1790,7 +1812,7 @@ func (a *App) makeStates(cx *gk.Cx) {
 	a.stMessageScrollerState.Remeasure(cx)
 	a.stMessageScrollerState.Reset(cx, 3)
 	a.stMessageScrollerState.ScrollToEnd(cx)
-	fmt.Printf("states made Message_Scroller_State builders=0 reads=4 writes=3 calls=6 events=0\n")
+	fmt.Printf("states made Message_Scroller_State builders=1 reads=4 writes=3 calls=6 events=0\n")
 	a.stNavStackState = base.NewNavStackState(cx)
 	_ = a.stNavStackState.Current(cx)
 	_ = a.stNavStackState.Depth(cx)
@@ -1957,10 +1979,15 @@ func (a *App) makeStates(cx *gk.Cx) {
 	fmt.Printf("states made Sequence builders=0 reads=2 writes=0 calls=1 events=0\n")
 	// Sequence_Sample: not made here: no constructor with arguments this test can make
 	// Sequence_Step: not made here: no constructor with arguments this test can make
+	a.stSettingsState = kit.NewSettingsState(cx)
+	_ = a.stSettingsState.SelectedIndex(cx)
+	a.stSettingsState.SetQuery(cx, "s")
+	a.stSettingsState.SetSelectedIndex(cx, kit.SelectIndex{PageIx: 3, GroupIx: gk.Some[int](3)})
+	fmt.Printf("states made Settings_State builders=0 reads=1 writes=2 calls=0 events=0\n")
 	a.stShapeKey = chart.NewShapeKey(cx, "s")
 	_ = a.stShapeKey.Finish(cx)
 	fmt.Printf("states made Shape_Key builders=0 reads=1 writes=0 calls=0 events=0\n")
-	a.stSliderState = base.NewSliderState(cx).DefaultValue(base.SliderValueSingle{Value: 1.5}).Max(1.5).Min(1.5).Scale(base.SliderScaleLinear).Step(1.5).Build()
+	a.stSliderState = base.NewSliderState(cx).DefaultValue(base.SliderValueSingle{Value: 1.5}).Mapping(base.ValueMappingLinear).Max(1.5).Min(1.5).Step(1.5).Build()
 	_ = a.stSliderState.AccessibilityStep(cx)
 	_ = a.stSliderState.MaxValue(cx)
 	_ = a.stSliderState.MinValue(cx)
@@ -2056,10 +2083,12 @@ func (a *App) makeStates(cx *gk.Cx) {
 	a.stTextViewState.SetSelectionFormat(cx, editor.SelectionFormatPlain)
 	a.stTextViewState.SetText(cx, "s")
 	fmt.Printf("states made Text_View_State builders=3 reads=4 writes=9 calls=1 events=0\n")
-	a.stTextareaState = editor.NewTextareaState(cx).AutoGrow(3, 3).Autocapitalize(gk.AutocapitalizeNone).Autocorrect(true).CleanOnEscape().ContextMenu(true).CursorSurroundingLines(gk.Some[int](3)).DefaultValue("s").InputAction(gk.TextInputActionUnspecified).MaskPattern(editor.MaskPatternNone).Placeholder("s").ScrollBeyondLastLine(gk.Some[int](3)).ScrollBounce(true).ScrollbarPlacement(gk.ScrollbarPlacementBottomRight).Searchable(true).Build()
+	a.stTextareaState = editor.NewTextareaState(cx).AutoGrow(3, 3).Autocapitalize(gk.AutocapitalizeNone).Autocorrect(true).CleanOnEscape().ContextMenu(true).CursorSurroundingLines(gk.Some[int](3)).DefaultValue("s").GutterOrder([]editor.GutterColumn{editor.GutterColumnFoldIcons}).GutterSide(gk.SideLeft).InputAction(gk.TextInputActionUnspecified).MaskPattern(editor.MaskPatternNone).Placeholder("s").ScrollBeyondLastLine(gk.Some[int](3)).ScrollBounce(true).ScrollbarPlacement(gk.ScrollbarPlacementBottomRight).Searchable(true).Build()
 	_ = a.stTextareaState.Content(cx)
 	_ = a.stTextareaState.ContentHeightF64(cx)
 	_ = a.stTextareaState.ContextMenuCapabilities(cx)
+	_ = a.stTextareaState.ContextMenuHit(cx)
+	_ = a.stTextareaState.ContextMenuMisspelling(cx)
 	_ = a.stTextareaState.ContextMenuOffset(cx)
 	_ = a.stTextareaState.Cursor(cx)
 	_ = a.stTextareaState.CursorPosition(cx)
@@ -2078,13 +2107,17 @@ func (a *App) makeStates(cx *gk.Cx) {
 	_ = a.stTextareaState.DisplayMapIsBufferLineHidden(cx, 3)
 	_ = a.stTextareaState.DisplayMapIsFoldCandidate(cx, 3)
 	_ = a.stTextareaState.DisplayMapIsFoldedAt(cx, 3)
+	_ = a.stTextareaState.DisplayMapIsSpacerRow(cx, 3)
 	_ = a.stTextareaState.DisplayMapNearestVisibleDisplayRow(cx, 3)
 	_ = a.stTextareaState.DisplayMapText(cx)
+	_ = a.stTextareaState.DisplayMapVersion(cx)
 	_ = a.stTextareaState.DisplayMapVisibleWrapRowCountForBufferLine(cx, 3)
 	_ = a.stTextareaState.DisplayMapWrapRowCount(cx)
 	_ = a.stTextareaState.DisplayMapWrapRowToDisplayRow(cx, 3)
+	_ = a.stTextareaState.HitTest(cx, gk.GpuiPoint{X: 4, Y: 4})
 	_ = a.stTextareaState.InputBounds(cx)
 	_ = a.stTextareaState.IsCodeEditor(cx)
+	_ = a.stTextareaState.IsComposing(cx)
 	_ = a.stTextareaState.IsCopyable(cx)
 	_ = a.stTextareaState.IsEditable(cx)
 	_ = a.stTextareaState.IsMultiLine(cx)
@@ -2094,6 +2127,7 @@ func (a *App) makeStates(cx *gk.Cx) {
 	_ = a.stTextareaState.LineHeight(cx)
 	_ = a.stTextareaState.Presentation(cx)
 	_ = a.stTextareaState.RangeToBounds(cx, gk.Range{Lo: 1, Hi: 3})
+	_ = a.stTextareaState.RowBounds(cx, 3)
 	_ = a.stTextareaState.ScrollOffset(cx)
 	_ = a.stTextareaState.ScrollYF64(cx)
 	_ = a.stTextareaState.SearchActivationRevision(cx)
@@ -2140,6 +2174,8 @@ func (a *App) makeStates(cx *gk.Cx) {
 	a.stTextareaState.SetDecorations(cx, []editor.TextDecoration{editor.TextDecoration{Range: gk.Range{Lo: 1, Hi: 3}, Style: gk.HighlightStyle{Color: gk.Some[gk.Color](gk.HSLA(0.5, 0.25, 0.75, 1)), FontWeight: gk.Some[gk.FontWeight](gk.FontWeight{V0: 1.5}), FontStyle: gk.Some[gk.FontStyle](gk.FontStyleNormal), BackgroundColor: gk.Some[gk.Color](gk.HSLA(0.5, 0.25, 0.75, 1)), Underline: gk.Some[gk.UnderlineStyle](gk.UnderlineStyle{Thickness: 4, Color: gk.Some[gk.Color](gk.HSLA(0.5, 0.25, 0.75, 1)), Wavy: true}), Strikethrough: gk.Some[gk.StrikethroughStyle](gk.StrikethroughStyle{Thickness: 4, Color: gk.Some[gk.Color](gk.HSLA(0.5, 0.25, 0.75, 1))}), FadeOut: gk.Some[float32](1.5)}}})
 	a.stTextareaState.SetDisabled(cx, true)
 	a.stTextareaState.SetFoldBackground(cx, gk.Some[gk.Color](gk.HSLA(0.5, 0.25, 0.75, 1)))
+	a.stTextareaState.SetGutterOrder(cx, []editor.GutterColumn{editor.GutterColumnFoldIcons})
+	a.stTextareaState.SetGutterSide(cx, gk.SideLeft)
 	a.stTextareaState.SetHighlighter(cx, "s")
 	a.stTextareaState.SetMaskPattern(cx, editor.MaskPatternNone)
 	a.stTextareaState.SetPlaceholder(cx, "s")
@@ -2166,7 +2202,7 @@ func (a *App) makeStates(cx *gk.Cx) {
 	a.stTextareaState.UpdateEdgeDrag(cx, gk.GpuiPoint{X: 4, Y: 4})
 	a.subs = append(a.subs, a.stTextareaState.OnInputEvent(cx, anyEvent97))
 	a.subs = append(a.subs, a.stTextareaState.OnInputEditsEvent(cx, anyEvent120))
-	fmt.Printf("states made Textarea_State builders=14 reads=52 writes=49 calls=6 events=2\n")
+	fmt.Printf("states made Textarea_State builders=16 reads=59 writes=51 calls=6 events=2\n")
 	// Theme: not made here: no constructor with arguments this test can make
 	// Theme_Color_Arc: not made here: no constructor with arguments this test can make
 	// Theme_Config_Rc: not made here: no constructor with arguments this test can make
@@ -2232,7 +2268,7 @@ func (a *App) makeStates(cx *gk.Cx) {
 	a.stVirtualListScrollHandle.ScrollToBottom(cx)
 	a.stVirtualListScrollHandle.ScrollToItem(cx, 3, gk.ScrollStrategyTop)
 	fmt.Printf("states made Virtual_List_Scroll_Handle builders=0 reads=1 writes=2 calls=0 events=0\n")
-	fmt.Printf("states made all n=76\n")
+	fmt.Printf("states made all n=77\n")
 }
 
 func (a *App) releaseStates(cx *gk.Cx) {
@@ -2339,6 +2375,8 @@ func (a *App) releaseStates(cx *gk.Cx) {
 	gk.Release(cx, a.stSearchSession)
 	_ = a.stSequence.From(cx)
 	gk.Release(cx, a.stSequence)
+	_ = a.stSettingsState.SelectedIndex(cx)
+	gk.Release(cx, a.stSettingsState)
 	_ = a.stShapeKey.Finish(cx)
 	gk.Release(cx, a.stShapeKey)
 	_ = a.stSliderState.AccessibilityStep(cx)
@@ -2385,7 +2423,7 @@ func (a *App) releaseStates(cx *gk.Cx) {
 	for _, sub := range a.subs {
 		gk.Release(cx, sub)
 	}
-	fmt.Printf("states released n=76 subscriptions=%d\n", len(a.subs))
+	fmt.Printf("states released n=77 subscriptions=%d\n", len(a.subs))
 }
 
 func (a *App) clicked(cx *gk.Cx, _ gk.ClickEvent) {

@@ -721,6 +721,84 @@ func tStatefulInteractiveElementTrackScroll(n *rt.Node, scrollHandle gk.ScrollHa
 	rt.PutObj(o, rt.H(scrollHandle.HCore))
 }
 
+// tStyleSizedButtonTextSize: gpui_kit::component::StyleSized::button_text_size.
+func tStyleSizedButtonTextSize(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18944)
+	putSize(o, size)
+}
+
+// tStyleSizedInputH: gpui_kit::component::StyleSized::input_h.
+func tStyleSizedInputH(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18945)
+	putSize(o, size)
+}
+
+// tStyleSizedInputPl: gpui_kit::component::StyleSized::input_pl.
+func tStyleSizedInputPl(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18946)
+	putSize(o, size)
+}
+
+// tStyleSizedInputPr: gpui_kit::component::StyleSized::input_pr.
+func tStyleSizedInputPr(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18947)
+	putSize(o, size)
+}
+
+// tStyleSizedInputPx: gpui_kit::component::StyleSized::input_px.
+func tStyleSizedInputPx(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18948)
+	putSize(o, size)
+}
+
+// tStyleSizedInputPy: gpui_kit::component::StyleSized::input_py.
+func tStyleSizedInputPy(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18949)
+	putSize(o, size)
+}
+
+// tStyleSizedInputSize: gpui_kit::component::StyleSized::input_size.
+func tStyleSizedInputSize(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18950)
+	putSize(o, size)
+}
+
+// tStyleSizedInputTextSize: gpui_kit::component::StyleSized::input_text_size.
+func tStyleSizedInputTextSize(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18951)
+	putSize(o, size)
+}
+
+// tStyleSizedListPx: gpui_kit::component::StyleSized::list_px.
+func tStyleSizedListPx(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18952)
+	putSize(o, size)
+}
+
+// tStyleSizedListPy: gpui_kit::component::StyleSized::list_py.
+func tStyleSizedListPy(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18953)
+	putSize(o, size)
+}
+
+// tStyleSizedListSize: gpui_kit::component::StyleSized::list_size.
+func tStyleSizedListSize(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18954)
+	putSize(o, size)
+}
+
+// tStyleSizedSizeWith: gpui_kit::component::StyleSized::size_with.
+func tStyleSizedSizeWith(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18955)
+	putSize(o, size)
+}
+
+// tStyleSizedTableCellSize: gpui_kit::component::StyleSized::table_cell_size.
+func tStyleSizedTableCellSize(n *rt.Node, size gk.Size) {
+	o := rt.Op(n, 18956)
+	putSize(o, size)
+}
+
 // tStyledAspectRatio: gpui_kit::Styled::aspect_ratio.
 func tStyledAspectRatio(n *rt.Node, ratio float32) {
 	o := rt.Op(n, 16896)

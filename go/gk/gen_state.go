@@ -1560,6 +1560,18 @@ func (s ThemeRegistry) DefaultThemes(cx *Cx) []TupleThemeModeThemeConfigRc {
 	})
 }
 
+// Returns the files in the themes directory that did not load on the last reload, each with why:
+// one that could not be read, or is not a valid theme set.
+//
+// FailedFiles calls <gpui_kit::component::ThemeRegistry>::failed_files.
+func (s ThemeRegistry) FailedFiles(cx *Cx) []ThemeLoadError {
+	rt.UseComponentTheme()
+	o := rt.NewReq(1840)
+	o.U64(rt.H(s.HCore))
+	r := rt.ObjGet(rt.H(s.HCore), cx, o)
+	return rt.RdList(r, func(r *rt.Reader) ThemeLoadError { return rdThemeLoadError(r) })
+}
+
 // Returns a sorted list of themes.
 //
 // SortedThemes calls <gpui_kit::component::ThemeRegistry>::sorted_themes.
@@ -1569,6 +1581,19 @@ func (s ThemeRegistry) SortedThemes(cx *Cx) []ThemeConfigRc {
 	o.U64(rt.H(s.HCore))
 	r := rt.ObjGet(rt.H(s.HCore), cx, o)
 	return rt.RdList(r, func(r *rt.Reader) ThemeConfigRc { return ThemeConfigRc{HCore: rt.MkH(r.U64())} })
+}
+
+// Returns the file in the themes directory the theme `name` was loaded from, or `None` for a
+// default theme or one loaded from a string.
+//
+// ThemePath calls <gpui_kit::component::ThemeRegistry>::theme_path.
+func (s ThemeRegistry) ThemePath(cx *Cx, name string) Option[string] {
+	rt.UseComponentTheme()
+	o := rt.NewReq(1854)
+	o.U64(rt.H(s.HCore))
+	o.Str(name)
+	r := rt.ObjGet(rt.H(s.HCore), cx, o)
+	return rt.RdOpt(r, func(r *rt.Reader) string { return r.Str() })
 }
 
 // Returns a reference to the map of themes (including default themes).

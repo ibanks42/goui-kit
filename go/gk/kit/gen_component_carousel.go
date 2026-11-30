@@ -913,6 +913,79 @@ func (e CarouselEl) FocusRing(enabled bool) CarouselEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e CarouselEl) ButtonTextSize(size gk.Size) CarouselEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e CarouselEl) InputH(size gk.Size) CarouselEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e CarouselEl) InputPl(size gk.Size) CarouselEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e CarouselEl) InputPr(size gk.Size) CarouselEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e CarouselEl) InputPx(size gk.Size) CarouselEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e CarouselEl) InputPy(size gk.Size) CarouselEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e CarouselEl) InputSize(size gk.Size) CarouselEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e CarouselEl) InputTextSize(size gk.Size) CarouselEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e CarouselEl) ListPx(size gk.Size) CarouselEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e CarouselEl) ListPy(size gk.Size) CarouselEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e CarouselEl) ListSize(size gk.Size) CarouselEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e CarouselEl) SizeWith(size gk.Size) CarouselEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e CarouselEl) TableCellSize(size gk.Size) CarouselEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // CarouselContentEl is gpui_kit::component::carousel::CarouselContent.
 type CarouselContentEl struct{ rt.ElAnimatableElement }
 
@@ -1977,6 +2050,88 @@ func (e CarouselContentEl) W(length gk.Length) CarouselContentEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e CarouselContentEl) ButtonTextSize(size gk.Size) CarouselContentEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e CarouselContentEl) InputH(size gk.Size) CarouselContentEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e CarouselContentEl) InputPl(size gk.Size) CarouselContentEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e CarouselContentEl) InputPr(size gk.Size) CarouselContentEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e CarouselContentEl) InputPx(size gk.Size) CarouselContentEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e CarouselContentEl) InputPy(size gk.Size) CarouselContentEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e CarouselContentEl) InputSize(size gk.Size) CarouselContentEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e CarouselContentEl) InputTextSize(size gk.Size) CarouselContentEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e CarouselContentEl) ListPx(size gk.Size) CarouselContentEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e CarouselContentEl) ListPy(size gk.Size) CarouselContentEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e CarouselContentEl) ListSize(size gk.Size) CarouselContentEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e CarouselContentEl) SizeWith(size gk.Size) CarouselContentEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e CarouselContentEl) TableCellSize(size gk.Size) CarouselContentEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // CarouselItemEl is gpui_kit::component::carousel::CarouselItem.
 type CarouselItemEl struct{ rt.ElAnimatableElement }
 
@@ -2988,6 +3143,88 @@ func (e CarouselItemEl) Top(length gk.Length) CarouselItemEl {
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e CarouselItemEl) W(length gk.Length) CarouselItemEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e CarouselItemEl) ButtonTextSize(size gk.Size) CarouselItemEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e CarouselItemEl) InputH(size gk.Size) CarouselItemEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e CarouselItemEl) InputPl(size gk.Size) CarouselItemEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e CarouselItemEl) InputPr(size gk.Size) CarouselItemEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e CarouselItemEl) InputPx(size gk.Size) CarouselItemEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e CarouselItemEl) InputPy(size gk.Size) CarouselItemEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e CarouselItemEl) InputSize(size gk.Size) CarouselItemEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e CarouselItemEl) InputTextSize(size gk.Size) CarouselItemEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e CarouselItemEl) ListPx(size gk.Size) CarouselItemEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e CarouselItemEl) ListPy(size gk.Size) CarouselItemEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e CarouselItemEl) ListSize(size gk.Size) CarouselItemEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e CarouselItemEl) SizeWith(size gk.Size) CarouselItemEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e CarouselItemEl) TableCellSize(size gk.Size) CarouselItemEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
 
 // CarouselNextEl is gpui_kit::component::carousel::CarouselNext.
 type CarouselNextEl struct {
@@ -4024,6 +4261,88 @@ func (e CarouselNextEl) Child(child gk.Element) CarouselNextEl {
 // Children calls <E as gpui_kit::ParentElement>::children.
 func (e CarouselNextEl) Children(children ...gk.Element) CarouselNextEl {
 	tParentElementChildren(rt.N(e.Core), children...)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e CarouselNextEl) ButtonTextSize(size gk.Size) CarouselNextEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e CarouselNextEl) InputH(size gk.Size) CarouselNextEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e CarouselNextEl) InputPl(size gk.Size) CarouselNextEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e CarouselNextEl) InputPr(size gk.Size) CarouselNextEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e CarouselNextEl) InputPx(size gk.Size) CarouselNextEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e CarouselNextEl) InputPy(size gk.Size) CarouselNextEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e CarouselNextEl) InputSize(size gk.Size) CarouselNextEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e CarouselNextEl) InputTextSize(size gk.Size) CarouselNextEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e CarouselNextEl) ListPx(size gk.Size) CarouselNextEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e CarouselNextEl) ListPy(size gk.Size) CarouselNextEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e CarouselNextEl) ListSize(size gk.Size) CarouselNextEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e CarouselNextEl) SizeWith(size gk.Size) CarouselNextEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e CarouselNextEl) TableCellSize(size gk.Size) CarouselNextEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 
@@ -5107,6 +5426,88 @@ func (e CarouselPaginationEl) Top(length gk.Length) CarouselPaginationEl {
 // W calls <E as gpui_kit::Styled>::w.
 func (e CarouselPaginationEl) W(length gk.Length) CarouselPaginationEl {
 	tStyledW(rt.N(e.Core), length)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e CarouselPaginationEl) ButtonTextSize(size gk.Size) CarouselPaginationEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e CarouselPaginationEl) InputH(size gk.Size) CarouselPaginationEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e CarouselPaginationEl) InputPl(size gk.Size) CarouselPaginationEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e CarouselPaginationEl) InputPr(size gk.Size) CarouselPaginationEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e CarouselPaginationEl) InputPx(size gk.Size) CarouselPaginationEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e CarouselPaginationEl) InputPy(size gk.Size) CarouselPaginationEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e CarouselPaginationEl) InputSize(size gk.Size) CarouselPaginationEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e CarouselPaginationEl) InputTextSize(size gk.Size) CarouselPaginationEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e CarouselPaginationEl) ListPx(size gk.Size) CarouselPaginationEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e CarouselPaginationEl) ListPy(size gk.Size) CarouselPaginationEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e CarouselPaginationEl) ListSize(size gk.Size) CarouselPaginationEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e CarouselPaginationEl) SizeWith(size gk.Size) CarouselPaginationEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e CarouselPaginationEl) TableCellSize(size gk.Size) CarouselPaginationEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }
 
@@ -6240,6 +6641,88 @@ func (e CarouselPaginationItemEl) W(length gk.Length) CarouselPaginationItemEl {
 	return e
 }
 
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e CarouselPaginationItemEl) ButtonTextSize(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e CarouselPaginationItemEl) InputH(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e CarouselPaginationItemEl) InputPl(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e CarouselPaginationItemEl) InputPr(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e CarouselPaginationItemEl) InputPx(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e CarouselPaginationItemEl) InputPy(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e CarouselPaginationItemEl) InputSize(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e CarouselPaginationItemEl) InputTextSize(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e CarouselPaginationItemEl) ListPx(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e CarouselPaginationItemEl) ListPy(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e CarouselPaginationItemEl) ListSize(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e CarouselPaginationItemEl) SizeWith(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e CarouselPaginationItemEl) TableCellSize(size gk.Size) CarouselPaginationItemEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
+
 // CarouselPreviousEl is gpui_kit::component::carousel::CarouselPrevious.
 type CarouselPreviousEl struct {
 	rt.ElAnimatableElementSizableNode
@@ -7338,5 +7821,87 @@ func (e CarouselPreviousEl) Child(child gk.Element) CarouselPreviousEl {
 // Children calls <E as gpui_kit::ParentElement>::children.
 func (e CarouselPreviousEl) Children(children ...gk.Element) CarouselPreviousEl {
 	tParentElementChildren(rt.N(e.Core), children...)
+	return e
+}
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e CarouselPreviousEl) ButtonTextSize(size gk.Size) CarouselPreviousEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e CarouselPreviousEl) InputH(size gk.Size) CarouselPreviousEl {
+	tStyleSizedInputH(rt.N(e.Core), size)
+	return e
+}
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e CarouselPreviousEl) InputPl(size gk.Size) CarouselPreviousEl {
+	tStyleSizedInputPl(rt.N(e.Core), size)
+	return e
+}
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e CarouselPreviousEl) InputPr(size gk.Size) CarouselPreviousEl {
+	tStyleSizedInputPr(rt.N(e.Core), size)
+	return e
+}
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e CarouselPreviousEl) InputPx(size gk.Size) CarouselPreviousEl {
+	tStyleSizedInputPx(rt.N(e.Core), size)
+	return e
+}
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e CarouselPreviousEl) InputPy(size gk.Size) CarouselPreviousEl {
+	tStyleSizedInputPy(rt.N(e.Core), size)
+	return e
+}
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e CarouselPreviousEl) InputSize(size gk.Size) CarouselPreviousEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e CarouselPreviousEl) InputTextSize(size gk.Size) CarouselPreviousEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e CarouselPreviousEl) ListPx(size gk.Size) CarouselPreviousEl {
+	tStyleSizedListPx(rt.N(e.Core), size)
+	return e
+}
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e CarouselPreviousEl) ListPy(size gk.Size) CarouselPreviousEl {
+	tStyleSizedListPy(rt.N(e.Core), size)
+	return e
+}
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e CarouselPreviousEl) ListSize(size gk.Size) CarouselPreviousEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e CarouselPreviousEl) SizeWith(size gk.Size) CarouselPreviousEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e CarouselPreviousEl) TableCellSize(size gk.Size) CarouselPreviousEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
 	return e
 }

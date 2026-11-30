@@ -785,8 +785,26 @@ pub fn virtual_list(dx: &mut genapi::Dx, args: u32, first: u32) -> gpui_kit::Any
     };
     let mut at = first;
     while let Some((op, mut r)) = dx.op(&mut at) {
-        if !crate::generated::style_op(el.style(), op, &mut r, dx) {
-            eprintln!("gk: op {op} is not a virtual list op");
+        match op {
+            256 => {
+                let h = genapi::obj_shown::<gpui_kit::base::VirtualListScrollHandle>(r.u64());
+                el = el.track_scroll(&h);
+            }
+            257 => {
+                let b = match r.u16() {
+                    1 => gpui_kit::ListSizingBehavior::Auto,
+                    _ => gpui_kit::ListSizingBehavior::Infer,
+                };
+                el = el.with_sizing_behavior(b);
+            }
+            258 => {
+                el = el.with_item_to_measure_index(r.u64() as usize);
+            }
+            _ => {
+                if !crate::generated::style_op(el.style(), op, &mut r, dx) {
+                    eprintln!("gk: op {op} is not a virtual list op");
+                }
+            }
         }
     }
     el.into_any_element()

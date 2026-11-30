@@ -8,7 +8,9 @@ import (
 )
 
 // CommandEl is gpui_kit::component::command::Command.
-type CommandEl struct{ rt.ElAnimatableElement }
+type CommandEl struct {
+	rt.ElAnimatableElementSizableNode
+}
 
 // Render the palette held by `state`.
 //
@@ -19,7 +21,7 @@ func Command(state CommandState, st ...gk.Style) CommandEl {
 	o := rt.NodeArgs(n)
 	o.U64(rt.Held(rt.H(state.HCore)))
 	rt.Tokens(n, st)
-	return CommandEl{ElAnimatableElement: rt.MkElAnimatableElement(n)}
+	return CommandEl{ElAnimatableElementSizableNode: rt.MkElAnimatableElementSizableNode(n)}
 }
 
 // Set whether to draw the surrounding border and rounding, default: `true`.
@@ -434,6 +436,32 @@ func (e CommandEl) RefineStyle(style gk.StyleRefinement) CommandEl {
 //
 // VFlex calls <E as gpui_kit::base::StyledExt>::v_flex.
 func (e CommandEl) VFlex() CommandEl { tStyledExtVFlex(rt.N(e.Core)); return e }
+
+// Set to Size::Large
+//
+// Large calls <E as gpui_kit::component::Sizable>::large.
+func (e CommandEl) Large() CommandEl { tSizableLarge(rt.N(e.Core)); return e }
+
+// Set to Size::Small
+//
+// Small calls <E as gpui_kit::component::Sizable>::small.
+func (e CommandEl) Small() CommandEl { tSizableSmall(rt.N(e.Core)); return e }
+
+// Set the ui::Size of this element.
+//
+// Also can receive a `ButtonSize` to convert to `IconSize`, Or a `Pixels` to set a custom size:
+// `px(30.)`
+//
+// WithSize calls <E as gpui_kit::component::Sizable>::with_size.
+func (e CommandEl) WithSize(size gk.SizeInto) CommandEl {
+	tSizableWithSize(rt.N(e.Core), size)
+	return e
+}
+
+// Set to Size::XSmall
+//
+// Xsmall calls <E as gpui_kit::component::Sizable>::xsmall.
+func (e CommandEl) Xsmall() CommandEl { tSizableXsmall(rt.N(e.Core)); return e }
 
 // Style appends nullary style tokens (such as s.Gap2 or s.SizeFull).
 func (e CommandEl) Style(st ...gk.Style) CommandEl { rt.Tokens(rt.N(e.Core), st); return e }
@@ -996,6 +1024,67 @@ func (e CommandEl) Top(length gk.Length) CommandEl { tStyledTop(rt.N(e.Core), le
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e CommandEl) W(length gk.Length) CommandEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e CommandEl) ButtonTextSize(size gk.Size) CommandEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e CommandEl) InputH(size gk.Size) CommandEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e CommandEl) InputPl(size gk.Size) CommandEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e CommandEl) InputPr(size gk.Size) CommandEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e CommandEl) InputPx(size gk.Size) CommandEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e CommandEl) InputPy(size gk.Size) CommandEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e CommandEl) InputSize(size gk.Size) CommandEl {
+	tStyleSizedInputSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e CommandEl) InputTextSize(size gk.Size) CommandEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e CommandEl) ListPx(size gk.Size) CommandEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e CommandEl) ListPy(size gk.Size) CommandEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e CommandEl) ListSize(size gk.Size) CommandEl {
+	tStyleSizedListSize(rt.N(e.Core), size)
+	return e
+}
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e CommandEl) SizeWith(size gk.Size) CommandEl {
+	tStyleSizedSizeWith(rt.N(e.Core), size)
+	return e
+}
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e CommandEl) TableCellSize(size gk.Size) CommandEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
 
 // CommandGroup is gpui_kit::component::command::CommandGroup.
 type CommandGroup struct{ rt.Val }

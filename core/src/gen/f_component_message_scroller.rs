@@ -8,6 +8,7 @@ use gpui_kit::IntoElement as _;
 
 pub fn sb_component_message_scroller_state(s: gpui_kit::component::message_scroller::MessageScrollerState, op: u16, r: &mut R) -> gpui_kit::component::message_scroller::MessageScrollerState {
     match op {
+        1 => { let a0 = gpui_kit::px(r.f32()); <gpui_kit::component::message_scroller::MessageScrollerState>::with_uniform_item_height(s, a0) }
         _ => s,
     }
 }
@@ -58,10 +59,10 @@ pub fn motion_wrap__component_message_scroller(dx: &mut Dx, n: u32, w: crate::mo
         _ => return None,
     })
 }
-pub static FAM_93: Fam = Fam { name: "component/message_scroller", call: Some(call__component_message_scroller), motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_message_scroller), node: Some(node__component_message_scroller), paint_part: None, traitval_any_setting_field: None, value_action: None, };
+pub static FAM_94: Fam = Fam { name: "component/message_scroller", call: Some(call__component_message_scroller), motion_scope: None, motion_trap: None, motion_wrap: Some(motion_wrap__component_message_scroller), node: Some(node__component_message_scroller), paint_part: None, traitval_any_setting_field: None, value_action: None, };
 /// Register the component/message_scroller component family (called once before gk_run in static builds).
 #[unsafe(no_mangle)]
-pub extern "C" fn gk_use_component_message_scroller() { fam_register(93, &FAM_93); }
+pub extern "C" fn gk_use_component_message_scroller() { fam_register(94, &FAM_94); }
 pub fn build_component_message_scroller(dx: &mut Dx, n: u32) -> Option<gpui_kit::component::message_scroller::MessageScroller> {
     let (ty, args, first) = dx.node(n);
     make_component_message_scroller(dx, ty, args, first)
@@ -90,11 +91,12 @@ pub fn apply_component_message_scroller(dx: &mut Dx, mut el: gpui_kit::component
             263 => { el = { let Some((a0,)) = (|| Some((build_gpui_style_refinement(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::message_scroller::MessageScroller>::with_list_style(el, a0) }; }
             264 => { el = { let Some((a0,)) = (|| Some((build_gpui_style_refinement(dx, r.u32())?,)))() else { continue }; <gpui_kit::component::message_scroller::MessageScroller>::with_row_style(el, a0) }; }
             265 => { el = { let Some((a0,)) = (|| Some(({ let s = if r.u8() != 0 { Some(build_gpui_style_refinement(dx, r.u32())?) } else { None }; let src = r.u64(); move |b: gpui_kit::component::button::Button| crate::editor_text::decorate(b, s, src) },)))() else { continue }; <gpui_kit::component::message_scroller::MessageScroller>::with_jump_button_renderer(el, a0) }; }
-            18304..=18431 => { let _ = tr_theme_styled_54(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18304..=18431 => { let _ = tr_theme_styled_57(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             19200..=19327 => { el = tr_logical_styled_ext_13(el, op, r, dx); }
             17792..=17919 => { let _ = tr_styled_ext_19(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             4 => { style_tokens(gpui_kit::Styled::style(&mut el), r); }
             16896..=17023 => { let _ = tr_styled_3(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
+            18944..=19071 => { let _ = tr_style_sized_56(W(gpui_kit::Styled::style(&mut el)), op, r, dx); }
             _ => bad_op("MessageScroller", op),
         }
     }

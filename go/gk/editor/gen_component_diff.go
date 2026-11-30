@@ -304,6 +304,16 @@ func (e DiffEl) SplitRatio(ratio float32) DiffEl {
 	return e
 }
 
+// Keeps the top file's header pinned over the list while its content scrolls; the next file's
+// header pushes it out. Default is true.
+//
+// StickyHeader calls <gpui_kit::component::diff::Diff>::sticky_header.
+func (e DiffEl) StickyHeader(sticky bool) DiffEl {
+	o := rt.Op(rt.N(e.Core), 286)
+	o.Bool(sticky)
+	return e
+}
+
 // Emphasizes syntax once the state has prepared it. Default is true.
 //
 // SyntaxHighlight calls <gpui_kit::component::diff::Diff>::syntax_highlight.
@@ -1027,6 +1037,58 @@ func (e DiffEl) Top(length gk.Length) DiffEl { tStyledTop(rt.N(e.Core), length);
 //
 // W calls <E as gpui_kit::Styled>::w.
 func (e DiffEl) W(length gk.Length) DiffEl { tStyledW(rt.N(e.Core), length); return e }
+
+// ButtonTextSize calls <E as gpui_kit::component::StyleSized>::button_text_size.
+func (e DiffEl) ButtonTextSize(size gk.Size) DiffEl {
+	tStyleSizedButtonTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// InputH calls <E as gpui_kit::component::StyleSized>::input_h.
+func (e DiffEl) InputH(size gk.Size) DiffEl { tStyleSizedInputH(rt.N(e.Core), size); return e }
+
+// InputPl calls <E as gpui_kit::component::StyleSized>::input_pl.
+func (e DiffEl) InputPl(size gk.Size) DiffEl { tStyleSizedInputPl(rt.N(e.Core), size); return e }
+
+// InputPr calls <E as gpui_kit::component::StyleSized>::input_pr.
+func (e DiffEl) InputPr(size gk.Size) DiffEl { tStyleSizedInputPr(rt.N(e.Core), size); return e }
+
+// InputPx calls <E as gpui_kit::component::StyleSized>::input_px.
+func (e DiffEl) InputPx(size gk.Size) DiffEl { tStyleSizedInputPx(rt.N(e.Core), size); return e }
+
+// InputPy calls <E as gpui_kit::component::StyleSized>::input_py.
+func (e DiffEl) InputPy(size gk.Size) DiffEl { tStyleSizedInputPy(rt.N(e.Core), size); return e }
+
+// InputSize calls <E as gpui_kit::component::StyleSized>::input_size.
+func (e DiffEl) InputSize(size gk.Size) DiffEl { tStyleSizedInputSize(rt.N(e.Core), size); return e }
+
+// InputTextSize calls <E as gpui_kit::component::StyleSized>::input_text_size.
+func (e DiffEl) InputTextSize(size gk.Size) DiffEl {
+	tStyleSizedInputTextSize(rt.N(e.Core), size)
+	return e
+}
+
+// ListPx calls <E as gpui_kit::component::StyleSized>::list_px.
+func (e DiffEl) ListPx(size gk.Size) DiffEl { tStyleSizedListPx(rt.N(e.Core), size); return e }
+
+// ListPy calls <E as gpui_kit::component::StyleSized>::list_py.
+func (e DiffEl) ListPy(size gk.Size) DiffEl { tStyleSizedListPy(rt.N(e.Core), size); return e }
+
+// ListSize calls <E as gpui_kit::component::StyleSized>::list_size.
+func (e DiffEl) ListSize(size gk.Size) DiffEl { tStyleSizedListSize(rt.N(e.Core), size); return e }
+
+// Apply size with the given `Size`.
+//
+// SizeWith calls <E as gpui_kit::component::StyleSized>::size_with.
+func (e DiffEl) SizeWith(size gk.Size) DiffEl { tStyleSizedSizeWith(rt.N(e.Core), size); return e }
+
+// Apply the table cell size (Font size, padding) with the given `Size`.
+//
+// TableCellSize calls <E as gpui_kit::component::StyleSized>::table_cell_size.
+func (e DiffEl) TableCellSize(size gk.Size) DiffEl {
+	tStyleSizedTableCellSize(rt.N(e.Core), size)
+	return e
+}
 
 // DiffDecoration is gpui_kit::component::diff::DiffDecoration.
 type DiffDecoration struct{ rt.Val }
