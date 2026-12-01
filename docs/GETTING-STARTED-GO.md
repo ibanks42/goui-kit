@@ -61,22 +61,25 @@ To distribute an app built in default mode, place the shared library beside your
 
 ### Optional Single-File Static Builds (`-tags gkstatic`)
 
-If you prefer a single executable with no shared library next to it, build with `-tags gkstatic` and `CGO_ENABLED=1`. Static builds link `libgouikit_static.a` and register only the component families your Go code actually imports, so the linker drops unused GPUI-kit families from the binary:
+If you prefer a single executable with no shared library next to it, build with `-tags gkstatic`. Static builds link `libgouikit_static.a` from the archive's `lib/` directory automatically via `#cgo LDFLAGS` (pass `CGO_LDFLAGS="-L/path/to/lib"` only if you moved `lib/` out of the archive):
+
+```sh
+go build -tags gkstatic -o myapp .
+```
+
+To also strip symbols and dead-strip unused GPUI-kit component families for smaller release binaries:
 
 - **Linux** (needs `gcc`, or `clang` with `CC=clang`):
   ```sh
-  CGO_ENABLED=1 CGO_LDFLAGS="-L/path/to/lib" \
-    go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,--gc-sections" -o myapp .
+  go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,--gc-sections" -o myapp .
   ```
 - **macOS** (needs Xcode Command Line Tools):
   ```sh
-  CGO_ENABLED=1 CGO_LDFLAGS="-L/path/to/lib" \
-    go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,-dead_strip" -o myapp .
+  go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,-dead_strip" -o myapp .
   ```
 - **Windows** (needs MinGW-w64 `gcc` and `ld.lld` on `PATH` to strip unused components):
   ```sh
-  CGO_ENABLED=1 CGO_LDFLAGS="-L/path/to/lib" \
-    go build -tags gkstatic -ldflags="-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,-Xlink=-force:multipleres'" -o myapp.exe .
+  go build -tags gkstatic -ldflags="-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,-Xlink=-force:multipleres'" -o myapp.exe .
   ```
 
 If you pass `-tags gkstatic` with `CGO_ENABLED=0` (or without a C compiler on `PATH`), compilation stops on a descriptive identifier reminding you to enable cgo or drop `-tags gkstatic`.
