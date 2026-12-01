@@ -15,7 +15,7 @@ This guide takes you from an unpacked release archive (or a local checkout of th
 
 ## 2. Setting Up a Project
 
-A prebuilt download unpacks into a folder such as `goui-kit-0.1.0-linux-x86_64/` containing `lib/` (including `lib/diag/` for headless testing), `go/`, `include/`, `examples/go/`, and `docs/`. If you are working directly inside a git checkout, run `make lib` first so `lib/ship/` and `lib/diag/` exist.
+A prebuilt download unpacks into a folder such as `goui-kit-0.1.1-linux-x86_64/` containing `lib/` (including `lib/diag/` for headless testing), `go/`, `include/`, `examples/go/`, and `docs/`. If you are working directly inside a git checkout, run `make lib` first so `lib/ship/` and `lib/diag/` exist.
 
 ### Running the Bundled Examples
 
@@ -44,7 +44,7 @@ go 1.27
 
 require github.com/ibanks42/goui-kit v0.0.0
 
-replace github.com/ibanks42/goui-kit => ../goui-kit-0.1.0-linux-x86_64/go
+replace github.com/ibanks42/goui-kit => ../goui-kit-0.1.1-linux-x86_64/go
 ```
 
 Then run `go mod tidy` and `go build`.
@@ -69,7 +69,7 @@ go build -tags gkstatic -o myapp .
 
 To also strip symbols and dead-strip unused GPUI-kit component families for smaller release binaries:
 
-- **Linux** (needs `gcc`, or `clang` with `CC=clang`):
+- **Linux** (needs `gcc` or `clang` with `CC=clang`, plus `libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libfreetype-dev` on Debian/Ubuntu):
   ```sh
   go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,--gc-sections" -o myapp .
   ```

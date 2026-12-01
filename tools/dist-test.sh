@@ -63,6 +63,29 @@ run_headless() {
   if [ $rc != 0 ]; then echo "dist-test: FAIL $name: exit $rc (log $dir/log)"; return 1; fi
   echo "dist-test: PASS $name: headless script via lib/diag, exit 0"
 }
+# Verify a downstream Go module with the unpacked archive placed inside its module tree
+# (third_party/goui-kit/) builds with plain `go build -tags gkstatic` and no CGO_LDFLAGS.
+# Because third_party/goui-kit/lib is inside cwd, Go 1.27.4+ scans every file in lib/ for
+# disallowed LTO bitcode sections, GNU ld linker scripts, and oversized .drectve sections.
+test_downstream_static() {
+  local dir=$out/downstream
+  rm -rf "$dir"
+  mkdir -p "$dir/third_party/goui-kit"
+  cp -R "$dl/go" "$dl/lib" "$dir/third_party/goui-kit/"
+  cp "$dl/examples/go/hello/main.go" "$dir/main.go"
+  cat > "$dir/go.mod" <<'M'
+module example.com/gk-downstream-test
+
+go 1.27
+
+require github.com/ibanks42/goui-kit v0.0.0
+
+replace github.com/ibanks42/goui-kit => ./third_party/goui-kit/go
+M
+  (cd "$dir" && env -u CGO_LDFLAGS CGO_ENABLED=1 go build -tags gkstatic -o "hello$ext" .)
+  echo "dist-test: PASS go-static-downstream: built from third_party/goui-kit without CGO_LDFLAGS"
+  rm -rf "$dir"
+}
 other=
 if [ $os = macos ]; then
   for f in "$dl/lib/libgouikit_static.a" "$dl/lib/libgouikit.dylib" "$dl/lib/diag/libgouikit.dylib"; do
@@ -100,7 +123,7 @@ for lang in "$@"; do
         start=$(date +%s); GK_STATIC=$st "$dl/examples/go/build.sh" hello
         echo "dist-test: go hello ($mode) built in $(( $(date +%s) - start )) s, $(( $(wc -c < "$h") / 1000000 )) MB$([ $mode = static ] && echo ', one file')"
         [ $os != macos ] || arch_of "$h" "$here"
-        if [ $mode = static ]; then run go-static "$h"; else run go "$h" "$so"; run_headless go-headless "$h" "$so" "$dso"; fi
+        if [ $mode = static ]; then run go-static "$h"; test_downstream_static; else run go "$h" "$so"; run_headless go-headless "$h" "$so" "$dso"; fi
         if [ -n "$other" ]; then
           rm -f "$h"
           start=$(date +%s)

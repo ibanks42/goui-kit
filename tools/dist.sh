@@ -49,7 +49,7 @@ fi
 # - `probe`: shared library inspected for OS/glibc minimums, NEEDED deps, and `shared library sha256`.
 # - `ext`: executable suffix shown in generated README examples.
 case "$GK_PLATFORM" in
-  linux-x86_64) libs=(libgouikit.so libgouikit_static.a libgouikit_sys.so); main=libgouikit_static.a; probe=libgouikit.so; ext=.bin ;;
+  linux-x86_64) libs=(libgouikit.so libgouikit_static.a); main=libgouikit_static.a; probe=libgouikit.so; ext=.bin ;;
   macos-universal) libs=(libgouikit.dylib libgouikit_static.a); main=libgouikit_static.a; probe=libgouikit.dylib; ext=.bin ;;
   windows-x86_64) libs=(gouikit.dll libgouikit_static.a libgouikit_sys.a); main=libgouikit_static.a; probe=gouikit.dll; ext=.exe ;;
   *) echo "dist.sh: GK_PLATFORM is linux-x86_64, macos-universal or windows-x86_64" >&2; exit 2 ;;
@@ -128,7 +128,7 @@ chmod +x "$out/examples/go/build.sh"
 case "$GK_PLATFORM" in
   linux-x86_64) sys="Linux x86_64"; libdesc="the static library"; so=libgouikit.so
     go_static='go build -tags gkstatic (add -ldflags="-s -w -extldflags=-Wl,--gc-sections" for smaller release binaries)'
-    static_needs="a C compiler for cgo (gcc, or clang with CC=clang)"
+    static_needs="a C compiler for cgo (gcc, or clang with CC=clang) and system dev packages (libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libfreetype-dev on Debian/Ubuntu)"
     ship_note="" ;;
   macos-universal) sys="macOS, Apple silicon and Intel (universal)"; so=libgouikit.dylib
     libdesc="the static library, universal (arm64 and x86_64)"
@@ -144,7 +144,6 @@ librows=$(for f in "${libs[@]}"; do
   case $f in
     ("$so") echo "| lib/$f | the library, which an app loads at start-up (put it beside the program) |" ;;
     ("$main") echo "| lib/$f | $libdesc, for an app built with -tags gkstatic, which links it into itself and keeps only the component families it uses |" ;;
-    (libgouikit_sys.so) echo "| lib/$f | a linker script that names the system libraries the static library needs |" ;;
     (libgouikit_sys.a) echo "| lib/$f | the import library of the Windows API the static library links |" ;;
     (*) echo "| lib/$f | an import library of gouikit.dll |" ;;
   esac

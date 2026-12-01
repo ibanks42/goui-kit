@@ -60,7 +60,7 @@ env:
   # cannot decode cargo metadata's crate descriptions).
   PYTHONUTF8: '1'
   # The Go release the project is tested with.
-  GO_VERSION: '1.27.3'
+  GO_VERSION: '1.27.4'
   CARGO_TERM_COLOR: never
   CARGO_INCREMENTAL: '0'
 
@@ -148,6 +148,7 @@ jobs:
         run: |
           channel=$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)
           rustup toolchain install "$channel" --profile minimal
+          rustup component add --toolchain "$channel" llvm-tools
           # macOS: the standard library of both slices (tools/build-lib.sh's GK_MAC_TARGETS).
           if [ "$RUNNER_OS" = macOS ]; then
             rustup target add --toolchain "$channel" aarch64-apple-darwin x86_64-apple-darwin

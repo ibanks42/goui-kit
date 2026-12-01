@@ -5,7 +5,7 @@ package rt
 /*
 #cgo CFLAGS: -I${SRCDIR}/include
 #cgo LDFLAGS: -L${SRCDIR}/../../../../lib
-#cgo linux LDFLAGS: -lgouikit_static -lgouikit_sys -ldl -lgcc_s -lutil -lrt -lpthread -lm -lc
+#cgo linux LDFLAGS: -lgouikit_static -Wl,--as-needed -lxkbcommon -lxkbcommon-x11 -lxcb -lfreetype -Wl,--no-as-needed -ldl -lgcc_s -lutil -lrt -lpthread -lm -lc
 #cgo darwin LDFLAGS: -lgouikit_static -framework CoreServices -framework ApplicationServices -framework CoreFoundation -framework CoreVideo -framework Carbon -framework AppKit -framework Foundation -framework UserNotifications -framework Security -framework CoreText -framework CoreGraphics -framework CoreData -framework CoreImage -framework CloudKit -framework QuartzCore -framework UniformTypeIdentifiers -framework Metal -lobjc -liconv -lc -lm
 #cgo windows LDFLAGS: -lgouikit_static -lgouikit_sys -lkernel32 -lntdll -luserenv -lws2_32 -ldbghelp
 #include <stdlib.h>

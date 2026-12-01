@@ -24,12 +24,13 @@
 #   GK_LICENCES        set to 0 to skip running `tools/licences.py` (default: 1)
 #
 # Per-platform artifact outputs in `$GK_LIB_OUT/<variant>/`:
-# - Linux:   `libgouikit.so`, `libgouikit_static.a`, `libgouikit_sys.so` (GNU ld script naming
-#            X11/xkb/freetype SONAMEs for static cgo links), plus `ref-*` when `GK_REFS=1`.
+# - Linux:   `libgouikit.so`, `libgouikit_static.a` (with LTO bitcode sections stripped for Go
+#            1.27.4+ `#cgo LDFLAGS` scanning), plus `ref-*` when `GK_REFS=1`.
 # - macOS:   universal `libgouikit.dylib` (install name `@rpath/libgouikit.dylib`, ad-hoc
-#            re-signed after `install_name_tool`) and universal `libgouikit_static.a`.
+#            re-signed after `install_name_tool`) and universal `libgouikit_static.a` (with
+#            `__LLVM` bitcode sections stripped from each slice before `lipo`).
 # - Windows: MSVC-built `gouikit.dll` + `gouikit.dll.lib`, GNU-ABI `libgouikit_static.a`
-#            compiled with `-Zfunction-sections=yes` so MinGW/lld can dead-strip unused families,
+#            compiled with `-Zfunction-sections=yes` and stripped of `.llvmbc`/`.llvmcmd`/`.drectve`,
 #            and `libgouikit_sys.a` (Windows API import lib copied from `windows_x86_64_gnu`).
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd); cd "$repo"
@@ -73,6 +74,20 @@ if [ $os = linux ]; then
     echo "build-lib: Linux for $GK_TARGET with $("$GK_ZIG" version 2>/dev/null | sed 's/^/zig /') and $(cargo-zigbuild --version)"
   fi
 fi
+# Avoid embedding LLVM bitcode in compiled crates (Go 1.27.4+ rejects LTO sections in `#cgo LDFLAGS`).
+export RUSTFLAGS="${RUSTFLAGS:-} -C embed-bitcode=no"
+find_objcopy() {
+  local sysroot bin
+  sysroot=$(rustc --print sysroot 2>/dev/null || true)
+  if [ -n "$sysroot" ]; then
+    bin=$(find "$sysroot/lib/rustlib" -maxdepth 3 \( -name llvm-objcopy -o -name llvm-objcopy.exe \) 2>/dev/null | head -n 1)
+    if [ -n "$bin" ]; then echo "$bin"; return 0; fi
+  fi
+  if command -v llvm-objcopy > /dev/null 2>&1; then command -v llvm-objcopy; return 0; fi
+  if [ "$os" != macos ] && command -v objcopy > /dev/null 2>&1; then command -v objcopy; return 0; fi
+  echo "build-lib.sh: need llvm-objcopy (run 'rustup component add llvm-tools') to strip bitcode from libgouikit_static.a" >&2
+  return 1
+}
 for v in "$@"; do
   shared_only=0
   dir=$v
@@ -97,11 +112,10 @@ for v in "$@"; do
     linux) cp $rd/libgouikit.so "$out/$dir/"
       if [ "$shared_only" = 0 ]; then
         cp $rd/libgouikit.a "$out/$dir/libgouikit_static.a"
-        # Emit a thin GNU ld linker script rather than hard-coding -l flags in Go cgo directives:
-        # `AS_NEEDED(...)` ensures static cgo binaries link the exact versioned X11/xkb/freetype
-        # SONAMEs required by GPUI without requiring -dev symlinks on end-user machines.
-        printf '%s\n' '/* GNU ld script: the system libraries libgouikit_static.a needs (tools/build-lib.sh). */' \
-          'INPUT(AS_NEEDED(libxkbcommon.so.0 libxkbcommon-x11.so.0 libxcb.so.1 libfreetype.so.6))' > "$out/$dir/libgouikit_sys.so"
+        # Strip residual LLVM bitcode sections (from prebuilt Rust std/core rlibs) so Go 1.27.4+
+        # `#cgo LDFLAGS` archive validation accepts libgouikit_static.a cleanly.
+        objcopy_bin=$(find_objcopy)
+        "$objcopy_bin" --remove-section=.llvmbc --remove-section=.llvmcmd "$out/$dir/libgouikit_static.a"
       fi
       if [ ${#refs[@]} -gt 0 ]; then
         for f in $rd/ref-*; do case $f in *.d) ;; *) cp "$f" "$out/$dir/" ;; esac; done
@@ -125,11 +139,18 @@ for v in "$@"; do
       done
       f=$out/$dir/libgouikit.dylib
       lipo -create -output "$f" "$sl"/*.dylib
-      rm -rf "$sl"
       if [ "$shared_only" = 0 ]; then
-        statics=(); for t in "${mac_targets[@]}"; do statics+=("target/$t/release/libgouikit.a"); done
+        objcopy_bin=$(find_objcopy)
+        statics=()
+        for t in "${mac_targets[@]}"; do
+          case $t in aarch64-*) a=arm64 ;; x86_64-*) a=x86_64 ;; esac
+          cp "target/$t/release/libgouikit.a" "$sl/$a.a"
+          "$objcopy_bin" --remove-section=__LLVM,__bitcode --remove-section=__LLVM,__cmdline "$sl/$a.a"
+          statics+=("$sl/$a.a")
+        done
         lipo -create -output "$out/$dir/libgouikit_static.a" "${statics[@]}"
       fi
+      rm -rf "$sl"
       lipo -info "$f"
       # Verify the resulting universal dylib contains the exact set of requested architecture slices.
       got=$(lipo -archs "$f" | awk '{for (i = 1; i <= NF; i++) print $i}' | sort | tr '\n' ' '); need=$(printf '%s\n' "${archs[@]}" | sort | tr '\n' ' ')
@@ -151,6 +172,10 @@ for v in "$@"; do
         RUSTC_BOOTSTRAP=1 RUSTFLAGS="${RUSTFLAGS:-} -Zfunction-sections=yes" \
           cargo "+$gnu" build --release --locked ${jobs[@]+"${jobs[@]}"} --target x86_64-pc-windows-gnu -p gk-capi ${feats[@]+"${feats[@]}"}
         cp target/x86_64-pc-windows-gnu/release/libgouikit.a "$out/$dir/libgouikit_static.a"
+        # Strip LLVM bitcode and oversized -exclude-symbols .drectve sections so Go 1.27.4+
+        # `#cgo LDFLAGS` archive validation accepts libgouikit_static.a cleanly.
+        objcopy_bin=$(find_objcopy)
+        "$objcopy_bin" --remove-section=.llvmbc --remove-section=.llvmcmd --remove-section=.drectve "$out/$dir/libgouikit_static.a"
         implib=$(find "${CARGO_HOME:-$HOME/.cargo}/registry/src" -path '*windows_x86_64_gnu-0.52*' -name libwindows.0.52.0.a | sort | tail -1)
         [ -n "$implib" ] || { echo "build-lib.sh: no libwindows.0.52.0.a under ${CARGO_HOME:-$HOME/.cargo}/registry/src" >&2; exit 1; }
         cp "$implib" "$out/$dir/libgouikit_sys.a"

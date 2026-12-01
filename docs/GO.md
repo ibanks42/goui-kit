@@ -194,12 +194,14 @@ Handles (`gk.View`, kit states like `editor.InputState`, `gk.RowSource`, `gk.Foc
 - Persist and restore layouts with `area.Dump(cx)` and `area.Load(cx, state)` after registering panel factories via `dock.RegisterPanel(cx, "notes", buildFn)`.
 - Customize chrome without mid-frame callbacks via `dock.NewRenderer` and `dock.Slot()`.
 
-### Native Menus, File Dialogs, Prompts, and Windows (`gk`)
+### Native Menus, Fonts, Embedded Assets, File Dialogs, Prompts, and Platform Services (`gk`)
 
 - **`gk.OpenWindowWith(cx, gk.WindowConfig{...}, root)`**: configures title, size, minimum dimensions, initial position, `AppID` (Wayland `app_id` / X11 `WM_CLASS`), window icon PNG bytes, and title bar style.
-- **`gk.SetMenus(cx, menus...)`** updates both the OS native menu bar and `kit.AppMenuBarView(kit.NewAppMenuBar(cx))`.
+- **Window controls & queries**: `gk.GetWindowState`, `gk.WindowResize`, `gk.WindowMinimize`, `gk.WindowZoom`, `gk.WindowToggleFullscreen`, `gk.WindowToggleSimpleFullscreen`, `gk.WindowStartMove`, `gk.WindowStartResize`, `gk.WindowRequestAttention`, `gk.WindowSetEdited`, `gk.WindowSetDocumentPath`, `gk.WindowSetBackgroundAppearance`, `gk.WindowSetRemSize`, `gk.WindowPlaySystemBell`, `gk.WindowShowCharacterPalette`, `gk.WindowBlur`, `gk.WindowFocusNext`, `gk.WindowFocusPrev`, and `gk.ObserveWindowAppearance`.
+- **Bundled custom fonts & embedded assets**: `gk.AddFonts(cx, fontBytes...)` / `gk.FontNames(cx)` register `go:embed` TTF/OTF fonts with GPUI's text system; `gk.RegisterAssets` / `gk.RemoveAsset` / `gk.ListAssets` serve embedded SVGs and images ahead of built-in kit assets.
+- **`gk.SetMenus(cx, menus...)`** and **`gk.SetDockMenu(cx, items...)`** update the OS native menu bar, `kit.AppMenuBarView(kit.NewAppMenuBar(cx))`, and dock/taskbar menus.
 - **`gk.PromptForPaths`**, **`gk.PromptForNewPath`**, and **`gk.Prompt`** open native file dialogs and alerts asynchronously and return a cancelable `gk.Completion`; their callbacks run on the UI thread with `gk.PathsDone` or `gk.PromptDone` (`DoneAnswered`, `DoneCancelled`, `DoneFailed`).
-- **`gk.ClipboardRead` / `gk.ClipboardWrite`** and **`gk.OpenURL`** access the OS clipboard and default browser.
+- **OS integration, notifications, observers, clipboard & keychain**: `gk.ActivateApp`, `gk.HideApp`, `gk.RevealPath`, `gk.OpenWithSystem`, `gk.AddRecentDocument`, `gk.SetAppIdentity`, `gk.SetWindowAppearance`, `gk.GetAppInfo`, `gk.Displays`, `gk.PreventIdleSleep`, `gk.RegisterURLScheme`, `gk.ShowSystemNotification` / `gk.DismissSystemNotification`, `gk.OnSystemSleep` / `gk.OnSystemWake` / `gk.OnThermalStateChange` / `gk.OnTextScaleFactorChange` / `gk.ObserveDisplays` / `gk.OnOpenURLs` / `gk.OnReopen` / `gk.ObserveKeystrokes` / `gk.InterceptKeystrokes` / `gk.OnSystemNotificationResponse`, `gk.ClipboardRead` / `gk.ClipboardWrite` (plus primary selection, image, and file-list clipboard variants), `gk.ReadCredentials` / `gk.WriteCredentials` / `gk.DeleteCredentials`, and `gk.OpenURL`.
 
 ### Charts, Described Plots (`chart`), Drag-and-Drop, and Window Hooks
 
@@ -247,17 +249,18 @@ Both modes verify `GK_MAGIC`, ABI `0.6`, and `API_HASH` from `gk_info_get()` at 
 
 #### Shared Library Search Order
 
-1. **`GK_LIB`**: explicit path to the library file or a directory containing it. If set and not found, startup fails immediately without falling back.
-2. **Relative to the executable**: `<exe-dir>`, `<exe-dir>/lib`, `<exe-dir>/../lib`, and on macOS `<exe-dir>/../Frameworks` (for `.app` bundles).
+1. **`GK_LIB`**: explicit path to the library file or a directory containing it. If set and not found, startup fails immediately without falling back. In headless runs (`gk.RunHeadless` or `GK_SCRIPT`), a directory `GK_LIB` checks `<GK_LIB>/diag/` first.
+2. **Relative to the executable**: `<exe-dir>`, `<exe-dir>/lib`, `<exe-dir>/../lib`, and on macOS `<exe-dir>/../Frameworks` (for `.app` bundles). In headless runs, each directory's `diag/` subdirectory (and `diag/` beside a symlinked shared library) is checked first so `lib/diag/` from a release archive is picked up automatically.
 3. **OS loader path**: `LD_LIBRARY_PATH` (Linux), `DYLD_LIBRARY_PATH` (macOS), or `PATH` (Windows).
 
 ### Opt-In Static Mode (`-tags gkstatic`, `CGO_ENABLED=1`)
 
-- Links `libgouikit_static.a` (plus `libgouikit_sys.so` on Linux or `libgouikit_sys.a` on Windows) via cgo and `internal/rt/capi.c`.
-- `internal/rt/gen_use.go` registers only the component families referenced by your Go imports; linker dead-stripping drops unused Rust decoders and GPUI-kit families:
-  - **Linux**: `CGO_ENABLED=1 CGO_LDFLAGS="-L/path/to/lib" go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,--gc-sections" .`
-  - **macOS**: `CGO_ENABLED=1 CGO_LDFLAGS="-L/path/to/lib" go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,-dead_strip" .`
-  - **Windows**: `CGO_ENABLED=1 CGO_LDFLAGS="-L/path/to/lib" go build -tags gkstatic -ldflags="-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,-Xlink=-force:multipleres'" .`
+- Links `libgouikit_static.a` (plus `libgouikit_sys.a` on Windows, and system X11/xkb/freetype `-dev` libraries on Linux) via cgo and `internal/rt/capi.c`.
+- `#cgo LDFLAGS` automatically includes `-L${SRCDIR}/../../../../lib`, so from an unpacked release archive `go build -tags gkstatic .` works without setting `CGO_LDFLAGS` (pass `CGO_LDFLAGS="-L/path/to/lib"` only if `lib/` lives elsewhere).
+- `internal/rt/gen_use.go` registers only the component families referenced by your Go imports; optional linker dead-stripping flags drop unused Rust decoders and GPUI-kit families for smaller release binaries:
+  - **Linux**: `go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,--gc-sections" .`
+  - **macOS**: `go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,-dead_strip" .`
+  - **Windows**: `go build -tags gkstatic -ldflags="-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,-Xlink=-force:multipleres'" .`
 - Call `gk.LinkAll()` if you want every family registered unconditionally.
 - On Windows, `internal/rt/gouikit_windows_amd64.syso` embeds the Common Controls 6 and DPI-awareness manifest.
 - Building with `-tags gkstatic` while `CGO_ENABLED=0` fails at compile time with a clear identifier reminding you to enable cgo or drop `-tags gkstatic`.
