@@ -1123,3 +1123,294 @@ func Some[T any](v T) Option[T] { return rt.Some[T](v) }
 
 // None returns an empty Option of type T.
 func None[T any]() Option[T] { return rt.None[T]() }
+
+// ResizeEdge identifies which window edge or corner an interactive resize drags.
+type ResizeEdge = rt.ResizeEdge
+
+// Window resize edges accepted by WindowStartResize.
+const (
+	ResizeEdgeTop         = rt.ResizeEdgeTop
+	ResizeEdgeTopRight    = rt.ResizeEdgeTopRight
+	ResizeEdgeRight       = rt.ResizeEdgeRight
+	ResizeEdgeBottomRight = rt.ResizeEdgeBottomRight
+	ResizeEdgeBottom      = rt.ResizeEdgeBottom
+	ResizeEdgeBottomLeft  = rt.ResizeEdgeBottomLeft
+	ResizeEdgeLeft        = rt.ResizeEdgeLeft
+	ResizeEdgeTopLeft     = rt.ResizeEdgeTopLeft
+)
+
+// ThermalState reports the operating system's current thermal pressure level.
+type ThermalState = rt.ThermalState
+
+// Thermal pressure levels returned by GetAppInfo.
+const (
+	ThermalNominal  = rt.ThermalNominal
+	ThermalFair     = rt.ThermalFair
+	ThermalSerious  = rt.ThermalSerious
+	ThermalCritical = rt.ThermalCritical
+)
+
+// WindowState holds geometry, display, focus, and appearance state for a Window.
+type WindowState = rt.WindowState
+
+// AppInfo holds global OS appearance, text scale, thermal state, and scrollbar preferences.
+type AppInfo = rt.AppInfo
+
+// DisplayInfo describes one connected physical display.
+type DisplayInfo = rt.DisplayInfo
+
+// DisplayEventKind distinguishes display connect, disconnect, and property change events.
+type DisplayEventKind = rt.DisplayEventKind
+
+// Display event kinds delivered to ObserveDisplays callbacks.
+const (
+	DisplayAdded   = rt.DisplayAdded
+	DisplayRemoved = rt.DisplayRemoved
+	DisplayChanged = rt.DisplayChanged
+)
+
+// DisplayChanges is a bitmask of changed properties in a DisplayChanged event.
+type DisplayChanges = rt.DisplayChanges
+
+// Display change flags for DisplayEvent.Changes.
+const (
+	DisplayChangeBounds          = rt.DisplayChangeBounds
+	DisplayChangeRefreshInterval = rt.DisplayChangeRefreshInterval
+)
+
+// DisplayEvent describes a display topology or property change.
+type DisplayEvent = rt.DisplayEvent
+
+// SystemNotificationAction describes one action button on a native OS notification.
+type SystemNotificationAction = rt.SystemNotificationAction
+
+// SystemNotification describes a native OS notification posted via ShowSystemNotification.
+type SystemNotification = rt.SystemNotification
+
+// SystemNotificationResponse carries the tag and optional clicked action ID when
+// the user activates a native OS notification.
+type SystemNotificationResponse = rt.SystemNotificationResponse
+
+// CredentialsDone carries the result of ReadCredentials, WriteCredentials,
+// DeleteCredentials, RegisterURLScheme, or PreventIdleSleep.
+type CredentialsDone = rt.CredentialsDone
+
+// Asset pairs a logical asset path (for example "icons/logo.svg") with its raw bytes.
+type Asset = rt.Asset
+
+// AddFonts registers one or more raw font files (TTF, OTF, etc., typically from
+// go:embed) with GPUI's text system.
+func AddFonts(cx *Cx, fonts ...[]byte) error { return rt.AddFonts(cx, fonts...) }
+
+// FontNames returns the sorted list of font family names available to GPUI.
+func FontNames(cx *Cx) []string { return rt.FontNames(cx) }
+
+// RegisterAssets registers in-memory embedded assets served to GPUI elements
+// (such as kit.Icon, gk.SVG, and gk.Img) ahead of the built-in kit icons.
+func RegisterAssets(cx *Cx, assets ...Asset) { rt.RegisterAssets(cx, assets...) }
+
+// RemoveAsset removes a previously registered in-memory asset at path.
+func RemoveAsset(cx *Cx, path string) { rt.RemoveAsset(cx, path) }
+
+// ListAssets lists all asset paths starting with prefix from both app-registered
+// embedded assets and built-in kit assets.
+func ListAssets(cx *Cx, prefix string) []string { return rt.ListAssets(cx, prefix) }
+
+// WindowResize resizes window w (or the active window if zero) to width x height pixels.
+func WindowResize(cx *Cx, w Window, width, height float32) { rt.WindowResize(cx, w, width, height) }
+
+// WindowMinimize minimizes window w (or the active window if zero).
+func WindowMinimize(cx *Cx, w Window) { rt.WindowMinimize(cx, w) }
+
+// WindowZoom toggles the platform zoom/maximize state of window w.
+func WindowZoom(cx *Cx, w Window) { rt.WindowZoom(cx, w) }
+
+// WindowToggleFullscreen toggles native fullscreen on window w.
+func WindowToggleFullscreen(cx *Cx, w Window) { rt.WindowToggleFullscreen(cx, w) }
+
+// WindowToggleSimpleFullscreen toggles borderless fullscreen on window w.
+func WindowToggleSimpleFullscreen(cx *Cx, w Window) { rt.WindowToggleSimpleFullscreen(cx, w) }
+
+// WindowStartMove starts an interactive drag-move of window w.
+func WindowStartMove(cx *Cx, w Window) { rt.WindowStartMove(cx, w) }
+
+// WindowStartResize starts an interactive drag-resize from edge on window w.
+func WindowStartResize(cx *Cx, w Window, edge ResizeEdge) { rt.WindowStartResize(cx, w, edge) }
+
+// WindowRequestAttention bounces the dock icon or flashes the taskbar entry for window w.
+func WindowRequestAttention(cx *Cx, w Window) { rt.WindowRequestAttention(cx, w) }
+
+// WindowSetEdited sets the document-edited indicator (macOS dirty dot) on window w.
+func WindowSetEdited(cx *Cx, w Window, edited bool) { rt.WindowSetEdited(cx, w, edited) }
+
+// WindowSetDocumentPath associates a file path (empty clears it) with window w.
+func WindowSetDocumentPath(cx *Cx, w Window, path string) { rt.WindowSetDocumentPath(cx, w, path) }
+
+// WindowSetBackgroundAppearance sets the backdrop material (opaque, transparent,
+// blurred, mica) of window w.
+func WindowSetBackgroundAppearance(cx *Cx, w Window, mode WindowBackgroundAppearance) {
+	rt.WindowSetBackgroundAppearance(cx, w, mode)
+}
+
+// WindowSetRemSize sets the root rem size in pixels for window w.
+func WindowSetRemSize(cx *Cx, w Window, remPx float32) { rt.WindowSetRemSize(cx, w, remPx) }
+
+// WindowPlaySystemBell plays the platform alert sound for window w.
+func WindowPlaySystemBell(cx *Cx, w Window) { rt.WindowPlaySystemBell(cx, w) }
+
+// WindowShowCharacterPalette opens the OS emoji/character picker on window w.
+func WindowShowCharacterPalette(cx *Cx, w Window) { rt.WindowShowCharacterPalette(cx, w) }
+
+// WindowBlur clears keyboard focus inside window w.
+func WindowBlur(cx *Cx, w Window) { rt.WindowBlur(cx, w) }
+
+// WindowFocusNext advances keyboard focus to the next focusable element in window w.
+func WindowFocusNext(cx *Cx, w Window) { rt.WindowFocusNext(cx, w) }
+
+// WindowFocusPrev moves keyboard focus to the previous focusable element in window w.
+func WindowFocusPrev(cx *Cx, w Window) { rt.WindowFocusPrev(cx, w) }
+
+// GetWindowState queries bounds, viewport, scale factor, rem size, focus,
+// fullscreen/maximized state, appearance, and display ID for window w.
+func GetWindowState(cx *Cx, w Window) WindowState { return rt.GetWindowState(cx, w) }
+
+// ObserveWindowAppearance invokes f whenever window w's OS appearance (light/dark) changes.
+func ObserveWindowAppearance(cx *Cx, w Window, f func(cx *Cx)) ActionListener {
+	return rt.ObserveWindowAppearance(cx, w, f)
+}
+
+// ActivateApp brings the application to the foreground.
+func ActivateApp(cx *Cx, ignoringOtherApps bool) { rt.ActivateApp(cx, ignoringOtherApps) }
+
+// HideApp hides the application's windows (primarily macOS).
+func HideApp(cx *Cx) { rt.HideApp(cx) }
+
+// HideOtherApps hides all other running applications (macOS).
+func HideOtherApps(cx *Cx) { rt.HideOtherApps(cx) }
+
+// UnhideOtherApps unhides all other running applications (macOS).
+func UnhideOtherApps(cx *Cx) { rt.UnhideOtherApps(cx) }
+
+// RevealPath highlights path in the OS file manager (Finder, Explorer, etc.).
+func RevealPath(cx *Cx, path string) { rt.RevealPath(cx, path) }
+
+// OpenWithSystem opens path with the operating system's default application.
+func OpenWithSystem(cx *Cx, path string) { rt.OpenWithSystem(cx, path) }
+
+// AddRecentDocument registers path in the OS recent-documents list.
+func AddRecentDocument(cx *Cx, path string) { rt.AddRecentDocument(cx, path) }
+
+// SetAppIdentity sets the application's platform identifier and display name.
+func SetAppIdentity(cx *Cx, identifier, name string) { rt.SetAppIdentity(cx, identifier, name) }
+
+// SetWindowAppearance overrides the application's window appearance, or restores
+// the OS default when appearance is None.
+func SetWindowAppearance(cx *Cx, appearance Option[WindowAppearance]) {
+	rt.SetWindowAppearance(cx, appearance)
+}
+
+// GetAppInfo queries global OS appearance, text scale factor, thermal state,
+// and scrollbar auto-hide preference.
+func GetAppInfo(cx *Cx) AppInfo { return rt.GetAppInfo(cx) }
+
+// Displays returns the primary display ID and the list of all connected displays.
+func Displays(cx *Cx) (uint64, []DisplayInfo) { return rt.Displays(cx) }
+
+// SetDockMenu installs the platform dock/taskbar menu items.
+func SetDockMenu(cx *Cx, items ...MenuItem) { rt.SetDockMenu(cx, items...) }
+
+// PreventIdleSleep keeps the system awake while the returned ActionListener is
+// held; call gk.Release on it to re-enable idle sleep. Optional f is called once
+// the OS sleep assertion finishes acquiring (or fails).
+func PreventIdleSleep(cx *Cx, reason string, f func(cx *Cx, d CredentialsDone)) ActionListener {
+	return rt.PreventIdleSleep(cx, reason, f)
+}
+
+// RegisterURLScheme registers a custom URL scheme (such as "myapp") with the OS.
+func RegisterURLScheme(cx *Cx, scheme string, f func(cx *Cx, d CredentialsDone)) Completion {
+	return rt.RegisterURLScheme(cx, scheme, f)
+}
+
+// OnSystemSleep invokes f when the system is about to sleep.
+func OnSystemSleep(cx *Cx, f func(cx *Cx)) ActionListener { return rt.OnSystemSleep(cx, f) }
+
+// OnSystemWake invokes f when the system wakes from sleep.
+func OnSystemWake(cx *Cx, f func(cx *Cx)) ActionListener { return rt.OnSystemWake(cx, f) }
+
+// OnThermalStateChange invokes f when OS thermal pressure changes.
+func OnThermalStateChange(cx *Cx, f func(cx *Cx)) ActionListener {
+	return rt.OnThermalStateChange(cx, f)
+}
+
+// OnTextScaleFactorChange invokes f when OS text scaling changes.
+func OnTextScaleFactorChange(cx *Cx, f func(cx *Cx)) ActionListener {
+	return rt.OnTextScaleFactorChange(cx, f)
+}
+
+// ObserveDisplays invokes f whenever displays are added, removed, or reconfigured.
+func ObserveDisplays(cx *Cx, f func(cx *Cx, ev DisplayEvent)) ActionListener {
+	return rt.ObserveDisplays(cx, f)
+}
+
+// OnOpenURLs invokes f when the OS opens URLs routed to this application.
+func OnOpenURLs(cx *Cx, f func(cx *Cx, urls []string)) ActionListener { return rt.OnOpenURLs(cx, f) }
+
+// OnReopen invokes f when the user reactivates an already running app (for example
+// clicking its macOS dock icon with no windows open).
+func OnReopen(cx *Cx, f func(cx *Cx)) ActionListener { return rt.OnReopen(cx, f) }
+
+// ObserveKeystrokes invokes f for every keystroke dispatched in the application.
+func ObserveKeystrokes(cx *Cx, f func(cx *Cx, e KeyEvent)) ActionListener {
+	return rt.ObserveKeystrokes(cx, f)
+}
+
+// InterceptKeystrokes invokes f before keystroke dispatch; calling StopPropagation
+// inside f consumes the keystroke.
+func InterceptKeystrokes(cx *Cx, f func(cx *Cx, e KeyEvent)) ActionListener {
+	return rt.InterceptKeystrokes(cx, f)
+}
+
+// OnSystemNotificationResponse invokes f when the user clicks a native OS
+// notification or one of its action buttons.
+func OnSystemNotificationResponse(cx *Cx, f func(cx *Cx, resp SystemNotificationResponse)) ActionListener {
+	return rt.OnSystemNotificationResponse(cx, f)
+}
+
+// ShowSystemNotification posts a native OS notification.
+func ShowSystemNotification(cx *Cx, n SystemNotification) { rt.ShowSystemNotification(cx, n) }
+
+// DismissSystemNotification retracts a delivered or pending native OS notification by tag.
+func DismissSystemNotification(cx *Cx, tag string) { rt.DismissSystemNotification(cx, tag) }
+
+// ClipboardReadPrimary reads text from the Linux primary selection clipboard.
+func ClipboardReadPrimary(cx *Cx) (string, bool) { return rt.ClipboardReadPrimary(cx) }
+
+// ClipboardWritePrimary writes text to the Linux primary selection clipboard.
+func ClipboardWritePrimary(cx *Cx, text string) { rt.ClipboardWritePrimary(cx, text) }
+
+// ClipboardWriteImage writes an encoded image (PNG, JPEG, etc.) to the system clipboard.
+func ClipboardWriteImage(cx *Cx, img ImageBytes) { rt.ClipboardWriteImage(cx, img) }
+
+// ClipboardReadImage reads an image entry from the system clipboard, if present.
+func ClipboardReadImage(cx *Cx) (ImageBytes, bool) { return rt.ClipboardReadImage(cx) }
+
+// ClipboardWriteFiles writes file paths to the system clipboard.
+func ClipboardWriteFiles(cx *Cx, paths ...string) { rt.ClipboardWriteFiles(cx, paths...) }
+
+// ClipboardReadFiles reads file paths from the system clipboard, if present.
+func ClipboardReadFiles(cx *Cx) []string { return rt.ClipboardReadFiles(cx) }
+
+// ReadCredentials reads stored credentials for url from the OS keychain.
+func ReadCredentials(cx *Cx, url string, f func(cx *Cx, d CredentialsDone)) Completion {
+	return rt.ReadCredentials(cx, url, f)
+}
+
+// WriteCredentials stores username and password for url in the OS keychain.
+func WriteCredentials(cx *Cx, url, username string, password []byte, f func(cx *Cx, d CredentialsDone)) Completion {
+	return rt.WriteCredentials(cx, url, username, password, f)
+}
+
+// DeleteCredentials removes stored credentials for url from the OS keychain.
+func DeleteCredentials(cx *Cx, url string, f func(cx *Cx, d CredentialsDone)) Completion {
+	return rt.DeleteCredentials(cx, url, f)
+}

@@ -69,6 +69,9 @@ for p in "${platforms[@]}"; do
   s=$(sed -n 's/^shared library sha256: \([0-9a-f]*\).*/\1/p' <<< "$v")
   sgot=$(member "$arc" "$name/lib/$so" | sha256sum | cut -c1-64) || fail "$name.$e has no $name/lib/$so"
   [ "$s" = "$sgot" ] || fail "$name/VERSIONS states shared library sha256 '${s:-none}', the archive's $so has $sgot"
+  ds=$(sed -n 's/^diag shared library sha256: \([0-9a-f]*\).*/\1/p' <<< "$v")
+  dgot=$(member "$arc" "$name/lib/diag/$so" | sha256sum | cut -c1-64) || fail "$name.$e has no $name/lib/diag/$so"
+  [ "$ds" = "$dgot" ] || fail "$name/VERSIONS states diag shared library sha256 '${ds:-none}', the archive's diag/$so has $dgot"
   slices=
   if [ "$p" = macos-universal ]; then
     a=$(sed -n 's/^architectures: //p' <<< "$v")
@@ -77,7 +80,9 @@ for p in "${platforms[@]}"; do
       || fail "$name/lib/$lib: $chk"
     chk2=$(member "$arc" "$name/lib/$so" | python3 -I "$repo/tools/macho.py" check - arm64 x86_64 --kind dylib --id @rpath/libgouikit.dylib 2>&1) \
       || fail "$name/lib/$so: $chk2"
-    slices=", universal: $chk; $chk2"
+    chk3=$(member "$arc" "$name/lib/diag/$so" | python3 -I "$repo/tools/macho.py" check - arm64 x86_64 --kind dylib --id @rpath/libgouikit.dylib 2>&1) \
+      || fail "$name/lib/diag/$so: $chk3"
+    slices=", universal: $chk; $chk2; diag $chk3"
   fi
   if [ -n "$commit" ]; then
     c=$(sed -n 's/^source commit: //p' <<< "$v")

@@ -60,10 +60,14 @@ var (
 	loadOnce                                       sync.Once
 	loadErr                                        error
 	libPath                                        string
+	wantDiag                                       bool
 	fnInfo, fnRun, fnCall, fnReply, fnPost, fnLast uintptr
 	fnHeadless, fnUseAll, turnCallback             uintptr
 	inlineReply                                    bool
 )
+
+// setWantDiag prefers the diag/ shared library during headless runs.
+func setWantDiag(on bool) { wantDiag = on }
 
 // loadLibrary opens libgouikit once per process and caches any load error.
 func loadLibrary() error {
@@ -126,6 +130,11 @@ func findLibrary() (uintptr, string, error) {
 	if g := os.Getenv("GK_LIB"); g != "" {
 		p := g
 		if st, err := os.Stat(g); err == nil && st.IsDir() {
+			if wantDiag {
+				if h, path, err, done := try(filepath.Join(g, "diag", libName)); done {
+					return h, path, err
+				}
+			}
 			p = filepath.Join(g, libName)
 		}
 		if h, path, err, done := try(p); done {
@@ -141,6 +150,19 @@ func findLibrary() (uintptr, string, error) {
 		dirs := []string{dir, filepath.Join(dir, "lib"), filepath.Join(dir, "..", "lib")}
 		if runtime.GOOS == "darwin" {
 			dirs = append(dirs, filepath.Join(dir, "..", "Frameworks"))
+		}
+		if wantDiag {
+			for _, d := range dirs {
+				clean := filepath.Clean(d)
+				if h, path, err, done := try(filepath.Join(clean, "diag", libName)); done {
+					return h, path, err
+				}
+				if target, err := filepath.EvalSymlinks(filepath.Join(clean, libName)); err == nil {
+					if h, path, err, done := try(filepath.Join(filepath.Dir(target), "diag", libName)); done {
+						return h, path, err
+					}
+				}
+			}
 		}
 		for _, d := range dirs {
 			if h, path, err, done := try(filepath.Join(filepath.Clean(d), libName)); done {

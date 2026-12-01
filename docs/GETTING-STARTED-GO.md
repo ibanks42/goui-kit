@@ -15,7 +15,7 @@ This guide takes you from an unpacked release archive (or a local checkout of th
 
 ## 2. Setting Up a Project
 
-A prebuilt download unpacks into a folder such as `goui-kit-0.12.0-linux-x86_64/` containing `lib/`, `go/`, `include/`, `examples/go/`, and `docs/`. If you are working directly inside a git checkout, run `make lib` first so `lib/ship/` exists.
+A prebuilt download unpacks into a folder such as `goui-kit-0.1.0-linux-x86_64/` containing `lib/` (including `lib/diag/` for headless testing), `go/`, `include/`, `examples/go/`, and `docs/`. If you are working directly inside a git checkout, run `make lib` first so `lib/ship/` and `lib/diag/` exist.
 
 ### Running the Bundled Examples
 
@@ -44,7 +44,7 @@ go 1.27
 
 require github.com/ibanks42/goui-kit v0.0.0
 
-replace github.com/ibanks42/goui-kit => ../goui-kit-0.12.0-linux-x86_64/go
+replace github.com/ibanks42/goui-kit => ../goui-kit-0.1.0-linux-x86_64/go
 ```
 
 Then run `go mod tidy` and `go build`.
@@ -53,8 +53,8 @@ Then run `go mod tidy` and `go build`.
 
 Default builds (`CGO_ENABLED=0`) search for `libgouikit.so` (Linux), `libgouikit.dylib` (macOS), or `gouikit.dll` (Windows) in this order:
 
-1. **`GK_LIB`**: a direct path to the library file or the directory containing it. If `GK_LIB` is set and the file is missing, startup fails immediately without falling back.
-2. **Next to the executable**: `<exe-dir>`, `<exe-dir>/lib`, `<exe-dir>/../lib`, and on macOS `<exe-dir>/../Frameworks` (for `.app` bundles).
+1. **`GK_LIB`**: a direct path to the library file or the directory containing it. If `GK_LIB` is set and the file is missing, startup fails immediately without falling back. In headless runs (`gk.RunHeadless` or `GK_SCRIPT`), a directory `GK_LIB` checks `<GK_LIB>/diag/` first before falling back to `<GK_LIB>/`.
+2. **Next to the executable**: `<exe-dir>`, `<exe-dir>/lib`, `<exe-dir>/../lib`, and on macOS `<exe-dir>/../Frameworks` (for `.app` bundles). In headless runs, each directory's `diag/` subdirectory (and `diag/` beside a symlinked shared library) is checked first so `lib/diag/` from a release archive is picked up automatically.
 3. **The system loader path**: `LD_LIBRARY_PATH` on Linux, `DYLD_LIBRARY_PATH` on macOS, or `PATH` on Windows.
 
 To distribute an app built in default mode, place the shared library beside your executable (or in `Contents/Frameworks` inside a macOS `.app` bundle). Because cgo is off, you can cross-compile from any OS (`GOOS=windows go build` or `GOOS=darwin GOARCH=arm64 go build`) and ship the resulting binary alongside that platform's shared library.

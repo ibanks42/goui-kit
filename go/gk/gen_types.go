@@ -585,29 +585,6 @@ const (
 	WhiteSpaceNowrap WhiteSpace = 1
 )
 
-// WindowAppearance is gpui_kit::WindowAppearance.
-type WindowAppearance uint16
-
-// WindowAppearance enum values.
-const (
-	WindowAppearanceLight        WindowAppearance = 0
-	WindowAppearanceVibrantLight WindowAppearance = 1
-	WindowAppearanceDark         WindowAppearance = 2
-	WindowAppearanceVibrantDark  WindowAppearance = 3
-)
-
-// WindowBackgroundAppearance is gpui_kit::WindowBackgroundAppearance.
-type WindowBackgroundAppearance uint16
-
-// WindowBackgroundAppearance enum values.
-const (
-	WindowBackgroundAppearanceOpaque          WindowBackgroundAppearance = 0
-	WindowBackgroundAppearanceTransparent     WindowBackgroundAppearance = 1
-	WindowBackgroundAppearanceBlurred         WindowBackgroundAppearance = 2
-	WindowBackgroundAppearanceMicaBackdrop    WindowBackgroundAppearance = 3
-	WindowBackgroundAppearanceMicaAltBackdrop WindowBackgroundAppearance = 4
-)
-
 // WindowControlArea is gpui_kit::WindowControlArea.
 type WindowControlArea uint16
 

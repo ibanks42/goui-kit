@@ -49,6 +49,7 @@ type App struct {
 	veto   gk.ActionListener
 	quits  int
 	motion [3]bool
+	sys    *sysState
 }
 
 // Minimal 2x2 RGBA PNG fixture used by the `window-icon` mode.
@@ -351,6 +352,8 @@ func (a *App) init(cx *gk.Cx) {
 		gk.After(cx, 10*ms, a.runAmbient)
 	case "close-veto", "quit-hook", "reduce-motion", "window-icon", "bad-icon":
 		a.portInit(cx)
+	case "sys-platform":
+		a.sysInit(cx)
 	default:
 		a.actionsInit(cx)
 	}
@@ -369,6 +372,8 @@ func (a *App) start(cx *gk.Cx) {
 		render = a.motionView
 	case "close-veto", "quit-hook", "window-icon", "bad-icon":
 		render = a.plainView
+	case "sys-platform":
+		render = a.sysView
 	}
 	a.root = gk.NewView(a.init, render)
 	gk.OpenWindow(cx, "app", 640, 480, a.root)
@@ -381,6 +386,8 @@ func main() {
 	case "actions", "builtin-on-action":
 
 		script += "key ctrl-s\nkey ctrl-o\nkey ctrl-s\nkey ctrl-o\nkey ctrl-x\nframe\nstat\n"
+	case "sys-platform":
+		script += "key k\nkey q\n" + strings.Repeat("advance 25\n", 4) + "frame\nstat\n"
 	case "timers", "clipboard", "ambient", "close-veto", "reduce-motion", "window-icon", "bad-icon":
 
 		script += strings.Repeat("advance 25\n", 6) + "frame\nstat\n"

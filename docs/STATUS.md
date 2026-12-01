@@ -764,13 +764,13 @@ Skipped on purpose, by family and reason (the reasons are DESIGN.md section 13's
 The block below is written by `python3 gates/status.py` from `gates/out/` after a `make gates` run. It includes the gate summary table, paired-round frame-cost ratios against the Rust reference apps, and the page-by-page gallery report.
 
 <!-- gates:begin -->
-Last run of `gates/all.sh`: 30 November 2026, 12:12 (go1.27.4-X:nodwarf5). XFAIL is a gate known to fail today (`gates/expected.txt`).
+Last run of `gates/all.sh`: 1 December 2026, 13:23 (go1.27.4-X:nodwarf5). XFAIL is a gate known to fail today (`gates/expected.txt`).
 
-Tier quick: 59 passed, 0 failed, 0 failing as expected, 0 passing unexpectedly, 0 pending a Go binding; 253 s in all. Judged: library lib/ship/libgouikit.so of 30 Nov 12:06 (sha256 e228c77d8e4a), copied at 12:08; Go package and examples at commit eb2738e with uncommitted changes.
+Tier quick: 59 passed, 0 failed, 0 failing as expected, 0 passing unexpectedly, 0 pending a Go binding; 239 s in all. Judged: library lib/ship/libgouikit.so of 1 Dec 13:17 (sha256 eb43d6ba7a15), copied at 13:19; Go package and examples at commit 21055d5 with uncommitted changes.
 
 | gate | subject | result | detail |
 |---|---|---|---|
-| build | go | PASS | 21 programs in 3.8 s (go build, GOCACHE kept) |
+| build | go | PASS | 21 programs in 3.6 s (go build, GOCACHE kept) |
 | misuse | go | PASS | 92 of 92 cases |
 | pixels | counter-go | PASS | 3 of 3 images byte-identical to Rust |
 | pixels | panels-go | PASS | 3 of 3 images byte-identical to Rust |
@@ -784,15 +784,15 @@ Tier quick: 59 passed, 0 failed, 0 failing as expected, 0 passing unexpectedly, 
 | gallery-go | pixels | PASS | 890 of 890 pages byte-identical to Rust (1029 images), 0 differ, 0 pending (wait for a Go binding, gallery-go-pending.txt), 0 not bound in Go yet, 0 unstable in Rust; of the 759 generated one-function pages 759 identical; 1439 of 1439 upstream functions shown are verified |
 | counter | click-go | PASS | 7 clicks, shown [1] frame(s) after the click, Rust [1] |
 | readme | example-go | PASS | 47 lines, all in examples/go/hello/main.go; builds and draws 30 frames |
-| fps | panels-60-64-0-go-ship-1000hz | PASS | go: p50 0.995 (limit 1.061), p95 0.966 (limit 1.089), missed 0 against Rust's 0, crossings per frame 0 |
-| fps | panels-60-64-2-go-ship-1000hz | PASS | go: p50 1.019 (limit 1.033), p95 1.017 (limit 1.033), missed 300 against Rust's 300 |
-| fps | table-scroll-go-ship-1000hz | PASS | go: p50 1.014 (limit 1.039), p95 1.017 (limit 1.053), missed 300 against Rust's 300 |
+| fps | panels-60-64-0-go-ship-1000hz | PASS | go: p50 0.994 (limit 1.051), p95 0.997 (limit 1.056), missed 0 against Rust's 0, crossings per frame 0 |
+| fps | panels-60-64-2-go-ship-1000hz | PASS | go: p50 1.027 (limit 1.034), p95 1.029 (limit 1.035), missed 300 against Rust's 300 |
+| fps | table-scroll-go-ship-1000hz | PASS | go: p50 1.008 (limit 1.036), p95 1.022 (limit 1.040), missed 300 against Rust's 300 |
 | readme | go | PASS | README.md's Go block is examples/go/hello/main.go's |
 | hello | go | PASS | 30 frames offscreen, exit 0 |
 | proto | go | PASS | 51 of 51 protocol tests |
-| rebuild | go | PASS | after a one-line edit: median 162 ms of 162 163 162 (go build , no flags); cold 7563 ms |
-| proto-families | go | PASS | 196 of 196 protocol tests |
-| gensample | go | PASS | 35769 calls in 443 node types, run 1; built in 2.64 s |
+| rebuild | go | PASS | after a one-line edit: median 161 ms of 162 157 161 (go build , no flags); cold 7612 ms |
+| proto-families | go | PASS | 197 of 197 protocol tests |
+| gensample | go | PASS | 35769 calls in 443 node types, run 1; built in 2.65 s |
 | go-apps | build | PASS | 4 apps and 9 tutorial steps in Go in 1.4 s |
 | pixels | notes-go | PASS | 25 of 25 images byte-identical to Rust |
 | go-apps | todo | PASS | 16 of 16 images byte-identical, go and rust |
@@ -824,21 +824,21 @@ Tier quick: 59 passed, 0 failed, 0 failing as expected, 0 passing unexpectedly, 
 | go-apps | tutorial-08 | PASS | 1 of 1 images byte-identical, go and go2 |
 | go-apps | tutorial-09 | PASS | 1 of 1 images byte-identical, go and go2 |
 | go-apps | tutorial-session | PASS | 8 of 8 images byte-identical, go and rust |
-| memory | gallery-go | PASS | 31734 frames: rust 130.2 -> 130.7 MB (+458 kB, peak 130.8 MB, 3.9 s), go 153.3 -> 154.3 MB (+986 kB, peak 154.5 MB, 4.1 s), Go over Rust +528 kB (+34 bytes a frame; limit 2048 kB) |
-| memory | panels-60-64-2-go | PASS | 2000 frames: rust 135.3 -> 135.7 MB (+428 kB, peak 135.8 MB, 4.2 s), go 156.3 -> 157.2 MB (+950 kB, peak 157.4 MB, 4.2 s), Go over Rust +522 kB (+535 bytes a frame; limit 2048 kB) |
-| memory | counter-clicks-go | PASS | 2000 frames: rust 103.0 -> 103.2 MB (+216 kB, peak 103.2 MB, 2.1 s), go 120.5 -> 120.7 MB (+214 kB, peak 120.7 MB, 2.1 s), Go over Rust -2 kB (-2 bytes a frame; limit 2048 kB) |
+| memory | gallery-go | PASS | 31734 frames: rust 129.4 -> 129.8 MB (+414 kB, peak 129.9 MB, 3.9 s), go 152.3 -> 153.2 MB (+908 kB, peak 153.2 MB, 4.2 s), Go over Rust +494 kB (+32 bytes a frame; limit 2048 kB) |
+| memory | panels-60-64-2-go | PASS | 2000 frames: rust 134.7 -> 134.9 MB (+212 kB, peak 134.9 MB, 4.2 s), go 154.4 -> 156.1 MB (+1754 kB, peak 156.1 MB, 4.2 s), Go over Rust +1542 kB (+1579 bytes a frame; limit 2048 kB) |
+| memory | counter-clicks-go | PASS | 2000 frames: rust 102.8 -> 103.0 MB (+206 kB, peak 103.0 MB, 2.1 s), go 118.9 -> 119.1 MB (+214 kB, peak 119.1 MB, 2.1 s), Go over Rust +8 kB (+8 bytes a frame; limit 2048 kB) |
 | coverage | all | PASS | 5231 bound, 1922 bridged, 702 skipped, 0 failed, 0 not yet of 7855; 1232 verified |
 | coverage | ratchet | PASS | 692 components against 692 recorded: bound + bridged 7153 -> 7153, verified 1232 -> 1232, failed 0 -> 0 |
 
-Seconds per step: build-go 3.8, misuse-go 5.2, pixels-go 1.0, todo-go 4.9, reader-go 1.0, docs-go 12.4, conformance 0.3, gallery-go 9.4, counter-go 10.6, readme-go 1.1, fps-go-1000 35.8, fps-table-go 12.1, go 13.5, go-proto-families 21.2, go-gensample 2.7, go-apps 31.9, go-apps-static 65.0, memory-go 21.2, coverage 0.0.
+Seconds per step: build-go 3.6, misuse-go 5.2, pixels-go 1.0, todo-go 4.9, reader-go 1.0, docs-go 12.4, conformance 0.3, gallery-go 9.6, counter-go 10.5, readme-go 1.1, fps-go-1000 19.8, fps-table-go 12.1, go 13.5, go-proto-families 21.4, go-gensample 2.7, go-apps 33.9, go-apps-static 64.9, memory-go 21.2, coverage 0.0.
 
 Frame cost in full (ship library, 300 measured frames a round; medians over all rounds, `rust2` is the Rust reference run a second time in each round; the verdict is paired by round and leaves out rounds another job disturbed, so it can differ from these columns):
 
 | scene | output | rounds | Rust CPU p50 | rust2 / Rust | Go / Rust (p50, p95) | frames per second shown (Rust, Go) | verdict |
 |---|---|---|---|---|---|---|---|
-| panels-60-64-0-go | 1000 Hz | 5 | 490.5 µs | 0.987 | 0.995, 0.966 | 1000, 1000 | PASS |
-| panels-60-64-2-go | 1000 Hz | 5 | 1405.3 µs | 1.000 | 1.022, 1.022 | 500, 500 | PASS |
-| table-scroll-go | 1000 Hz | 5 | 1054.4 µs | 1.011 | 1.012, 1.017 | 500, 500 | PASS |
+| panels-60-64-0-go | 1000 Hz | 5 | 489.5 µs | 0.983 | 0.994, 0.976 | 1000, 1000 | PASS |
+| panels-60-64-2-go | 1000 Hz | 5 | 1393.7 µs | 0.998 | 1.027, 1.031 | 500, 500 | PASS |
+| table-scroll-go | 1000 Hz | 5 | 1072.0 µs | 0.993 | 1.013, 1.019 | 500, 500 | PASS |
 
 The Go gallery, page by page (hand-written pages, then the pages `gates/conformance.py` generates, one per bound function):
 

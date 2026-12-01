@@ -195,8 +195,15 @@ func putMenu(o *Tape, m Menu, depth int) {
 	}
 	o.Str(m.Name)
 	o.Bool(m.Disabled)
-	o.U32(uint32(len(m.Items)))
-	for _, it := range m.Items {
+	putMenuItems(o, m.Items, m.Name, depth)
+}
+
+func putMenuItems(o *Tape, items []MenuItem, menuName string, depth int) {
+	if depth > 16 {
+		Stop("gk.SetMenus: menus nested more than 16 deep")
+	}
+	o.U32(uint32(len(items)))
+	for _, it := range items {
 		switch x := it.(type) {
 		case MenuSeparator:
 			o.U8(0)
@@ -217,7 +224,7 @@ func putMenu(o *Tape, m Menu, depth int) {
 			o.U8(3)
 			o.Str(x.Name)
 		default:
-			Stop("gk.SetMenus: a nil or unknown menu item in %q (give gk.MenuSeparator{} for a separator)", m.Name)
+			Stop("gk.SetMenus: a nil or unknown menu item in %q (give gk.MenuSeparator{} for a separator)", menuName)
 		}
 	}
 }

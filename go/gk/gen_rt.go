@@ -686,3 +686,36 @@ const SyntaxContextComment = rt.SyntaxContextComment
 
 // VirtualListScrollHandle re-exports rt.VirtualListScrollHandle.
 type VirtualListScrollHandle = rt.VirtualListScrollHandle
+
+// WindowAppearance re-exports rt.WindowAppearance.
+type WindowAppearance = rt.WindowAppearance
+
+// WindowAppearanceLight re-exports rt.WindowAppearanceLight.
+const WindowAppearanceLight = rt.WindowAppearanceLight
+
+// WindowAppearanceVibrantLight re-exports rt.WindowAppearanceVibrantLight.
+const WindowAppearanceVibrantLight = rt.WindowAppearanceVibrantLight
+
+// WindowAppearanceDark re-exports rt.WindowAppearanceDark.
+const WindowAppearanceDark = rt.WindowAppearanceDark
+
+// WindowAppearanceVibrantDark re-exports rt.WindowAppearanceVibrantDark.
+const WindowAppearanceVibrantDark = rt.WindowAppearanceVibrantDark
+
+// WindowBackgroundAppearance re-exports rt.WindowBackgroundAppearance.
+type WindowBackgroundAppearance = rt.WindowBackgroundAppearance
+
+// WindowBackgroundAppearanceOpaque re-exports rt.WindowBackgroundAppearanceOpaque.
+const WindowBackgroundAppearanceOpaque = rt.WindowBackgroundAppearanceOpaque
+
+// WindowBackgroundAppearanceTransparent re-exports rt.WindowBackgroundAppearanceTransparent.
+const WindowBackgroundAppearanceTransparent = rt.WindowBackgroundAppearanceTransparent
+
+// WindowBackgroundAppearanceBlurred re-exports rt.WindowBackgroundAppearanceBlurred.
+const WindowBackgroundAppearanceBlurred = rt.WindowBackgroundAppearanceBlurred
+
+// WindowBackgroundAppearanceMicaBackdrop re-exports rt.WindowBackgroundAppearanceMicaBackdrop.
+const WindowBackgroundAppearanceMicaBackdrop = rt.WindowBackgroundAppearanceMicaBackdrop
+
+// WindowBackgroundAppearanceMicaAltBackdrop re-exports rt.WindowBackgroundAppearanceMicaAltBackdrop.
+const WindowBackgroundAppearanceMicaAltBackdrop = rt.WindowBackgroundAppearanceMicaAltBackdrop

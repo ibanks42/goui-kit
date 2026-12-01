@@ -63,16 +63,18 @@ sha256() { if command -v sha256sum > /dev/null; then sha256sum "$1"; else shasum
 for f in "${libs[@]}"; do
   [ -f "$root/ship/$f" ] || { echo "dist.sh: $root/ship/$f is missing (make lib, or tools/build-lib.sh ship on $GK_PLATFORM)" >&2; exit 1; }
 done
+[ -f "$root/diag/$probe" ] || { echo "dist.sh: $root/diag/$probe is missing (make lib, or tools/build-lib.sh diag-shared on $GK_PLATFORM)" >&2; exit 1; }
 if [ "$GK_PLATFORM" = macos-universal ]; then
-  for f in libgouikit_static.a libgouikit.dylib; do
-    got=$(lipo -archs "$root/ship/$f" | awk '{for (i = 1; i <= NF; i++) print $i}' | sort | tr '\n' ' ')
-    [ "$got" = "arm64 x86_64 " ] || { echo "dist.sh: $root/ship/$f has the slices '$got', not arm64 and x86_64 (tools/build-lib.sh builds both)" >&2; exit 1; }
+  for f in "$root/ship/libgouikit_static.a" "$root/ship/libgouikit.dylib" "$root/diag/libgouikit.dylib"; do
+    got=$(lipo -archs "$f" | awk '{for (i = 1; i <= NF; i++) print $i}' | sort | tr '\n' ' ')
+    [ "$got" = "arm64 x86_64 " ] || { echo "dist.sh: $f has the slices '$got', not arm64 and x86_64 (tools/build-lib.sh builds both)" >&2; exit 1; }
   done
 fi
 [ -f "$lic/THIRD_PARTY.md" ] || { echo "dist.sh: $lic/THIRD_PARTY.md is missing (make lib writes it)" >&2; exit 1; }
 rm -rf "${dst:?}/$name" "$dst/$name".*
-mkdir -p "$out/lib" "$out/go" "$out/include" "$out/examples/go" "$out/docs"
+mkdir -p "$out/lib/diag" "$out/go" "$out/include" "$out/examples/go" "$out/docs"
 for f in "${libs[@]}"; do cp "$root/ship/$f" "$out/lib/"; done
+cp "$root/diag/$probe" "$out/lib/diag/$probe"
 # Copy Windows manifest and resource script alongside lib/ for users embedding DPI/Common-Controls metadata.
 if [ "$GK_PLATFORM" = windows-x86_64 ]; then
   mkdir -p "$out/windows"; cp core/windows/gouikit.manifest core/windows/gouikit.rc "$out/windows/"
@@ -147,6 +149,7 @@ librows=$(for f in "${libs[@]}"; do
     (*) echo "| lib/$f | an import library of gouikit.dll |" ;;
   esac
 done
+echo "| lib/diag/$so | the diagnostic shared library for offscreen headless tests (gk.RunHeadless or GK_SCRIPT); auto-discovered from lib/diag/ during headless runs |"
 [ "$GK_PLATFORM" != windows-x86_64 ] || echo "| windows/ | the manifest a program embeds, and the resource script that embeds it |")
 kit=$("$py" -c "import json;print(json.load(open('api/coverage.json', encoding='utf-8'))['pin']['gpui-kit'])")
 cat > "$out/README.md" <<R
@@ -223,6 +226,7 @@ needs: $needs${arch_line:-}
 licences: THIRD_PARTY.md (every crate linked into the library, its licence; texts in licences/texts)
 library sha256: $(sha256 "$out/lib/$main")
 shared library sha256: $(sha256 "$out/lib/$probe")
+diag shared library sha256: $(sha256 "$out/lib/diag/$probe")
 source commit: $(git rev-parse --short HEAD 2>/dev/null || echo "${GK_COMMIT:-unknown} (a copy without git)")$(git diff --quiet 2>/dev/null || [ -n "${GK_COMMIT:-}" ] || echo ' with uncommitted changes')
 tested with: Go ${go_v:-not found}
 V

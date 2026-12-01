@@ -2220,7 +2220,7 @@ checksum = "1033caf0b349c518623b5396bfb2cf0bddf44f0306d543a250e5743297aafd10"
 
 [[package]]
 name = "gk-capi"
-version = "0.12.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "futures",
@@ -2236,7 +2236,7 @@ dependencies = [
 
 [[package]]
 name = "gk-meter"
-version = "0.12.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "gpui-kit",
@@ -2246,7 +2246,7 @@ dependencies = [
 
 [[package]]
 name = "gk-ref"
-version = "0.12.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "futures",

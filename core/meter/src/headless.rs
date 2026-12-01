@@ -100,7 +100,7 @@ pub fn run_opt(script: &str, open: impl FnOnce(&mut App) -> Option<AnyWindowHand
 
     let mut cx = HeadlessAppContext::with_platform(
         gpui_kit::platform::current_platform(true).text_system(),
-        Arc::new(gpui_kit::assets::Assets),
+        Arc::new(crate::GkAssets),
         gpui_kit::platform::current_headless_renderer,
     );
     cx.update(gpui_kit::init);

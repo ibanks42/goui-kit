@@ -8,8 +8,8 @@
 #   by `gates/`). Always built against `gpui-fast`.
 #
 # Usage:
-#   tools/build-lib.sh [ship] [diag]       build ship, diag, or both (default: both)
-#   tools/build-lib.sh symbols ref-NAME    build unstripped library and ref binary into dist/symbols/
+#   tools/build-lib.sh [ship] [diag|diag-shared]  build ship, diag (shared+static), or diag-shared (shared only)
+#   tools/build-lib.sh symbols ref-NAME           build unstripped library and ref binary into dist/symbols/
 #
 # Environment variables:
 #   GK_ENGINE          `gpui-fast` (default) or `gpui` (passes `--no-default-features` for `ship`)
@@ -74,10 +74,13 @@ if [ $os = linux ]; then
   fi
 fi
 for v in "$@"; do
+  shared_only=0
+  dir=$v
   case "$v" in
     ship) feats=(); [ "$engine" = gpui ] && feats=(--no-default-features) ;;
     diag) feats=(--features diag) ;;
-    *) echo "build-lib.sh: VARIANT is ship or diag" >&2; exit 2 ;;
+    diag-shared) dir=diag; feats=(--features diag); shared_only=1 ;;
+    *) echo "build-lib.sh: VARIANT is ship, diag, or diag-shared" >&2; exit 2 ;;
   esac
   start=$(date +%s)
   if [ $os = macos ]; then
@@ -87,28 +90,30 @@ for v in "$@"; do
   else
     "${build[@]}" --release --locked ${jobs[@]+"${jobs[@]}"} -p gk-capi ${refs[@]+"${refs[@]}"} ${feats[@]+"${feats[@]}"}
   fi
-  rm -rf "${out:?}/$v"; mkdir -p "$out/$v"
+  rm -rf "${out:?}/$dir"; mkdir -p "$out/$dir"
   # Record which GPUI engine produced this directory so tools/dist.sh can report it in VERSIONS.
-  if [ "$v" = ship ]; then echo "$engine" > "$out/$v/ENGINE"; else echo gpui-fast > "$out/$v/ENGINE"; fi
+  if [ "$dir" = ship ]; then echo "$engine" > "$out/$dir/ENGINE"; else echo gpui-fast > "$out/$dir/ENGINE"; fi
   case $os in
-    linux) cp $rd/libgouikit.so "$out/$v/"
-      cp $rd/libgouikit.a "$out/$v/libgouikit_static.a"
-      # Emit a thin GNU ld linker script rather than hard-coding -l flags in Go cgo directives:
-      # `AS_NEEDED(...)` ensures static cgo binaries link the exact versioned X11/xkb/freetype
-      # SONAMEs required by GPUI without requiring -dev symlinks on end-user machines.
-      printf '%s\n' '/* GNU ld script: the system libraries libgouikit_static.a needs (tools/build-lib.sh). */' \
-        'INPUT(AS_NEEDED(libxkbcommon.so.0 libxkbcommon-x11.so.0 libxcb.so.1 libfreetype.so.6))' > "$out/$v/libgouikit_sys.so"
+    linux) cp $rd/libgouikit.so "$out/$dir/"
+      if [ "$shared_only" = 0 ]; then
+        cp $rd/libgouikit.a "$out/$dir/libgouikit_static.a"
+        # Emit a thin GNU ld linker script rather than hard-coding -l flags in Go cgo directives:
+        # `AS_NEEDED(...)` ensures static cgo binaries link the exact versioned X11/xkb/freetype
+        # SONAMEs required by GPUI without requiring -dev symlinks on end-user machines.
+        printf '%s\n' '/* GNU ld script: the system libraries libgouikit_static.a needs (tools/build-lib.sh). */' \
+          'INPUT(AS_NEEDED(libxkbcommon.so.0 libxkbcommon-x11.so.0 libxcb.so.1 libfreetype.so.6))' > "$out/$dir/libgouikit_sys.so"
+      fi
       if [ ${#refs[@]} -gt 0 ]; then
-        for f in $rd/ref-*; do case $f in *.d) ;; *) cp "$f" "$out/$v/" ;; esac; done
+        for f in $rd/ref-*; do case $f in *.d) ;; *) cp "$f" "$out/$dir/" ;; esac; done
       fi
       # Print the highest GLIBC_* symbol version referenced so CI/maintainers immediately see
       # if a build accidentally pulled in a newer host glibc symbol.
-      echo "build-lib: newest glibc symbol: $(objdump -T "$out/$v/libgouikit.so" | grep -o 'GLIBC_[0-9.]*' | sort -V | tail -1)" ;;
+      echo "build-lib: newest glibc symbol: $(objdump -T "$out/$dir/libgouikit.so" | grep -o 'GLIBC_[0-9.]*' | sort -V | tail -1)" ;;
     macos)
       # Normalize each architecture slice's Mach-O install name to `@rpath/libgouikit.dylib`
       # (Cargo writes an absolute target path by default), ad-hoc re-sign each slice because
       # `install_name_tool` invalidates the arm64 linker signature, and join slices via `lipo`.
-      sl=$out/$v.slices; rm -rf "$sl"; mkdir -p "$sl"
+      sl=$out/$dir.slices; rm -rf "$sl"; mkdir -p "$sl"
       archs=()
       for t in "${mac_targets[@]}"; do
         case $t in aarch64-*) a=arm64 ;; x86_64-*) a=x86_64 ;; *) echo "build-lib.sh: no macOS architecture for $t" >&2; exit 2 ;; esac
@@ -118,11 +123,13 @@ for v in "$@"; do
           codesign --force --sign - "$sl/$a.dylib"
         fi
       done
-      f=$out/$v/libgouikit.dylib
+      f=$out/$dir/libgouikit.dylib
       lipo -create -output "$f" "$sl"/*.dylib
       rm -rf "$sl"
-      statics=(); for t in "${mac_targets[@]}"; do statics+=("target/$t/release/libgouikit.a"); done
-      lipo -create -output "$out/$v/libgouikit_static.a" "${statics[@]}"
+      if [ "$shared_only" = 0 ]; then
+        statics=(); for t in "${mac_targets[@]}"; do statics+=("target/$t/release/libgouikit.a"); done
+        lipo -create -output "$out/$dir/libgouikit_static.a" "${statics[@]}"
+      fi
       lipo -info "$f"
       # Verify the resulting universal dylib contains the exact set of requested architecture slices.
       got=$(lipo -archs "$f" | awk '{for (i = 1; i <= NF; i++) print $i}' | sort | tr '\n' ' '); need=$(printf '%s\n' "${archs[@]}" | sort | tr '\n' ' ')
@@ -138,16 +145,18 @@ for v in "$@"; do
       #    `RUSTC_BOOTSTRAP=1` + `-Zfunction-sections=yes` puts each function in its own COMDAT
       #    section so `--gc-sections` can dead-strip unused component families.
       # 3. `libgouikit_sys.a`: the `windows-targets` import library required by static links.
-      cp $rd/gouikit.dll $rd/gouikit.dll.lib "$out/$v/"
-      gnu="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)-x86_64-pc-windows-gnu"
-      RUSTC_BOOTSTRAP=1 RUSTFLAGS="${RUSTFLAGS:-} -Zfunction-sections=yes" \
-        cargo "+$gnu" build --release --locked ${jobs[@]+"${jobs[@]}"} --target x86_64-pc-windows-gnu -p gk-capi ${feats[@]+"${feats[@]}"}
-      cp target/x86_64-pc-windows-gnu/release/libgouikit.a "$out/$v/libgouikit_static.a"
-      implib=$(find "${CARGO_HOME:-$HOME/.cargo}/registry/src" -path '*windows_x86_64_gnu-0.52*' -name libwindows.0.52.0.a | sort | tail -1)
-      [ -n "$implib" ] || { echo "build-lib.sh: no libwindows.0.52.0.a under ${CARGO_HOME:-$HOME/.cargo}/registry/src" >&2; exit 1; }
-      cp "$implib" "$out/$v/libgouikit_sys.a" ;;
+      cp $rd/gouikit.dll $rd/gouikit.dll.lib "$out/$dir/"
+      if [ "$shared_only" = 0 ]; then
+        gnu="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)-x86_64-pc-windows-gnu"
+        RUSTC_BOOTSTRAP=1 RUSTFLAGS="${RUSTFLAGS:-} -Zfunction-sections=yes" \
+          cargo "+$gnu" build --release --locked ${jobs[@]+"${jobs[@]}"} --target x86_64-pc-windows-gnu -p gk-capi ${feats[@]+"${feats[@]}"}
+        cp target/x86_64-pc-windows-gnu/release/libgouikit.a "$out/$dir/libgouikit_static.a"
+        implib=$(find "${CARGO_HOME:-$HOME/.cargo}/registry/src" -path '*windows_x86_64_gnu-0.52*' -name libwindows.0.52.0.a | sort | tail -1)
+        [ -n "$implib" ] || { echo "build-lib.sh: no libwindows.0.52.0.a under ${CARGO_HOME:-$HOME/.cargo}/registry/src" >&2; exit 1; }
+        cp "$implib" "$out/$dir/libgouikit_sys.a"
+      fi ;;
   esac
-  echo "build-lib: $v built in $(( $(date +%s) - start )) s"; ls -l "$out/$v"
+  echo "build-lib: $v built in $(( $(date +%s) - start )) s"; ls -l "$out/$dir"
 done
 if [ "${GK_LICENCES:-1}" = 1 ]; then
   # Collect third-party crate license notices matching the exact built target triple(s)

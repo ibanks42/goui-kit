@@ -125,8 +125,16 @@ fn opt_str<'a>(r: &mut R<'a>) -> Option<&'a str> {
     if r.u8() != 0 { Some(r.str()) } else { None }
 }
 
+pub(crate) fn mark_live(handle: u64) {
+    LIVE.with(|l| l.borrow_mut().insert(handle));
+}
+
+pub(crate) fn unmark_live(handle: u64) {
+    LIVE.with(|l| l.borrow_mut().remove(&handle));
+}
+
 /// Delivers a `K_DONE` completion turn to the host if `handle` is still live (not canceled).
-fn deliver(handle: u64, h: HandlerRef, shape: u16, payload: &[u8], window: Option<AnyWindowHandle>, cx: &mut App) {
+pub(crate) fn deliver(handle: u64, h: HandlerRef, shape: u16, payload: &[u8], window: Option<AnyWindowHandle>, cx: &mut App) {
     if !LIVE.with(|l| l.borrow_mut().remove(&handle)) {
         bump(|c| c.2 += 1);
         return;
@@ -159,8 +167,23 @@ fn shape_of(kind: u8) -> u16 {
     if kind == K_PROMPT { SHAPE_PROMPT } else { SHAPE_PATHS }
 }
 
-fn request_window(c: &Call) -> Option<AnyWindowHandle> {
+pub(crate) fn request_window(c: &Call) -> Option<AnyWindowHandle> {
     c.window_handle().or_else(|| c.cx.active_window()).or_else(|| c.cx.windows().first().copied())
+}
+
+/// Spawns an async task producing a completion payload delivered on `shape`, returning an `HK_TASK` cancellation handle.
+pub(crate) fn spawn_completion<F>(rx: F, shape: u16, h: HandlerRef, c: &mut Call) -> u64
+where
+    F: std::future::Future<Output = Vec<u8>> + 'static,
+{
+    let handle = rt::with(|s| s.reserve(HK_TASK));
+    let window = request_window(c);
+    let task = c.cx.spawn(async move |cx| {
+        let payload = rx.await;
+        cx.update(|cx| cx.defer(move |cx| deliver(handle, h, shape, &payload, window, cx)));
+    });
+    new_completion(Some(task), handle);
+    handle
 }
 
 /// Enqueues a scripted dialog request: if a matching pre-supplied answer is already queued in
@@ -229,13 +252,15 @@ fn os_action(n: u8) -> GkResult<Option<OsAction>> {
     }))
 }
 
-/// Recursively decodes a wire `Menu` tree, capping nesting at 16 levels.
-fn menu(r: &mut R, depth: u32) -> GkResult<Menu> {
+/// Decodes a list of wire `MenuItem`s (`u32 count`, then `menu_item` each).
+pub(crate) fn menu_items(r: &mut R) -> GkResult<Vec<MenuItem>> {
+    menu_items_depth(r, 0)
+}
+
+fn menu_items_depth(r: &mut R, depth: u32) -> GkResult<Vec<MenuItem>> {
     if depth > 16 {
         return err(ERR_BAD_OP, "menus nested more than 16 deep");
     }
-    let name = r.str().to_string();
-    let disabled = r.u8() != 0;
     let n = r.u32();
     let mut items = Vec::with_capacity(n.min(256) as usize);
     for _ in 0..n {
@@ -254,6 +279,17 @@ fn menu(r: &mut R, depth: u32) -> GkResult<Menu> {
             k => return err(ERR_BAD_ENUM, format!("menu item kind {k}: 0 separator, 1 action, 2 submenu, 3 system")),
         });
     }
+    Ok(items)
+}
+
+/// Recursively decodes a wire `Menu` tree, capping nesting at 16 levels.
+fn menu(r: &mut R, depth: u32) -> GkResult<Menu> {
+    if depth > 16 {
+        return err(ERR_BAD_OP, "menus nested more than 16 deep");
+    }
+    let name = r.str().to_string();
+    let disabled = r.u8() != 0;
+    let items = menu_items_depth(r, depth)?;
     Ok(Menu { name: name.into(), items, disabled })
 }
 

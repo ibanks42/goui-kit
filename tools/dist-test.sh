@@ -49,9 +49,23 @@ run() {
   if [ $rc != 0 ]; then echo "dist-test: FAIL $name: exit $rc (log $dir/log)"; return 1; fi
   echo "dist-test: PASS $name: 30 frames in a window, exit 0"
 }
+# Verify offscreen headless execution against the bundled lib/diag/ shared library,
+# confirming auto-discovery of diag/ beside the shared library with no display server.
+run_headless() {
+  local name=$1 bin=$2 so=$3 diag_so=$4 dir=$out/$1 rc=0
+  mkdir -p "$dir/diag"
+  cp "$bin" "$dir/"
+  cp "$so" "$dir/"
+  cp "$diag_so" "$dir/diag/"
+  printf 'size 320 200\nframe\nframe\n' > "$dir/script"
+  (cd "$dir" && unset DISPLAY WAYLAND_DISPLAY && GK_SCRIPT=script limit "./$(basename "$bin")") > "$dir/log" 2>&1 || rc=$?
+  tail -5 "$dir/log"
+  if [ $rc != 0 ]; then echo "dist-test: FAIL $name: exit $rc (log $dir/log)"; return 1; fi
+  echo "dist-test: PASS $name: headless script via lib/diag, exit 0"
+}
 other=
 if [ $os = macos ]; then
-  for f in "$dl/lib/libgouikit_static.a" "$dl/lib/libgouikit.dylib"; do
+  for f in "$dl/lib/libgouikit_static.a" "$dl/lib/libgouikit.dylib" "$dl/lib/diag/libgouikit.dylib"; do
     lipo -info "$f"
     got=$(lipo -archs "$f" | awk '{for (i = 1; i <= NF; i++) print $i}' | sort | tr '\n' ' ')
     [ "$got" = "arm64 x86_64 " ] || { echo "dist-test: FAIL $f has the slices '$got', not arm64 and x86_64"; exit 1; }
@@ -78,7 +92,7 @@ arch_of() {
 for lang in "$@"; do
   case $lang in
     go)
-      case $os in windows) so=$dl/lib/gouikit.dll ;; macos) so=$dl/lib/libgouikit.dylib ;; *) so=$dl/lib/libgouikit.so ;; esac
+      case $os in windows) so=$dl/lib/gouikit.dll; dso=$dl/lib/diag/gouikit.dll ;; macos) so=$dl/lib/libgouikit.dylib; dso=$dl/lib/diag/libgouikit.dylib ;; *) so=$dl/lib/libgouikit.so; dso=$dl/lib/diag/libgouikit.so ;; esac
       for mode in shared static; do
         st=; [ $mode = static ] && st=1
         h=$dl/examples/go/hello$ext
@@ -86,7 +100,7 @@ for lang in "$@"; do
         start=$(date +%s); GK_STATIC=$st "$dl/examples/go/build.sh" hello
         echo "dist-test: go hello ($mode) built in $(( $(date +%s) - start )) s, $(( $(wc -c < "$h") / 1000000 )) MB$([ $mode = static ] && echo ', one file')"
         [ $os != macos ] || arch_of "$h" "$here"
-        if [ $mode = static ]; then run go-static "$h"; else run go "$h" "$so"; fi
+        if [ $mode = static ]; then run go-static "$h"; else run go "$h" "$so"; run_headless go-headless "$h" "$so" "$dso"; fi
         if [ -n "$other" ]; then
           rm -f "$h"
           start=$(date +%s)
@@ -95,7 +109,7 @@ for lang in "$@"; do
           echo "dist-test: go hello ($mode) for $other built in $(( $(date +%s) - start )) s"
           arch_of "$h" "$other"
           if [ -n "$other_runs" ]; then
-            if [ $mode = static ]; then run "go-static-$other" "$h"; else run "go-$other" "$h" "$so"; fi
+            if [ $mode = static ]; then run "go-static-$other" "$h"; else run "go-$other" "$h" "$so"; run_headless "go-headless-$other" "$h" "$so" "$dso"; fi
           else echo "dist-test: BUILT go-$mode-$other: hello for $other (not run here)"; fi
         fi
       done ;;

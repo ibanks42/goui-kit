@@ -298,6 +298,7 @@ func Run(start func(cx *Cx)) error {
 func RunHeadless(script string, start func(cx *Cx)) error {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
+	setWantDiag(true)
 	if err := begin(start); err != nil {
 		return err
 	}

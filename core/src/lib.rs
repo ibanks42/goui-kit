@@ -33,6 +33,7 @@ mod source;
 mod tape;
 mod values;
 mod platform;
+mod sys;
 mod motion;
 mod views_after;
 mod views_menu;
@@ -213,6 +214,7 @@ fn start(cx: &mut gpui_kit::App) {
             }
             let _ = cx.update(|cx| {
                 rt::guard("running a WAKE turn", || {
+                    sys::drain_open_urls(cx);
                     // Prefer delivering WAKE with the first open window so window-scoped calls succeed.
                     let first = rt::with(|s| s.windows.first().and_then(|wh| s.window(*wh).ok()));
                     let ran = first.is_some_and(|w| {
@@ -268,12 +270,13 @@ pub extern "C" fn gk_run(app: *const GkApp) -> i32 {
     rt::install_panic_hook();
     rt::install(callback, user);
     let run = catch_unwind(AssertUnwindSafe(|| {
-        gpui_kit::application()
-            .with_assets(gpui_kit::assets::Assets)
-            .run(move |cx| {
-                gpui_kit::init(cx);
-                start(cx);
-            });
+        let app = gpui_kit::application().with_assets(gk_meter::GkAssets);
+        app.on_open_urls(|urls| sys::handle_open_urls(urls));
+        app.on_reopen(|cx| sys::handle_reopen(cx));
+        app.run(move |cx| {
+            gpui_kit::init(cx);
+            start(cx);
+        });
         Ok(())
     }));
     finish(run)
@@ -419,6 +422,11 @@ pub extern "C" fn gk_reply(cb: *mut GkCb, out: *const u8, len: usize) -> i32 {
 ///
 /// # Safety
 /// Thread-safe C ABI entry point with no pointer arguments; safe to invoke from any thread.
+/// Wakes the UI thread from internal platform callbacks such as `Application::on_open_urls`.
+pub(crate) fn wake() {
+    let _ = gk_post(0);
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn gk_post(_token: u64) -> i32 {
     if WAKE_PENDING.swap(true, Ordering::SeqCst) {

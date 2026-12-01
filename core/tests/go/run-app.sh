@@ -53,3 +53,11 @@ GK_PROTO_BIN=app-go run reduce-motion 0 'app reduce motion in view=' 'app reduce
 GK_PROTO_BIN=app-go run window-icon 0 'app icon window opened n=2' 'app second view described'
 # Proves invalid PNG icon bytes fail cleanly at open time and exit 1 with the byte count and Go call site.
 GK_PROTO_BIN=app-go run bad-icon 1 'the window.s icon is not a PNG the library can read \(4 bytes\)' 'at .*app/main.go:[0-9]+'
+# Proves GPUI platform APIs: fonts, embedded assets + custom SVG, window state/controls, app info/displays/dock menu, extended clipboard, and observers with zero leaked handlers.
+GK_PROTO_BIN=app-go run sys-platform 0 \
+  'app sys fonts count=[0-9]+ empty_ok=true ' \
+  'app sys assets registered=true kit_icons=[1-9][0-9]*' \
+  'app sys window vp=640x480 scale=[0-9.]+ rem0=[0-9]+ rem1=20' \
+  'app sys info scale=[0-9.]+ displays=[1-9][0-9]* primary=[0-9]+' \
+  'app sys clipboard primary_ok=true primary="primary-hello" img_ok=true files_ok=true' \
+  'app sys finish removed=true observed=\[k\] intercepted=\[k q\] kept_delta=0'

@@ -98,7 +98,7 @@ All structs follow the platform C ABI with natural alignment. On 64-bit platform
 | 16 | 8 | `api_hash` | `uint64_t` | FNV-1a hash of `ops.txt` + `opcodes.lock`. Must match exactly. |
 | 24 | 4 | `features` | `uint32_t` | Bitmask of `GK_FEAT_*` flags. |
 | 28 | 4 | *(padding)* | - | Alignment padding for pointer. |
-| 32 | 8 | `versions` | `const char *` | Static UTF-8 build string (not NUL-terminated), e.g., `"gk 0.12.0; gpui-kit 0.12.0; gpui-fast 0.1.20"`. |
+| 32 | 8 | `versions` | `const char *` | Static UTF-8 build string (not NUL-terminated), e.g., `"gk-capi 0.1.0; gpui-kit 0.12.0; gpui-fast 0.1.20"`. |
 | 40 | 8 | `versions_len` | `size_t` | Byte length of `versions`. |
 
 Total size on 64-bit platforms is 48 bytes. Front ends must always compute `sizeof(gk_info)` and `sizeof(gk_app)` from the target C struct layout rather than assuming 64-bit offsets on 32-bit architectures.
@@ -630,6 +630,10 @@ Every event handler is identified by `(view: u64, gen: u32, handler_id: u32)` an
 | `21` | `SHAPE_WINDOW` | `u64 window_handle` | *(empty)* |
 | `22` | `SHAPE_PATHS` | `u8 status` (`0` ok, `1` cancelled, `2` error), `list<str> paths, str error` (`K_DONE`) | *(empty)* |
 | `23` | `SHAPE_PROMPT` | `u8 status` (`0` ok, `1` cancelled, `2` error), `u32 button_index` (`K_DONE`) | *(empty)* |
+| `24` | `SHAPE_STR_LIST` | `list<str>` (open-URLs listener) | *(empty)* |
+| `25` | `SHAPE_SYS_NOTIFY` | `str tag, opt<str> action_id` (system notification response) | *(empty)* |
+| `26` | `SHAPE_DISPLAY_EVENT` | `u8 kind` (`0` added, `1` removed, `2` changed), `u64 display_id, u8 changes` | *(empty)* |
+| `27` | `SHAPE_CREDENTIALS` | `u8 status` (`0` ok, `1` none/cancelled, `2` error), `str username, bytes password, str error` (`K_DONE`) | *(empty)* |
 | `36` | `SHAPE_PANEL_EVENT` | `u8 kind` (`0` active, `1` zoomed, `2` added, `3` removed), `bool flag` | *(empty)* |
 | `37` | `SHAPE_PANEL_BUILD` | `u64 panel, str name, PanelState, u64 dock_area` | *(empty)* |
 | `38` | `SHAPE_DOCK_RENDER` | `u64 renderer, u8 hook, u64 key, u64 node, u16 placement, u16 axis, u8 flags, f32 size, u64 dock_ctx, u64 group_ctx, u64 panel, str panel_name` | *(empty)* |
@@ -1040,6 +1044,14 @@ Async dialogs return a `HK_TASK` completion handle and deliver their result late
 | `92` | `C_SCROLL_ANCHOR_TO` | Immediate | `u64 scroll_anchor` | *(empty; scrolls in turn's window)* |
 | `93` | `C_TEXT_SCOPE_NEW` | Immediate | *(empty)* | `u64 obj` (`HK_OBJ`, `TextSelectionScopeId`) |
 | `94` | `C_PLATFORM_TEST` | Immediate | `u8 what, <args>` | Test-specific |
+| `101` | `C_FONTS_OP` | Immediate | `u8 sub`: `0` = `list<bytes>` (`add_fonts` -> `u8 err, [str]`); `1` = `all_font_names` -> `list<str>` | Status or font family names |
+| `102` | `C_ASSETS_OP` | Immediate | `u8 sub`: `0` = `list<(str path, bytes data)>` (register); `1` = `str path` (remove); `2` = `str prefix` -> `list<str>` | Asset list or empty |
+| `103` | `C_WINDOW_OP` | Immediate | `u64 wh` (`0` = turn's/active), `u8 sub` (`0` resize, `1` minimize, `2` zoom, `3` fullscreen, `4` simple fullscreen, `5` start move, `6` start resize, `7` request attention, `8` set edited, `9` set document path, `10` set background appearance, `11` set rem size, `12` play bell, `13` character palette, `14` blur, `15` focus next, `16` focus prev, `17` query state, `18` observe appearance) | Window state, `u64 sub`, or empty |
+| `104` | `C_APP_OP` | Immediate | `u8 sub` (`0` activate, `1` hide, `2` hide others, `3` unhide others, `4` reveal path, `5` open with system, `6` add recent document, `7` set app identity, `8` set window appearance, `9` get app info, `10` displays, `11` set dock menu, `12` prevent idle sleep -> `u64 guard`, `13` register URL scheme -> `u64 task`) | App info, display list, handle, or empty |
+| `105` | `C_OBSERVER_OP` | Immediate | `u8 sub` (`0` sleep, `1` wake, `2` thermal, `3` text scale, `4` displays [`SHAPE_DISPLAY_EVENT`], `5` open URLs [`SHAPE_STR_LIST`], `6` reopen, `7` observe keystrokes [`SHAPE_KEY`], `8` intercept keystrokes [`SHAPE_KEY`], `9` notification response [`SHAPE_SYS_NOTIFY`]), `u32 slot, u32 gen` | `u64 sub` (`HK_SUB`) |
+| `106` | `C_NOTIFY_OP` | Immediate | `u8 sub`: `0` = `str tag, str title, str body, list<(str id, str label)>` (show); `1` = `str tag` (dismiss) | *(empty)* |
+| `107` | `C_CLIPBOARD_OP` | Immediate | `u8 sub`: `0` read primary -> `opt<str>`; `1` write primary `str`; `2` write image `u16 fmt, bytes`; `3` read image -> `opt<(u16 fmt, bytes)>`; `4` write files `list<str>`; `5` read files -> `list<str>` | Clipboard payload or empty |
+| `108` | `C_CREDENTIALS_OP` | Immediate | `u8 sub`: `0` read `str url`; `1` write `str url, str user, bytes pass`; `2` delete `str url`; followed by `u32 slot, u32 gen` | `u64 task` (`HK_TASK`, delivers `SHAPE_CREDENTIALS`) |
 
 #### `Menu` Wire Layout (`C_SET_MENUS` / `C_MENUS_GET`)
 

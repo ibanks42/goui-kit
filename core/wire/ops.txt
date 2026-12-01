@@ -476,6 +476,32 @@ call ON_APP_QUIT 97
 call REDUCE_MOTION 98
 # u8 reduce (buffered): App::set_reduce_motion (every window redraws)
 call SET_REDUCE_MOTION 99
+# --- system and platform layer (core/src/sys.rs, go/gk/internal/rt/rt_sys.go).
+# In the app block (call 64-111, shape 20-27).
+# list<str> payload (OnOpenURLs)
+shape STR_LIST 24
+# str tag, opt<str> action_id (OnSystemNotificationResponse)
+shape SYS_NOTIFY 25
+# u8 kind (0 added, 1 removed, 2 changed), u64 display_id, u8 changes_bits (ObserveDisplays)
+shape DISPLAY_EVENT 26
+# u8 status (0 ok, 1 not_found, 2 failed), str username, bytes password, str error
+shape CREDENTIALS 27
+# fonts: u8 sub (0 add_fonts, 1 font_names), args -> reply
+call FONTS_OP 101
+# embedded assets: u8 sub (0 register, 1 remove, 2 list), args -> reply
+call ASSETS_OP 102
+# window controls, geometry/state queries, focus helpers, appearance observer: u64 win, u8 sub, args -> reply
+call WINDOW_OP 103
+# app-wide OS ops, displays, dock menu, idle sleep guard, URL scheme registration: u8 sub, args -> reply
+call APP_OP 104
+# app/system observers: u8 sub, u32 slot, u32 gen -> u64 subscription (kind SUB)
+call OBSERVER_OP 105
+# native OS notifications: u8 sub (0 show, 1 dismiss), args
+call NOTIFY_OP 106
+# extended clipboard (primary selection, image, external file paths): u8 sub, args -> reply
+call CLIPBOARD_OP 107
+# OS keychain credentials (read, write, delete): u8 sub, args -> u64 completion (kind TASK)
+call CREDENTIALS_OP 108
 # (end of the port round's block)
 # --- item procedures (docs/PROTOCOLS.md 9.41): core/src/items.rs, go/gk, gen/gk_items.py.
 # In the lists and editor block (call 176-207, shape 44-51, node 40-47).

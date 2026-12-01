@@ -16,6 +16,59 @@ use std::time::{Duration, Instant};
 #[cfg(feature = "diag")]
 pub mod headless;
 
+use std::borrow::Cow;
+use std::collections::HashMap;
+use std::sync::{OnceLock, RwLock};
+
+fn asset_store() -> &'static RwLock<HashMap<String, Vec<u8>>> {
+    static STORE: OnceLock<RwLock<HashMap<String, Vec<u8>>>> = OnceLock::new();
+    STORE.get_or_init(|| RwLock::new(HashMap::new()))
+}
+
+/// Inserts or replaces an in-memory asset at `path` served before `gpui_kit::assets::Assets`.
+pub fn register_asset(path: String, data: Vec<u8>) {
+    asset_store().write().unwrap().insert(path, data);
+}
+
+/// Removes an in-memory asset registered at `path`.
+pub fn remove_asset(path: &str) {
+    asset_store().write().unwrap().remove(path);
+}
+
+/// Lists all asset paths starting with `prefix` from both registered app assets and built-in kit assets.
+pub fn list_assets(prefix: &str) -> Vec<String> {
+    let mut out: Vec<String> = gpui_kit::AssetSource::list(&gpui_kit::assets::Assets, prefix)
+        .unwrap_or_default()
+        .into_iter()
+        .map(|s| s.to_string())
+        .collect();
+    for k in asset_store().read().unwrap().keys() {
+        if k.starts_with(prefix) && !out.iter().any(|x| x == k) {
+            out.push(k.clone());
+        }
+    }
+    out.sort_unstable();
+    out.dedup();
+    out
+}
+
+/// Composite GPUI `AssetSource` checking app-registered embedded assets first and falling back
+/// to `gpui_kit::assets::Assets`.
+pub struct GkAssets;
+
+impl gpui_kit::AssetSource for GkAssets {
+    fn load(&self, path: &str) -> gpui_kit::Result<Option<Cow<'static, [u8]>>> {
+        if let Some(bytes) = asset_store().read().unwrap().get(path) {
+            return Ok(Some(Cow::Owned(bytes.clone())));
+        }
+        gpui_kit::assets::Assets.load(path)
+    }
+
+    fn list(&self, path: &str) -> gpui_kit::Result<Vec<gpui_kit::SharedString>> {
+        Ok(list_assets(path).into_iter().map(gpui_kit::SharedString::from).collect())
+    }
+}
+
 /// Snapshot of cumulative runtime counters recorded by `libgouikit` and sampled once per frame
 /// by [`attach`].
 #[derive(Default, Clone, Copy, Debug)]

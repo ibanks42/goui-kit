@@ -2,7 +2,7 @@
 
 package rt
 
-const ApiHash uint64 = 0x804cf6961e2a11b0
+const ApiHash uint64 = 0x44c836e6bec0c06d
 
 const AbiMajor = 0
 const AbiMinor = 6
@@ -207,4 +207,16 @@ const COnWindowShouldClose = 96
 const COnAppQuit = 97
 const CReduceMotion = 98
 const CSetReduceMotion = 99
+const ShapeStrList = 24
+const ShapeSysNotify = 25
+const ShapeDisplayEvent = 26
+const ShapeCredentials = 27
+const CFontsOp = 101
+const CAssetsOp = 102
+const CWindowOp = 103
+const CAppOp = 104
+const CObserverOp = 105
+const CNotifyOp = 106
+const CClipboardOp = 107
+const CCredentialsOp = 108
 const NKitView = 41

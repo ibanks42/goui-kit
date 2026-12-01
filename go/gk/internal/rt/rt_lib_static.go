@@ -31,6 +31,9 @@ const (
 // loadLibrary is a no-op because libgouikit_static.a is linked at build time.
 func loadLibrary() error { return nil }
 
+// setWantDiag is a no-op because static builds link one library at build time.
+func setWantDiag(bool) {}
+
 // readInfo fetches the library metadata struct exported by gk_info_get.
 func readInfo() (rawInfo, bool) {
 	i := C.gk_info_get()

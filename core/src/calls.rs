@@ -143,6 +143,9 @@ pub fn call(
             if let Some(done) = crate::platform::call(op, &mut r, &mut c) {
                 return done;
             }
+            if let Some(done) = crate::sys::call(op, &mut r, &mut c) {
+                return done;
+            }
             if let Some(done) = crate::objects::call(op, &mut r, &mut c) {
                 return done;
             }

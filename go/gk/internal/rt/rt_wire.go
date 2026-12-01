@@ -138,6 +138,19 @@ func (r *Reader) Str() string {
 	return s
 }
 
+// Bytes reads a uint32-length-prefixed raw byte slice, returning a newly
+// allocated copy (or nil when empty).
+func (r *Reader) Bytes() []byte {
+	n := int(r.U32())
+	if n == 0 {
+		return nil
+	}
+	out := make([]byte, n)
+	copy(out, r.B[r.i:r.i+n])
+	r.i += n
+	return out
+}
+
 // RdOpt decodes a presence byte followed by f(r) when present.
 func RdOpt[T any](r *Reader, f func(r *Reader) T) Option[T] {
 	if r.U8() == 0 {
