@@ -289,7 +289,7 @@ def quarantine(judge, log_path):
 def gen(argv):
     """Run the full generation pipeline: model, Rust, Go, package split, tests, and docs."""
     rust_out = os.path.join(REPO, "core", "src", "gen")
-    go_out = os.path.join(REPO, "go", "gk")
+    go_out = os.path.join(REPO, "gk")
     allow = "--allow-no-rule" in argv
     for n, a in enumerate(argv):
         if a == "--rust-out":
@@ -350,7 +350,7 @@ def gen(argv):
     rows, tot = go.report(os.path.join(OUT, "go-report.md"), family)
     print(f"gen: go: {tot[1]:,} of {tot[0]:,} bound or bridged functions generated into {os.path.relpath(go_out, REPO)} "
           f"({tot[2]:,} not yet: gen/out/go-report.md)")
-    if os.path.abspath(go_out) == os.path.join(REPO, "go", "gk"):
+    if os.path.abspath(go_out) == os.path.join(REPO, "gk"):
         import gk_apidoc
         gk_apidoc.main([])
 

@@ -18,6 +18,7 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego"
+	"github.com/ibanks42/goui-kit/internal/fetch"
 )
 
 // Dynamic-loader constants matching the C ABI header (include/gouikit.h).
@@ -113,7 +114,9 @@ func load() error {
 //  1. GK_LIB (pointing to either the library file itself or a directory containing it)
 //  2. Directories relative to the resolved executable path: ".", "lib", "../lib",
 //     and "../Frameworks" on macOS app bundles
-//  3. The OS dynamic loader search path (LD_LIBRARY_PATH, DYLD_LIBRARY_PATH, or PATH)
+//  3. The versioned user cache directory (populated automatically on first use)
+//  4. The OS dynamic loader search path (LD_LIBRARY_PATH, DYLD_LIBRARY_PATH, or PATH)
+//  5. Automatic download from GitHub Releases into the user cache (unless GK_NO_DOWNLOAD=1)
 func findLibrary() (uintptr, string, error) {
 	var looked []string
 	try := func(path string) (uintptr, string, error, bool) {
@@ -126,6 +129,14 @@ func findLibrary() (uintptr, string, error) {
 			return 0, "", fmt.Errorf("%s was found but does not load: %v", path, err), true
 		}
 		return h, path, nil, true
+	}
+	tryLibDir := func(dir string) (uintptr, string, error, bool) {
+		if wantDiag {
+			if h, path, err, done := try(filepath.Join(dir, "diag", libName)); done {
+				return h, path, err, true
+			}
+		}
+		return try(filepath.Join(dir, libName))
 	}
 	if g := os.Getenv("GK_LIB"); g != "" {
 		p := g
@@ -170,9 +181,24 @@ func findLibrary() (uintptr, string, error) {
 			}
 		}
 	}
+	if cached, ok := fetch.CachedLibDir("", ""); ok {
+		if h, path, err, done := tryLibDir(cached); done {
+			return h, path, err
+		}
+	}
 	h, err := libOpen(libName)
 	if err == nil {
 		return h, libName + " (found by the system loader)", nil
+	}
+	if os.Getenv("GK_NO_DOWNLOAD") == "" {
+		if libDir, ferr := fetch.Ensure(fetch.Options{}); ferr == nil {
+			if h, path, lerr, done := tryLibDir(libDir); done {
+				return h, path, lerr
+			}
+		} else {
+			return 0, "", fmt.Errorf("the library %s was not found locally and automatic download failed: %v\n    Looked in:\n    %s\n    and the system loader's path (%s): %v\n    Set GK_LIB to a local lib/ folder or GK_NO_DOWNLOAD=1 to disable automatic download",
+				libName, ferr, strings.Join(looked, "\n    "), loaderPathVar, err)
+		}
 	}
 	return 0, "", fmt.Errorf("the library %s was not found. Looked in:\n    %s\n    and the system loader's path (%s): %v\n    Put %s beside the program (or in its lib/ folder), or set GK_LIB to the folder that holds it (the download's lib/)",
 		libName, strings.Join(looked, "\n    "), loaderPathVar, err, libName)

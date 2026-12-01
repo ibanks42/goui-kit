@@ -3,7 +3,7 @@
 # Sources each run-*.sh family (or $GK_FAMILIES), optionally filters individual
 # modes via positional arguments, and prints a GATE summary line.
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../../.." && pwd)
-. "$repo/go/env.sh"
+. "$repo/tools/go-env.sh"
 lib=${GK_LIB_ROOT:-$repo/lib}/diag
 bin=${GK_BIN:-$repo/bin}
 out=$repo/gates/out/go-proto-families

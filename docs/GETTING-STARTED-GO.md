@@ -6,18 +6,43 @@ This guide takes you from an unpacked release archive (or a local checkout of th
 
 ## 1. Requirements
 
-- **Go 1.27 or newer** (`go/go.mod` targets Go 1.27).
-- **No Rust toolchain** is needed if you use a prebuilt download.
-- **No C compiler** is needed for default builds. By default, Go binaries load the prebuilt shared library at startup through `github.com/ebitengine/purego` with `CGO_ENABLED=0`. The first build fetches `purego` (pinned in `go/go.sum`) from your `GOPROXY`; no other third-party Go modules are required.
+- **Go 1.27 or newer** (`go.mod` targets Go 1.27).
+- **No Rust toolchain** is needed.
+- **No C compiler** is needed for default builds. By default, Go binaries load the prebuilt shared library at startup through `github.com/ebitengine/purego` with `CGO_ENABLED=0`, automatically downloading and caching the matching release into your user cache directory on first run if no local library is present.
 - On **Linux**, opening a real window requires an active X11 (`DISPLAY`) or Wayland (`WAYLAND_DISPLAY`) session. On **macOS** (11.0+, universal `arm64`/`x86_64`) and **Windows** (10+, `x86_64` with Direct3D 11), the native window server is always available.
 
 ---
 
 ## 2. Setting Up a Project
 
-A prebuilt download unpacks into a folder such as `goui-kit-0.1.1-linux-x86_64/` containing `lib/` (including `lib/diag/` for headless testing), `go/`, `include/`, `examples/go/`, and `docs/`. If you are working directly inside a git checkout, run `make lib` first so `lib/ship/` and `lib/diag/` exist.
+### Using `go get` (Recommended)
 
-### Running the Bundled Examples
+Create a new directory, initialize a Go module, and add `goui-kit` like any other Go dependency:
+
+```sh
+go mod init myapp
+go get github.com/ibanks42/goui-kit@v0.2.0
+```
+
+Run your app or headless tests immediately:
+
+```sh
+go run .          # downloads & SHA-256 verifies libgouikit into your user cache on first run
+go test ./...     # auto-uses cached lib/diag/ for gk.RunHeadless tests
+```
+
+For single-file dead-stripped static binaries, add the `gk` tool once and build with `go tool gk build`:
+
+```sh
+go get -tool github.com/ibanks42/goui-kit/cmd/gk
+go tool gk build -o bin/myapp .
+```
+
+### Using a Prebuilt Release Archive or Local Checkout
+
+A prebuilt download unpacks into a folder such as `goui-kit-0.2.0-linux-x86_64/` containing `lib/` (including `lib/diag/` for headless testing), `go.mod`, `gk/`, `cmd/`, `include/`, `examples/go/`, and `docs/`. If you are working directly inside a git checkout, run `make lib` first so `lib/ship/` and `lib/diag/` exist.
+
+#### Running the Bundled Examples
 
 From an unpacked release archive:
 
@@ -33,9 +58,9 @@ LD_LIBRARY_PATH=lib/ship bin/hello-go
 GK_LIB=lib/ship bin/hello-go
 ```
 
-### Creating Your Own Module
+#### Pointing a Local `go.mod` at an Unpacked Archive
 
-Create a new directory, initialize a Go module, and point `github.com/ibanks42/goui-kit` at the unpacked `go/` directory using a `replace` directive:
+If you prefer vendoring or unpacking the archive locally instead of using the user cache, point `replace` at the unpacked folder:
 
 ```go.mod
 module myapp
@@ -44,7 +69,7 @@ go 1.27
 
 require github.com/ibanks42/goui-kit v0.0.0
 
-replace github.com/ibanks42/goui-kit => ../goui-kit-0.1.1-linux-x86_64/go
+replace github.com/ibanks42/goui-kit => ../goui-kit-0.2.0-linux-x86_64
 ```
 
 Then run `go mod tidy` and `go build`.
@@ -53,21 +78,31 @@ Then run `go mod tidy` and `go build`.
 
 Default builds (`CGO_ENABLED=0`) search for `libgouikit.so` (Linux), `libgouikit.dylib` (macOS), or `gouikit.dll` (Windows) in this order:
 
-1. **`GK_LIB`**: a direct path to the library file or the directory containing it. If `GK_LIB` is set and the file is missing, startup fails immediately without falling back. In headless runs (`gk.RunHeadless` or `GK_SCRIPT`), a directory `GK_LIB` checks `<GK_LIB>/diag/` first before falling back to `<GK_LIB>/`.
-2. **Next to the executable**: `<exe-dir>`, `<exe-dir>/lib`, `<exe-dir>/../lib`, and on macOS `<exe-dir>/../Frameworks` (for `.app` bundles). In headless runs, each directory's `diag/` subdirectory (and `diag/` beside a symlinked shared library) is checked first so `lib/diag/` from a release archive is picked up automatically.
-3. **The system loader path**: `LD_LIBRARY_PATH` on Linux, `DYLD_LIBRARY_PATH` on macOS, or `PATH` on Windows.
+1. **`GK_LIB`**: a direct path to the library file or the directory containing it. If `GK_LIB` is set and the file is missing, startup fails immediately without falling back or downloading. In headless runs (`gk.RunHeadless` or `GK_SCRIPT`), a directory `GK_LIB` checks `<GK_LIB>/diag/` first before falling back to `<GK_LIB>/`.
+2. **Next to the executable**: `<exe-dir>`, `<exe-dir>/lib`, `<exe-dir>/../lib`, and on macOS `<exe-dir>/../Frameworks` (for `.app` bundles). In headless runs, each directory's `diag/` subdirectory (and `diag/` beside a symlinked shared library) is checked first.
+3. **User cache**: `os.UserCacheDir()/goui-kit/v<version>-<platform>/lib` (overridable via `GK_CACHE_DIR`).
+4. **The system loader path**: `LD_LIBRARY_PATH` on Linux, `DYLD_LIBRARY_PATH` on macOS, or `PATH` on Windows.
+5. **Automatic download**: if nothing was found locally and `GK_NO_DOWNLOAD` is unset, the runtime downloads the matching release archive from GitHub Releases, verifies `SHA256SUMS`, atomically extracts `lib/` into the user cache, and loads it.
 
 To distribute an app built in default mode, place the shared library beside your executable (or in `Contents/Frameworks` inside a macOS `.app` bundle). Because cgo is off, you can cross-compile from any OS (`GOOS=windows go build` or `GOOS=darwin GOARCH=arm64 go build`) and ship the resulting binary alongside that platform's shared library.
 
-### Optional Single-File Static Builds (`-tags gkstatic`)
+### Optional Single-File Static Builds (`go tool gk build` or `-tags gkstatic`)
 
-If you prefer a single executable with no shared library next to it, build with `-tags gkstatic`. Static builds link `libgouikit_static.a` from the archive's `lib/` directory automatically via `#cgo LDFLAGS` (pass `CGO_LDFLAGS="-L/path/to/lib"` only if you moved `lib/` out of the archive):
+The shortest way to build a single-file dead-stripped static binary (about 35 to 55 MB) is `go tool gk build`:
+
+```sh
+go tool gk build -o myapp .
+```
+
+`gk build` auto-fetches the matching release archive into the user cache if needed, enables cgo with `-tags gkstatic`, and supplies `-s -w` plus the right dead-stripping flags for your OS.
+
+If you prefer invoking `go build` directly against an unpacked archive, `#cgo LDFLAGS` automatically includes `-L${SRCDIR}/../../../lib` (pass `CGO_LDFLAGS="-L/path/to/lib"` only if `lib/` lives elsewhere):
 
 ```sh
 go build -tags gkstatic -o myapp .
 ```
 
-To also strip symbols and dead-strip unused GPUI-kit component families for smaller release binaries:
+To also strip symbols and dead-strip unused GPUI-kit component families when calling `go build` directly:
 
 - **Linux** (needs `gcc` or `clang` with `CC=clang`, plus `libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libfreetype-dev` on Debian/Ubuntu):
   ```sh

@@ -1,8 +1,8 @@
 # goui-kit
 
-Go bindings for the Rust desktop UI stack [GPUI-kit](https://gpui-kit.com) (0.12.0), running on `gpui-fast` (0.1.20) by default and also buildable on upstream GPUI (`gpui-pre` 0.3.15). `goui-kit` uses its own independent semantic versioning (`0.1.1`); each release archive records its exact pinned `gpui-kit`, `gpui-fast`, and `rustc` versions in `VERSIONS`.
+Go bindings for the Rust desktop UI stack [GPUI-kit](https://gpui-kit.com) (0.12.0), running on `gpui-fast` (0.1.20) by default and also buildable on upstream GPUI (`gpui-pre` 0.3.15). `goui-kit` uses its own independent semantic versioning (`0.2.0`); each release archive records its exact pinned `gpui-kit`, `gpui-fast`, and `rustc` versions in `VERSIONS`.
 
-The Rust side compiles into a prebuilt library (`libgouikit`) behind seven C functions and one callback. Go applications build against the `github.com/ibanks42/goui-kit` module without installing Rust or a C compiler. Release archives also include `lib/diag/` for running Go app tests headlessly via `gk.RunHeadless` or `GK_SCRIPT`.
+The Rust side compiles into a prebuilt library (`libgouikit`) behind seven C functions and one callback. Add `github.com/ibanks42/goui-kit` with `go get` and run `go run .` or `go test ./...` without installing Rust or a C compiler: the runtime automatically downloads, SHA-256 verifies, and caches the matching native library (including `lib/diag/` for headless `gk.RunHeadless` tests) on first launch. For single-file dead-stripped static binaries, run `go tool gk build`.
 
 ## Quick Example
 
@@ -99,7 +99,7 @@ App developers using a release archive only need Go 1.27 or newer. To build and 
 | Path | Contents |
 |---|---|
 | `core/` | Rust C ABI library (`gk-capi`), tape decoder, runtime shims, wire tables (`core/wire/ops.txt`), and frame meter (`core/meter/`). |
-| `go/` | The `github.com/ibanks42/goui-kit` Go module: `gk` plus sub-packages (`kit`, `editor`, `table`, `overlay`, `chart`, `dock`, `motion`, `base`, `s`, `theme`, `palette`) and `internal/rt`. |
+| `gk/`, `cmd/gk/`, `internal/` | The `github.com/ibanks42/goui-kit` Go module (`go.mod` at repo root): `gk` plus sub-packages (`kit`, `editor`, `table`, `overlay`, `chart`, `dock`, `motion`, `base`, `s`, `theme`, `palette`), `internal/fetch`, and the `cmd/gk` CLI helper. |
 | `gen/` | Python 3 code generator that turns the rustdoc JSON extract in `api/rustdoc/` into Rust decoders, Go packages, and API indexes. |
 | `api/` | Committed rustdoc extract, `overrides.toml`, append-only `opcodes.lock`, `quarantine.json`, and machine-generated `coverage.json`. |
 | `examples/go/` | Example applications (`hello`, `counter`, `notes`, `todo`, `reader`, `expenses`, `files`, `paint`, `panels`, `table`, `writerule`), the component gallery, protocol tests, and misuse tests. |

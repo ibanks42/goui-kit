@@ -16,7 +16,7 @@
 #   Every requested phase completes with exit status 0 and reports PASS.
 
 here=$(cd "$(dirname "$0")" && pwd); repo=$(dirname "$here")
-. "$repo/go/env.sh"
+. "$repo/tools/go-env.sh"
 out=$here/out/go; mkdir -p "$out"
 lib=${GK_LIB_ROOT:-$repo/lib}
 [ $# -gt 0 ] || set -- build hello proto misuse pixels

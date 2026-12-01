@@ -38,7 +38,7 @@ fail=0
 # Rebuild gallery-go if missing or older than any gallery or gk package source file.
 ref=${GK_REF:-$root/diag}/ref-gallery; [ -x "$ref" ] || ref=$root/diag/ref-gallery
 if { [ ! -x "$bin/gallery-go" ] ||
-   [ -n "$(find "$repo/examples/go/gallery" "$repo/go/gk" -newer "$bin/gallery-go" -name '*.go' -print -quit)" ]; }; then
+   [ -n "$(find "$repo/examples/go/gallery" "$repo/gk" -newer "$bin/gallery-go" -name '*.go' -print -quit)" ]; }; then
   GK_LIB=$root/ship OUT=$bin "$repo/examples/go/build.sh" gallery > "$out/build-gallery.log" 2>&1 ||
     { tail -5 "$out/build-gallery.log"; echo "GATE memory gallery$sfx FAIL the Go gallery does not build"; exit 1; }
 fi

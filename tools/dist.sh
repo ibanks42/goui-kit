@@ -72,7 +72,7 @@ if [ "$GK_PLATFORM" = macos-universal ]; then
 fi
 [ -f "$lic/THIRD_PARTY.md" ] || { echo "dist.sh: $lic/THIRD_PARTY.md is missing (make lib writes it)" >&2; exit 1; }
 rm -rf "${dst:?}/$name" "$dst/$name".*
-mkdir -p "$out/lib/diag" "$out/go" "$out/include" "$out/examples/go" "$out/docs"
+mkdir -p "$out/lib/diag" "$out/include" "$out/examples/go" "$out/docs"
 for f in "${libs[@]}"; do cp "$root/ship/$f" "$out/lib/"; done
 cp "$root/diag/$probe" "$out/lib/diag/$probe"
 # Copy Windows manifest and resource script alongside lib/ for users embedding DPI/Common-Controls metadata.
@@ -81,7 +81,7 @@ if [ "$GK_PLATFORM" = windows-x86_64 ]; then
 fi
 cp -r "$lic" "$out/licences"
 cp "$lic/THIRD_PARTY.md" "$out/THIRD_PARTY.md"
-cp go/go.mod go/go.sum "$out/go/" && cp -r go/gk "$out/go/"
+cp go.mod go.sum "$out/" && cp -r gk internal cmd "$out/"
 cp core/include/gouikit.h core/include/gk_ops.h "$out/include/"
 cp examples/go/go.mod examples/go/go.sum "$out/examples/go/"
 cp -r examples/go/hello examples/go/counter examples/go/notes examples/go/todo examples/go/reader \
@@ -163,22 +163,25 @@ Needs Go 1.27 or newer, and no C compiler: an app loads lib/$so when it starts.
     examples/go/build.sh hello && examples/go/hello$ext
     examples/go/build.sh ../myapp                    builds any app folder into ../myapp$ext
 
-An app's go.mod requires the module in go/ and points at it:
+You can either use goui-kit as a normal Go module (\`go get github.com/ibanks42/goui-kit@v$ver\`,
+which auto-fetches and caches this archive on first run), or point a local \`go.mod\` directly at
+this unpacked folder:
 
     require github.com/ibanks42/goui-kit v0.0.0
-    replace github.com/ibanks42/goui-kit => ../$name/go
+    replace github.com/ibanks42/goui-kit => ../$name
 
-then \`go mod tidy\` (it fetches purego, the one module the package needs) and \`go build\`.
+then \`go mod tidy\` and \`go build\`.
 The program looks for $so in GK_LIB (the folder that holds it), beside itself, in its lib/ or
-../lib/ folder, then where the system loader looks; ship it beside the program. $ship_note
+../lib/ folder, in the user cache, then where the system loader looks; ship it beside the program. $ship_note
 
 To link the library into the program instead (one file, only the component families it uses;
-needs $static_needs): $go_static, or GK_STATIC=1 examples/go/build.sh.
+needs $static_needs): \`go tool gk build\` (via \`go get -tool github.com/ibanks42/goui-kit/cmd/gk\`),
+$go_static, or GK_STATIC=1 examples/go/build.sh.
 
 | path | what |
 |---|---|
 $librows
-| go/ | the Go module github.com/ibanks42/goui-kit: import "github.com/ibanks42/goui-kit/gk" (and gk/s, gk/theme, gk/palette) |
+| go.mod, gk/, cmd/ | the Go module github.com/ibanks42/goui-kit: import "github.com/ibanks42/goui-kit/gk" (and gk/s, gk/theme, gk/palette) and the cmd/gk build helper |
 | examples/go/ | hello, counter, todo, reader, notes, expenses, and build.sh |
 | docs/ | the guides, and the tutorial's programs in docs/tutorial-go/ |
 | include/ | the C interface, for other languages |
@@ -215,7 +218,7 @@ architectures: $arch_line"
 esac
 engine=$(cat "$root/ship/ENGINE" 2>/dev/null || echo gpui-fast)
 [ "$engine" = gpui ] && engine="upstream GPUI" || engine="gpui-fast $("$py" -c "import json;print(json.load(open('api/coverage.json', encoding='utf-8'))['pin'].get('gpui-fast', '?'))")"
-hash=$(grep -m1 'const ApiHash' go/gk/internal/rt/gen_ops.go | grep -o '0x[0-9a-f]*')
+hash=$(grep -m1 'const ApiHash' gk/internal/rt/gen_ops.go | grep -o '0x[0-9a-f]*')
 go_v=$(go version 2>/dev/null | awk '{print $3}' | sed 's/^go//' || true)
 cat > "$out/VERSIONS" <<V
 goui-kit $ver for $GK_PLATFORM
@@ -252,13 +255,13 @@ gen_go = texts = 0; n_go = n_texts = 0
 listed = []
 for rel, size in files(out):
     base = rel.rsplit("/", 1)[-1]
-    if rel.startswith("go/gk/") and os.path.basename(rel).startswith("gen_"): gen_go += size; n_go += 1
+    if rel.startswith("gk/") and os.path.basename(rel).startswith("gen_"): gen_go += size; n_go += 1
     elif rel.startswith("licences/texts/"): texts += size; n_texts += 1
     else: listed.append((rel, size))
 for rel, size in sorted(listed): print(f"{size:10d}  ./{rel}")
 crates = len([d for d in os.listdir(os.path.join(out, "licences", "texts")) if d != "_canonical"])
 print(f"{texts:10d}  ./licences/texts/ ({n_texts} licence files of {crates} crates)")
-print(f"{gen_go:10d}  ./go/gk/**/gen_*.go ({n_go} generated files)")
+print(f"{gen_go:10d}  ./gk/**/gen_*.go ({n_go} generated files)")
 total = sum(s for _, s in files(out))
 print(f"unpacked: {mb(total)}; download: {mb(os.path.getsize(os.path.join(dst, arc)))} ({arc})")
 P

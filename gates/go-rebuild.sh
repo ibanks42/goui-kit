@@ -7,13 +7,13 @@
 # PASS: median incremental rebuild time is 5000 ms or less (`GATE rebuild go PASS`).
 
 here=$(cd "$(dirname "$0")" && pwd); repo=$(dirname "$here")
-. "$repo/go/env.sh"
+. "$repo/tools/go-env.sh"
 lib=${GK_LIB_ROOT:-$repo/lib}/ship
 scratch=${GK_SCRATCH:-${TMPDIR:-/tmp}}/go-rebuild.$$
 rm -rf "$scratch"; mkdir -p "$scratch"
 trap 'rm -rf "$scratch"' EXIT
 cp -r "$repo/examples/go/go.mod" "$repo/examples/go/counter" "$scratch/"
-sed -i "s#=> ../../go#=> $repo/go#" "$scratch/go.mod"
+sed -i "s#=> \.\./\.\.#=> $repo#" "$scratch/go.mod"
 cd "$scratch"
 export CGO_LDFLAGS="-L$lib"
 # Warm up the package build cache before timing one-line edits.

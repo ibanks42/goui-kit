@@ -12,7 +12,7 @@
 # What PASS means (exit 0): compiles with zero errors, exits 0, and logs `gensample: done runs>=1`.
 
 here=$(cd "$(dirname "$0")" && pwd); repo=$(dirname "$here")
-. "$repo/go/env.sh"
+. "$repo/tools/go-env.sh"
 lib=${GK_LIB_ROOT:-$repo/lib}/diag
 bin=${GK_BIN:-$repo/bin}
 out=$here/out/go-gensample; rm -rf "$out"; mkdir -p "$out" "$bin"

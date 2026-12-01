@@ -32,7 +32,7 @@ if [ "${GK_STATIC:-}" = 1 ]; then
 else
   golib=$root/ship; tag=""; out=$here/out/go-apps
 fi
-. "$repo/go/env.sh"
+. "$repo/tools/go-env.sh"
 mkdir -p "$out"
 [ $# -gt 0 ] || set -- build notes todo reader expenses tutorial
 apps="notes todo reader expenses"

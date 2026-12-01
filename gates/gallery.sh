@@ -31,7 +31,7 @@ exe=${GK_BIN:-$repo/bin}/gallery-$cand
 
 # Rebuild gallery-go automatically if missing or stale against Go sources.
 if [ "${GK_GALLERY_BUILD:-1}" = 1 ] &&
-   { [ ! -x "$exe" ] || [ -n "$(find "$repo/examples/go/gallery" "$repo/go/gk" -newer "$exe" -name '*.go' -print -quit)" ]; }; then
+   { [ ! -x "$exe" ] || [ -n "$(find "$repo/examples/go/gallery" "$repo/gk" -newer "$exe" -name '*.go' -print -quit)" ]; }; then
   echo "gallery: building $exe"
   GK_LIB=${GK_LIB_ROOT:-$repo/lib}/ship OUT=$(dirname "$exe") "$repo/examples/go/build.sh" gallery ||
     { echo "GATE gallery-go pixels FAIL the Go gallery does not build"; exit 1; }

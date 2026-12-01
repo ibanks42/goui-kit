@@ -32,7 +32,7 @@ sys.exit(m.write(m.GO_DOC, m.GO_BEGIN, m.go_render(m.go_read_package()), True))'
 
 # Collect external program directories referenced by `<!-- from: PATH -->` outside docs/.
 cited=$(grep -ho '<!-- from: [^ ]* -->' $guides | awk '{print $3}' | grep -v '^docs/' | xargs -r -n1 dirname | sort -u | sed "s|^|$repo/|; s|$|/|")
-. "$repo/go/env.sh"
+. "$repo/tools/go-env.sh"
 progs=()
 for d in "$repo"/docs/tutorial-go/*/ "$repo"/docs/snippets-go/*/ $cited; do
   [ -f "$d/main.go" ] || continue

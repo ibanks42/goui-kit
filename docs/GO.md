@@ -249,15 +249,18 @@ Both modes verify `GK_MAGIC`, ABI `0.6`, and `API_HASH` from `gk_info_get()` at 
 
 #### Shared Library Search Order
 
-1. **`GK_LIB`**: explicit path to the library file or a directory containing it. If set and not found, startup fails immediately without falling back. In headless runs (`gk.RunHeadless` or `GK_SCRIPT`), a directory `GK_LIB` checks `<GK_LIB>/diag/` first.
-2. **Relative to the executable**: `<exe-dir>`, `<exe-dir>/lib`, `<exe-dir>/../lib`, and on macOS `<exe-dir>/../Frameworks` (for `.app` bundles). In headless runs, each directory's `diag/` subdirectory (and `diag/` beside a symlinked shared library) is checked first so `lib/diag/` from a release archive is picked up automatically.
-3. **OS loader path**: `LD_LIBRARY_PATH` (Linux), `DYLD_LIBRARY_PATH` (macOS), or `PATH` (Windows).
+1. **`GK_LIB`**: explicit path to the library file or a directory containing it. If set and not found, startup fails immediately without falling back or downloading. In headless runs (`gk.RunHeadless` or `GK_SCRIPT`), a directory `GK_LIB` checks `<GK_LIB>/diag/` first.
+2. **Relative to the executable**: `<exe-dir>`, `<exe-dir>/lib`, `<exe-dir>/../lib`, and on macOS `<exe-dir>/../Frameworks` (for `.app` bundles). In headless runs, each directory's `diag/` subdirectory (and `diag/` beside a symlinked shared library) is checked first.
+3. **User cache**: `os.UserCacheDir()/goui-kit/v<version>-<platform>/lib` (overridable via `GK_CACHE_DIR`).
+4. **OS loader path**: `LD_LIBRARY_PATH` (Linux), `DYLD_LIBRARY_PATH` (macOS), or `PATH` (Windows).
+5. **Automatic download**: if nothing was found locally and `GK_NO_DOWNLOAD` is unset, `internal/fetch` downloads the matching release archive from GitHub Releases, verifies `SHA256SUMS`, atomically extracts `lib/` into the user cache, and loads it.
 
-### Opt-In Static Mode (`-tags gkstatic`, `CGO_ENABLED=1`)
+### Opt-In Static Mode (`go tool gk build` or `-tags gkstatic`, `CGO_ENABLED=1`)
 
+- Use `go tool gk build -o myapp .` (via `go get -tool github.com/ibanks42/goui-kit/cmd/gk`) to auto-fetch the matching release library into the user cache and link a single-file stripped + dead-stripped binary automatically.
 - Links `libgouikit_static.a` (plus `libgouikit_sys.a` on Windows, and system X11/xkb/freetype `-dev` libraries on Linux) via cgo and `internal/rt/capi.c`.
-- `#cgo LDFLAGS` automatically includes `-L${SRCDIR}/../../../../lib`, so from an unpacked release archive `go build -tags gkstatic .` works without setting `CGO_LDFLAGS` (pass `CGO_LDFLAGS="-L/path/to/lib"` only if `lib/` lives elsewhere).
-- `internal/rt/gen_use.go` registers only the component families referenced by your Go imports; optional linker dead-stripping flags drop unused Rust decoders and GPUI-kit families for smaller release binaries:
+- `#cgo LDFLAGS` automatically includes `-L${SRCDIR}/../../../lib`, so from an unpacked release archive `go build -tags gkstatic .` works without setting `CGO_LDFLAGS` (pass `CGO_LDFLAGS="-L/path/to/lib"` only if `lib/` lives elsewhere).
+- `internal/rt/gen_use.go` registers only the component families referenced by your Go imports; linker dead-stripping flags drop unused Rust decoders and GPUI-kit families for smaller release binaries:
   - **Linux**: `go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,--gc-sections" .`
   - **macOS**: `go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,-dead_strip" .`
   - **Windows**: `go build -tags gkstatic -ldflags="-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,-Xlink=-force:multipleres'" .`
@@ -271,7 +274,10 @@ Both modes verify `GK_MAGIC`, ABI `0.6`, and `API_HASH` from `gk_info_get()` at 
 
 | Variable | Effect |
 |---|---|
-| `GK_LIB` | Path to the shared library file or its directory (disables fallback search when set). |
+| `GK_LIB` | Path to the shared library file or its directory (disables fallback search and automatic download when set). |
+| `GK_CACHE_DIR` | Overrides the user cache directory (`os.UserCacheDir()/goui-kit`) used for auto-fetched native libraries. |
+| `GK_NO_DOWNLOAD=1` | Disables automatic downloading of prebuilt native libraries on startup. |
+| `GK_RELEASE_BASE_URL` | Overrides the GitHub Releases base URL used by automatic download and `cmd/gk`. |
 | `GK_DEBUG=1` | Disables write buffering (every call runs immediately at its Go line) and records creation stacks on every element node for richer `*gk.Error` reports. |
 | `GK_INFO=1` | Prints the loaded library's ABI version, `API_HASH`, engine (`gpui-fast` vs. upstream GPUI), and version string on startup. |
 | `GK_SCRIPT=path` | Causes `gk.Run` to execute offscreen via `gk.RunHeadless` using the script file at `path` (requires a `diag` library). |

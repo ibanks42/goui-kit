@@ -11,7 +11,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)
-. "$repo/go/env.sh"
+. "$repo/tools/go-env.sh"
 lib=${GK_LIB:-$repo/lib/ship}
 out=${OUT:-$repo/bin}
 mkdir -p "$out"

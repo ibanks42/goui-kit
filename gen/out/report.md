@@ -13,7 +13,6 @@ Written by `gen/gkgen.py gen`. Counts are functions.
 | 1 | rust | 1 | 1 | 0 |
 | 2 | rust | 3 | 3 | 0 |
 | 3 | rust | 1 | 1 | 0 |
-| 4 | rust | 0 | 0 | 0 |
 
 ## Not attempted yet, by reason
 

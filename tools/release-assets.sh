@@ -27,8 +27,8 @@ fail() { echo "release-assets: FAIL: $*" >&2; exit 1; }
 # Cross-check the requested release tag version against Cargo.toml and read the expected C/Go ApiHash.
 want=$(grep -m1 '^version' "$repo/Cargo.toml" | cut -d'"' -f2)
 [ "$ver" = "$want" ] || fail "version $ver, but tools/dist.sh writes $want (Cargo.toml): tag v$want, or change the version first"
-hash=$(grep -m1 'const ApiHash' "$repo/go/gk/internal/rt/gen_ops.go" | grep -o '0x[0-9a-f]*')
-[ -n "$hash" ] || fail "no ApiHash in go/gk/internal/rt/gen_ops.go"
+hash=$(grep -m1 'const ApiHash' "$repo/gk/internal/rt/gen_ops.go" | grep -o '0x[0-9a-f]*')
+[ -n "$hash" ] || fail "no ApiHash in gk/internal/rt/gen_ops.go"
 platforms=(linux-x86_64 macos-universal windows-x86_64)
 expected=()
 for p in "${platforms[@]}"; do

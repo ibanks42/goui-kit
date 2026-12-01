@@ -83,9 +83,9 @@ make gen
 
 This runs five fast Python/Go steps (a few seconds total):
 
-1. `python3 core/wire/gen.py`: regenerates `core/src/ops.rs`, `core/include/gk_ops.h`, `go/gk/internal/rt/include/gk_ops.h`, and `go/gk/internal/rt/gen_ops.go`, and recomputes `API_HASH` from `core/wire/ops.txt` + `api/opcodes.lock`.
-2. `python3 gen/gkgen.py gen`: builds the semantic model from `api/rustdoc/`, appends any new opcodes to `api/opcodes.lock`, emits Rust decoders (`core/src/gen/`) and Go packages (`go/gk/**/gen_*.go`, `go/gk/internal/rt/gen_use.go`), updates the generated index in `docs/API-GO.md`, and writes `api/coverage.json`. Fails immediately with `gen/out/no-rule.md` if any upstream signature matches no rule.
-3. `gofmt -w go/gk examples/go`: formats generated Go files.
+1. `python3 core/wire/gen.py`: regenerates `core/src/ops.rs`, `core/include/gk_ops.h`, `gk/internal/rt/include/gk_ops.h`, `gk/internal/rt/gen_ops.go`, and `internal/fetch/gen_version.go`, and recomputes `API_HASH` from `core/wire/ops.txt` + `api/opcodes.lock`.
+2. `python3 gen/gkgen.py gen`: builds the semantic model from `api/rustdoc/`, appends any new opcodes to `api/opcodes.lock`, emits Rust decoders (`core/src/gen/`) and Go packages (`gk/**/gen_*.go`, `gk/internal/rt/gen_use.go`), updates the generated index in `docs/API-GO.md`, and writes `api/coverage.json`. Fails immediately with `gen/out/no-rule.md` if any upstream signature matches no rule.
+3. `gofmt -w gk cmd examples/go`: formats generated Go files.
 4. `python3 gates/conformance.py`: regenerates `examples/go/gallery/conf.go`.
 5. `python3 gates/accept.py --check`: verifies accepted coverage/status invariants.
 
@@ -135,7 +135,7 @@ Never run `fps`, `counter`, or `memory` concurrently with heavy builds or other 
 1. Append the new `call`, `node`, `shape`, or `hkind` entry to the appropriate reserved block in `core/wire/ops.txt`. **Never renumber or reuse retired opcodes.**
 2. Document the exact byte layout and semantics in `docs/PROTOCOLS.md`.
 3. Run `python3 core/wire/gen.py` (or `make gen`) to regenerate `ops.rs`, `gk_ops.h`, `gen_ops.go`, and recompute `API_HASH`.
-4. Implement the Rust decoder/handler in `core/src/` and the Go wrapper in `go/gk/internal/rt/` + the appropriate public Go package.
+4. Implement the Rust decoder/handler in `core/src/` and the Go wrapper in `gk/internal/rt/` + the appropriate public Go package.
 5. Add protocol tests in `examples/go/proto/`, `examples/go/port/`, or `core/tests/go/` (and misuse tests in `examples/go/misuse*` if new misuse cases exist).
 6. Run `make lib && make proto && make misuse`.
 

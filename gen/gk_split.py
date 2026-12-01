@@ -162,7 +162,7 @@ def hand_decls():
     """
     out = {}
     for p in ORDER:
-        d = os.path.join(REPO, "go", PATHS[p][len(MODULE) + 1:])
+        d = os.path.join(REPO, PATHS[p][len(MODULE) + 1:])
         names = set()
         if os.path.isdir(d):
             for fn in sorted(os.listdir(d)):
@@ -552,7 +552,7 @@ class Split:
         # Replicate unexported helpers (put*/rd*/t*) into every package that calls them directly or transitively.
         hand_refs = {}
         for p in ORDER:
-            d = os.path.join(REPO, "go", PATHS[p][len(MODULE) + 1:])
+            d = os.path.join(REPO, PATHS[p][len(MODULE) + 1:])
             if os.path.isdir(d):
                 text = "\n".join(open(os.path.join(d, f)).read() for f in sorted(os.listdir(d))
                                  if f.endswith(".go") and not f.startswith("gen_"))
@@ -610,7 +610,7 @@ class Split:
         out_files[("gk", "gen_rt.go")] = ("\n".join(alias[6:]), [])
         self.bases = bases
         written = []
-        dirs = {p: os.path.join(REPO, "go", PATHS[p][len(MODULE) + 1:]) for p in ORDER}
+        dirs = {p: os.path.join(REPO, PATHS[p][len(MODULE) + 1:]) for p in ORDER}
         keep = {}
         for (p, fname), (text, imports) in sorted(out_files.items()):
             name = fname
@@ -744,7 +744,7 @@ class Split:
 
 def check_messages():
     """Verify no Go or Rust string literal cites gk.<Name> for a symbol moved out of package gk."""
-    gkdir = os.path.join(REPO, "go", "gk")
+    gkdir = os.path.join(REPO, "gk")
     have = set()
     for f in os.listdir(gkdir):
         if not f.endswith(".go") or f.endswith("_test.go"):

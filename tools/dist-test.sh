@@ -64,14 +64,16 @@ run_headless() {
   echo "dist-test: PASS $name: headless script via lib/diag, exit 0"
 }
 # Verify a downstream Go module with the unpacked archive placed inside its module tree
-# (third_party/goui-kit/) builds with plain `go build -tags gkstatic` and no CGO_LDFLAGS.
+# (third_party/goui-kit/) builds with plain `go build -tags gkstatic` and no CGO_LDFLAGS,
+# and also via `go run github.com/ibanks42/goui-kit/cmd/gk build`.
 # Because third_party/goui-kit/lib is inside cwd, Go 1.27.4+ scans every file in lib/ for
 # disallowed LTO bitcode sections, GNU ld linker scripts, and oversized .drectve sections.
 test_downstream_static() {
   local dir=$out/downstream
   rm -rf "$dir"
   mkdir -p "$dir/third_party/goui-kit"
-  cp -R "$dl/go" "$dl/lib" "$dir/third_party/goui-kit/"
+  cp "$dl/go.mod" "$dl/go.sum" "$dir/third_party/goui-kit/"
+  cp -R "$dl/gk" "$dl/internal" "$dl/cmd" "$dl/lib" "$dir/third_party/goui-kit/"
   cp "$dl/examples/go/hello/main.go" "$dir/main.go"
   cat > "$dir/go.mod" <<'M'
 module example.com/gk-downstream-test
@@ -80,10 +82,11 @@ go 1.27
 
 require github.com/ibanks42/goui-kit v0.0.0
 
-replace github.com/ibanks42/goui-kit => ./third_party/goui-kit/go
+replace github.com/ibanks42/goui-kit => ./third_party/goui-kit
 M
-  (cd "$dir" && env -u CGO_LDFLAGS CGO_ENABLED=1 go build -tags gkstatic -o "hello$ext" .)
-  echo "dist-test: PASS go-static-downstream: built from third_party/goui-kit without CGO_LDFLAGS"
+  (cd "$dir" && go mod tidy && env -u CGO_LDFLAGS CGO_ENABLED=1 go build -tags gkstatic -o "hello$ext" .)
+  (cd "$dir" && env -u CGO_LDFLAGS go run github.com/ibanks42/goui-kit/cmd/gk build --lib ./third_party/goui-kit/lib -o "hello-gk$ext" .)
+  echo "dist-test: PASS go-static-downstream: built from third_party/goui-kit without CGO_LDFLAGS and via cmd/gk ($(( $(wc -c < "$dir/hello-gk$ext") / 1000000 )) MB)"
   rm -rf "$dir"
 }
 other=

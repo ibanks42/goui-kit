@@ -24,7 +24,7 @@
 #   printing `GATE misuse go PASS <N> of <N> cases`.
 
 here=$(cd "$(dirname "$0")" && pwd); repo=$(dirname "$here")
-. "$repo/go/env.sh"
+. "$repo/tools/go-env.sh"
 out=$here/out/go/misuse
 rm -rf "$out"; mkdir -p "$out"
 export LD_LIBRARY_PATH=${GK_LIB_ROOT:-$repo/lib}/diag

@@ -66,7 +66,7 @@ Instead, every upstream synchronous-draw callback maps onto one of five zero-mid
 **Rejected alternatives**:
 
 - **Cgo-only**: Forces every Go user to install a C toolchain (and MinGW-w64 + `ld.lld` on Windows), breaks effortless `GOOS`/`GOARCH` cross-compilation, and slows iterative `go build` / `go test` loops.
-- **Dynamic-only**: Prevents single-binary distribution and forces small utilities to ship every GPUI-kit component family (charts, code editors, docks). With `-tags gkstatic`, `go/gk/internal/rt/gen_use.go` calls `gk_use_<family>()` only for component families referenced by the Go binary, so the linker strips unused Rust decoders and components out of the executable.
+- **Dynamic-only**: Prevents single-binary distribution and forces small utilities to ship every GPUI-kit component family (charts, code editors, docks). With `-tags gkstatic`, `gk/internal/rt/gen_use.go` calls `gk_use_<family>()` only for component families referenced by the Go binary, so the linker strips unused Rust decoders and components out of the executable.
 
 ---
 
@@ -86,7 +86,7 @@ The binding is structured so common UI workloads cross the Go<->Rust boundary ze
 
 ### 3.2 Go-Side Allocation and Tape Budget
 
-Inside `go/gk/internal/rt/rt_emit.go` and `rt_turn.go`:
+Inside `gk/internal/rt/rt_emit.go` and `rt_turn.go`:
 
 - **Reusable builder slab**: Each view build reuses a single `rt.Vb` (one `[]byte` ops arena + one `[]Node` slice).
 - **Zero-pointer `Node` (`noscan`)**: `rt.Node` stores only integer offsets, opcodes, and build serials (no Go pointers), so the Go garbage collector marks the slab `noscan` and never traverses element trees during GC marks.
@@ -223,7 +223,7 @@ Static Go binaries (`-tags gkstatic`) must not pay the binary-size cost of unuse
 `gen/gk_fam.py` partitions generated Rust decoders and call ops into independent component families, each registering its dispatch hooks inside a dedicated `#[no_mangle] pub extern "C" fn gk_use_<family>()` function instead of one monolithic `match` table:
 
 - **Dynamic library (`cdylib`)**: calls `gk_use_all()` once on load, activating every family.
-- **Static library (`staticlib`)**: never calls `gk_use_all()` unless the app explicitly calls `gk.LinkAll()`. Instead, `gen/gk_split.py` generates `go/gk/internal/rt/gen_use.go` with per-family registration calls referenced only from the Go packages that use each family. Combined with `-Wl,--gc-sections` (Linux), `-Wl,-dead_strip` (macOS), or `-fuse-ld=lld -Wl,--gc-sections` (Windows), the system linker discards unreferenced Rust families completely.
+- **Static library (`staticlib`)**: never calls `gk_use_all()` unless the app explicitly calls `gk.LinkAll()`. Instead, `gen/gk_split.py` generates `gk/internal/rt/gen_use.go` with per-family registration calls referenced only from the Go packages that use each family. Combined with `-Wl,--gc-sections` (Linux), `-Wl,-dead_strip` (macOS), or `-fuse-ld=lld -Wl,--gc-sections` (Windows), the system linker discards unreferenced Rust families completely.
 
 ### 5.3 Generator Rule Anatomy and `api/overrides.toml`
 
