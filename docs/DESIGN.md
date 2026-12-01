@@ -196,14 +196,15 @@ api/rustdoc/*.json.gz + docs.json.gz  (committed snapshot)
         ▼  gen/gkgen.py gen
         ├── gen/gk_model.py + family plugins (gk_app, gk_lists, gk_values, gk_overlay, gk_editor, gk_items, gk_comp6)
         ├── gen/gk_rust.py + gk_fam.py ──► core/src/gen/{mod,codecs,nodes,calls,traits,...}.rs + gen/out/lines.json
-        ├── gen/gk_go.py + gk_split.py ──► go/gk/{,base,kit,editor,table,overlay,dock,chart,motion,s,theme,palette}/gen_*.go
-        │                                  + go/gk/internal/rt/gen_use.go
+        ├── gen/gk_go.py + gk_split.py ──► gk/{,base,kit,editor,table,overlay,dock,chart,motion,s,theme,palette}/gen_*.go
+        │                                  + gk/internal/rt/gen_use.go
         └── gen/gk_apidoc.py           ──► docs/API-GO.md (generated index)
         │
         ▼  core/wire/gen.py (core/wire/ops.txt + api/opcodes.lock)
         ├── core/src/ops.rs
-        ├── core/include/gk_ops.h + go/gk/internal/rt/include/gk_ops.h
-        └── go/gk/internal/rt/gen_ops.go
+        ├── core/include/gk_ops.h + gk/internal/rt/include/gk_ops.h
+        ├── gk/internal/rt/gen_ops.go
+        └── internal/fetch/gen_version.go
         │
         ▼  gates/conformance.py + gates/accept.py --check
         ├── examples/go/gallery/conf.go (generated conformance gallery pages)
