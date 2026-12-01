@@ -21,7 +21,7 @@ Create a new directory, initialize a Go module, and add `goui-kit` like any othe
 
 ```sh
 go mod init myapp
-go get github.com/ibanks42/goui-kit@v0.2.0
+go get github.com/ibanks42/goui-kit/gk@v0.2.0
 ```
 
 Run your app or headless tests immediately:
