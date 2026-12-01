@@ -689,18 +689,28 @@ fn notify_op(r: &mut R, c: &mut Call) -> GkResult<()> {
 fn clipboard_op(r: &mut R, c: &mut Call) -> GkResult<()> {
     match r.u8() {
         0 => {
-            match c.cx.read_from_primary().and_then(|item| item.text()) {
-                Some(t) => {
-                    c.out.put_u8(1);
-                    c.out.put_str(&t);
+            #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+            {
+                match c.cx.read_from_primary().and_then(|item| item.text()) {
+                    Some(t) => {
+                        c.out.put_u8(1);
+                        c.out.put_str(&t);
+                    }
+                    None => c.out.put_u8(0),
                 }
-                None => c.out.put_u8(0),
+            }
+            #[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
+            {
+                c.out.put_u8(0);
             }
             Ok(())
         }
         1 => {
             let t = r.str().to_string();
+            #[cfg(any(target_os = "linux", target_os = "freebsd"))]
             c.cx.write_to_primary(ClipboardItem::new_string(t));
+            #[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
+            let _ = t;
             Ok(())
         }
         2 => {
