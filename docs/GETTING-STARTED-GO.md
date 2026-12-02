@@ -21,7 +21,7 @@ Create a new directory, initialize a Go module, and add `goui-kit` like any othe
 
 ```sh
 go mod init myapp
-go get github.com/ibanks42/goui-kit/gk@v0.2.0
+go get github.com/ibanks42/goui-kit/gk@v0.2.1
 ```
 
 Run your app or headless tests immediately:
@@ -40,7 +40,7 @@ go tool gk build -o bin/myapp .
 
 ### Using a Prebuilt Release Archive or Local Checkout
 
-A prebuilt download unpacks into a folder such as `goui-kit-0.2.0-linux-x86_64/` containing `lib/` (including `lib/diag/` for headless testing), `go.mod`, `gk/`, `cmd/`, `include/`, `examples/go/`, and `docs/`. If you are working directly inside a git checkout, run `make lib` first so `lib/ship/` and `lib/diag/` exist.
+A prebuilt download unpacks into a folder such as `goui-kit-0.2.1-linux-x86_64/` containing `lib/` (including `lib/diag/` for headless testing), `go.mod`, `gk/`, `cmd/`, `include/`, `examples/go/`, and `docs/`. If you are working directly inside a git checkout, run `make lib` first so `lib/ship/` and `lib/diag/` exist.
 
 #### Running the Bundled Examples
 
@@ -69,7 +69,7 @@ go 1.27
 
 require github.com/ibanks42/goui-kit v0.0.0
 
-replace github.com/ibanks42/goui-kit => ../goui-kit-0.2.0-linux-x86_64
+replace github.com/ibanks42/goui-kit => ../goui-kit-0.2.1-linux-x86_64
 ```
 
 Then run `go mod tidy` and `go build`.

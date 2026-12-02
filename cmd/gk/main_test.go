@@ -1,7 +1,10 @@
 package main
 
 import (
+	"bytes"
+	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -83,5 +86,30 @@ func TestParseBuildArgs(t *testing.T) {
 	want := []string{"-o", "bin/app", "./cmd/app"}
 	if !reflect.DeepEqual(o.goArgs, want) {
 		t.Fatalf("goArgs = %#v, want %#v", o.goArgs, want)
+	}
+}
+
+func TestWriteEnv(t *testing.T) {
+	root := t.TempDir()
+	t.Setenv("GK_CACHE_DIR", root)
+	var buf bytes.Buffer
+	if err := writeEnv(&buf, []string{"-version", "0.2.1", "-platform", "linux-x86_64"}); err != nil {
+		t.Fatalf("writeEnv failed: %v", err)
+	}
+	wantDir := filepath.Join(root, "v0.2.1-linux-x86_64")
+	got := buf.String()
+	for _, line := range []string{
+		"GK_VERSION=0.2.1",
+		"GK_PLATFORM=linux-x86_64",
+		"GK_CACHE_DIR=" + wantDir,
+		"GK_LIB=" + filepath.Join(wantDir, "lib"),
+		"GK_DIAG_LIB=" + filepath.Join(wantDir, "lib", "diag"),
+		"GK_THIRD_PARTY=" + filepath.Join(wantDir, "THIRD_PARTY.md"),
+		"GK_LICENCES=" + filepath.Join(wantDir, "licences"),
+		"GK_CACHED=false",
+	} {
+		if !strings.Contains(got, line+"\n") {
+			t.Errorf("writeEnv output missing %q:\n%s", line, got)
+		}
 	}
 }

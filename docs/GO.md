@@ -253,7 +253,7 @@ Both modes verify `GK_MAGIC`, ABI `0.6`, and `API_HASH` from `gk_info_get()` at 
 2. **Relative to the executable**: `<exe-dir>`, `<exe-dir>/lib`, `<exe-dir>/../lib`, and on macOS `<exe-dir>/../Frameworks` (for `.app` bundles). In headless runs, each directory's `diag/` subdirectory (and `diag/` beside a symlinked shared library) is checked first.
 3. **User cache**: `os.UserCacheDir()/goui-kit/v<version>-<platform>/lib` (overridable via `GK_CACHE_DIR`).
 4. **OS loader path**: `LD_LIBRARY_PATH` (Linux), `DYLD_LIBRARY_PATH` (macOS), or `PATH` (Windows).
-5. **Automatic download**: if nothing was found locally and `GK_NO_DOWNLOAD` is unset, `internal/fetch` downloads the matching release archive from GitHub Releases, verifies `SHA256SUMS`, atomically extracts `lib/` into the user cache, and loads it.
+5. **Automatic download**: if nothing was found locally and `GK_NO_DOWNLOAD` is unset, `internal/fetch` downloads the matching release archive from GitHub Releases, verifies `SHA256SUMS`, atomically extracts `lib/`, `THIRD_PARTY.md`, `licences/`, and `VERSIONS` into the user cache, and loads the library.
 
 ### Opt-In Static Mode (`go tool gk build` or `-tags gkstatic`, `CGO_ENABLED=1`)
 

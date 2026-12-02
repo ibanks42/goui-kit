@@ -30,7 +30,7 @@ type Options struct {
 	Version  string // semver without leading "v" (defaults to fetch.Version)
 	Platform string // e.g. "linux-x86_64", "macos-universal", "windows-x86_64" (defaults to host)
 	BaseURL  string // defaults to GK_RELEASE_BASE_URL or DefaultBaseURL
-	DestDir  string // target directory holding lib/ and VERSIONS (defaults to user cache dir)
+	DestDir  string // target directory holding lib/, licences/, THIRD_PARTY.md, and VERSIONS (defaults to user cache dir)
 	Force    bool   // re-download even if .complete exists
 	Quiet    bool   // suppress stderr progress lines
 }
@@ -319,8 +319,9 @@ func downloadAndHash(client *http.Client, url, dst string) (string, error) {
 	return hex.EncodeToString(h.Sum(nil)), nil
 }
 
-// wantMember filters archive entries to lib/** and VERSIONS, returning the
-// relative target path inside stage (with the top-level archive folder stripped).
+// wantMember filters archive entries to lib/**, licences/**, THIRD_PARTY.md,
+// and VERSIONS, returning the relative target path inside stage (with the
+// top-level archive folder stripped).
 func wantMember(raw string) (string, bool) {
 	clean := path.Clean(strings.ReplaceAll(raw, "\\", "/"))
 	clean = strings.TrimPrefix(clean, "./")
@@ -333,7 +334,9 @@ func wantMember(raw string) (string, bool) {
 	if rel == "" || strings.HasPrefix(rel, "..") || strings.Contains(rel, "/../") {
 		return "", false
 	}
-	if rel == "VERSIONS" || rel == "lib" || strings.HasPrefix(rel, "lib/") {
+	if rel == "VERSIONS" || rel == "THIRD_PARTY.md" ||
+		rel == "lib" || strings.HasPrefix(rel, "lib/") ||
+		rel == "licences" || strings.HasPrefix(rel, "licences/") {
 		return rel, true
 	}
 	return "", false

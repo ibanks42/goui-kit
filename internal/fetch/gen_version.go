@@ -3,4 +3,4 @@
 package fetch
 
 // Version is the goui-kit release version matching this Go module.
-const Version = "0.2.0"
+const Version = "0.2.1"

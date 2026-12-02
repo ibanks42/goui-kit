@@ -16,6 +16,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -317,6 +318,10 @@ func cmdFetch(args []string) error {
 }
 
 func cmdEnv(args []string) error {
+	return writeEnv(os.Stdout, args)
+}
+
+func writeEnv(w io.Writer, args []string) error {
 	fs := flag.NewFlagSet("gk env", flag.ContinueOnError)
 	ver := fs.String("version", fetch.Version, "goui-kit release version")
 	plat := fs.String("platform", "", "target platform")
@@ -337,12 +342,14 @@ func cmdEnv(args []string) error {
 	}
 	libDir := filepath.Join(cacheDir, "lib")
 	_, cached := fetch.CachedLibDir(*ver, p)
-	fmt.Printf("GK_VERSION=%s\n", strings.TrimPrefix(*ver, "v"))
-	fmt.Printf("GK_PLATFORM=%s\n", p)
-	fmt.Printf("GK_CACHE_DIR=%s\n", cacheDir)
-	fmt.Printf("GK_LIB=%s\n", libDir)
-	fmt.Printf("GK_DIAG_LIB=%s\n", filepath.Join(libDir, "diag"))
-	fmt.Printf("GK_CACHED=%v\n", cached)
+	fmt.Fprintf(w, "GK_VERSION=%s\n", strings.TrimPrefix(*ver, "v"))
+	fmt.Fprintf(w, "GK_PLATFORM=%s\n", p)
+	fmt.Fprintf(w, "GK_CACHE_DIR=%s\n", cacheDir)
+	fmt.Fprintf(w, "GK_LIB=%s\n", libDir)
+	fmt.Fprintf(w, "GK_DIAG_LIB=%s\n", filepath.Join(libDir, "diag"))
+	fmt.Fprintf(w, "GK_THIRD_PARTY=%s\n", filepath.Join(cacheDir, "THIRD_PARTY.md"))
+	fmt.Fprintf(w, "GK_LICENCES=%s\n", filepath.Join(cacheDir, "licences"))
+	fmt.Fprintf(w, "GK_CACHED=%v\n", cached)
 	return nil
 }
 

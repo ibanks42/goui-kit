@@ -1,6 +1,6 @@
 # goui-kit
 
-Go bindings for the Rust desktop UI stack [GPUI-kit](https://gpui-kit.com) (0.12.0), running on `gpui-fast` (0.1.20) by default and also buildable on upstream GPUI (`gpui-pre` 0.3.15). `goui-kit` uses its own independent semantic versioning (`0.2.0`); each release archive records its exact pinned `gpui-kit`, `gpui-fast`, and `rustc` versions in `VERSIONS`.
+Go bindings for the Rust desktop UI stack [GPUI-kit](https://gpui-kit.com) (0.12.0), running on `gpui-fast` (0.1.20) by default and also buildable on upstream GPUI (`gpui-pre` 0.3.15). `goui-kit` uses its own independent semantic versioning (`0.2.1`); each release archive records its exact pinned `gpui-kit`, `gpui-fast`, and `rustc` versions in `VERSIONS`.
 
 The Rust side compiles into a prebuilt library (`libgouikit`) behind seven C functions and one callback. Add `github.com/ibanks42/goui-kit` with `go get` and run `go run .` or `go test ./...` without installing Rust or a C compiler: the runtime automatically downloads, SHA-256 verifies, and caches the matching native library (including `lib/diag/` for headless `gk.RunHeadless` tests) on first launch. For single-file dead-stripped static binaries, run `go tool gk build`.
 
