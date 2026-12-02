@@ -152,10 +152,10 @@ func targetArch() string {
 func staticLDFlags(targetGOOS string, hasLLD bool) string {
 	switch targetGOOS {
 	case "darwin":
-		return "-s -w -extldflags=-Wl,-dead_strip"
+		return "-s -w -extldflags=-Wl,-dead_strip,-dead_strip_dylibs"
 	case "windows":
 		if hasLLD {
-			return "-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,-Xlink=-force:multipleres'"
+			return "-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,--icf=safe,-Xlink=-force:multipleres'"
 		}
 		return "-s -w -extldflags=-Wl,--gc-sections"
 	default:

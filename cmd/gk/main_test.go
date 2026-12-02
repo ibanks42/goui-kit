@@ -64,10 +64,10 @@ func TestStaticLDFlags(t *testing.T) {
 	if got := staticLDFlags("linux", false); got != "-s -w -extldflags=-Wl,--gc-sections" {
 		t.Fatalf("linux = %q", got)
 	}
-	if got := staticLDFlags("darwin", false); got != "-s -w -extldflags=-Wl,-dead_strip" {
+	if got := staticLDFlags("darwin", false); got != "-s -w -extldflags=-Wl,-dead_strip,-dead_strip_dylibs" {
 		t.Fatalf("darwin = %q", got)
 	}
-	if got := staticLDFlags("windows", true); got != "-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,-Xlink=-force:multipleres'" {
+	if got := staticLDFlags("windows", true); got != "-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,--icf=safe,-Xlink=-force:multipleres'" {
 		t.Fatalf("windows lld = %q", got)
 	}
 	if got := staticLDFlags("windows", false); got != "-s -w -extldflags=-Wl,--gc-sections" {

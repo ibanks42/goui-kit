@@ -115,10 +115,10 @@ if [ "${GK_STATIC:-}" != 1 ]; then
     if [ -n "$win" ]; then cp "$lib/$so" "$dir/"; else ln -s "$lib/$so" "$dir/$so"; fi
   fi
 elif [ -n "$win" ]; then
-  if command -v ld.lld > /dev/null; then x="-fuse-ld=lld -Wl,--gc-sections,-Xlink=-force:multipleres"; else x="-Wl,--gc-sections"; fi
+  if command -v ld.lld > /dev/null; then x="-fuse-ld=lld -Wl,--gc-sections,--icf=safe,-Xlink=-force:multipleres"; else x="-Wl,--gc-sections"; fi
   CGO_ENABLED=1 go build -tags gkstatic -ldflags="-s -w '-extldflags=$x'" -o "$(cygpath -m "$bin")" .
 elif [ "$(uname -s)" = Darwin ]; then
-  CGO_ENABLED=1 go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,-dead_strip" -o "$bin" .
+  CGO_ENABLED=1 go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,-dead_strip,-dead_strip_dylibs" -o "$bin" .
 else
   CGO_ENABLED=1 go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,--gc-sections" -o "$bin" .
 fi
@@ -132,11 +132,11 @@ case "$GK_PLATFORM" in
     ship_note="" ;;
   macos-universal) sys="macOS, Apple silicon and Intel (universal)"; so=libgouikit.dylib
     libdesc="the static library, universal (arm64 and x86_64)"
-    go_static='go build -tags gkstatic (add -ldflags="-s -w -extldflags=-Wl,-dead_strip" for smaller release binaries)'
+    go_static='go build -tags gkstatic (add -ldflags="-s -w -extldflags=-Wl,-dead_strip,-dead_strip_dylibs" for smaller release binaries)'
     static_needs="the Xcode command-line tools (clang) for cgo"
     ship_note="The library is universal: GOARCH=amd64 examples/go/build.sh APP builds for Intel on Apple silicon (GOARCH=arm64 the other way round), and lipo -create joins the two programs into a universal one. In an app bundle the library goes in Contents/Frameworks." ;;
   windows-x86_64) sys="Windows x86_64"; libdesc="the static library (MinGW's format)"; so=gouikit.dll
-    go_static="go build -tags gkstatic (add -ldflags=\"-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,-Xlink=-force:multipleres'\" with lld on PATH for smaller release binaries)"
+    go_static="go build -tags gkstatic (add -ldflags=\"-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,--icf=safe,-Xlink=-force:multipleres'\" with lld on PATH for smaller release binaries)"
     static_needs="MinGW-w64 gcc and lld on PATH for cgo (MSYS2's ucrt64 with the mingw-w64-ucrt-x86_64-lld package, llvm-mingw, or WinLibs' LLVM build)"
     ship_note="The manifest is linked into the .exe (package gk carries it): without it the program does not start (the library needs common controls 6) and the window is not DPI aware. No C compiler is needed: GOOS=windows go build cross-compiles from any system." ;;
 esac

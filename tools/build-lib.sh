@@ -74,8 +74,8 @@ if [ $os = linux ]; then
     echo "build-lib: Linux for $GK_TARGET with $("$GK_ZIG" version 2>/dev/null | sed 's/^/zig /') and $(cargo-zigbuild --version)"
   fi
 fi
-# Avoid embedding LLVM bitcode in compiled crates (Go 1.27.4+ rejects LTO sections in `#cgo LDFLAGS`).
-export RUSTFLAGS="${RUSTFLAGS:-} -C embed-bitcode=no"
+# ThinLTO needs LLVM bitcode during cargo compilation; llvm-objcopy below strips residual
+# bitcode sections from libgouikit_static.a so Go 1.27.4+ `#cgo LDFLAGS` scanning accepts it.
 find_objcopy() {
   local sysroot bin
   sysroot=$(rustc --print sysroot 2>/dev/null || true)

@@ -262,8 +262,8 @@ Both modes verify `GK_MAGIC`, ABI `0.6`, and `API_HASH` from `gk_info_get()` at 
 - `#cgo LDFLAGS` automatically includes `-L${SRCDIR}/../../../lib`, so from an unpacked release archive `go build -tags gkstatic .` works without setting `CGO_LDFLAGS` (pass `CGO_LDFLAGS="-L/path/to/lib"` only if `lib/` lives elsewhere).
 - `internal/rt/gen_use.go` registers only the component families referenced by your Go imports; linker dead-stripping flags drop unused Rust decoders and GPUI-kit families for smaller release binaries:
   - **Linux**: `go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,--gc-sections" .`
-  - **macOS**: `go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,-dead_strip" .`
-  - **Windows**: `go build -tags gkstatic -ldflags="-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,-Xlink=-force:multipleres'" .`
+  - **macOS**: `go build -tags gkstatic -ldflags="-s -w -extldflags=-Wl,-dead_strip,-dead_strip_dylibs" .`
+  - **Windows**: `go build -tags gkstatic -ldflags="-s -w '-extldflags=-fuse-ld=lld -Wl,--gc-sections,--icf=safe,-Xlink=-force:multipleres'" .`
 - Call `gk.LinkAll()` if you want every family registered unconditionally.
 - On Windows, `internal/rt/gouikit_windows_amd64.syso` embeds the Common Controls 6 and DPI-awareness manifest.
 - Building with `-tags gkstatic` while `CGO_ENABLED=0` fails at compile time with a clear identifier reminding you to enable cgo or drop `-tags gkstatic`.
